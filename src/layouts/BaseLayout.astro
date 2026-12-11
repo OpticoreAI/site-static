@@ -1,0 +1,152 @@
+---
+import { SITE_CONFIG } from '../config/site';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import CookieConsent from '../components/CookieConsent.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  currentPath?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  currentPath = canonicalPath,
+  ogImage = '/images/reuniao-estrategica.webp',
+  noindex = false,
+  structuredData,
+} = Astro.props;
+
+const canonicalUrl =
+  canonicalPath === '/'
+    ? `${SITE_CONFIG.siteUrl}/`
+    : `${SITE_CONFIG.siteUrl}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
+
+const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${SITE_CONFIG.siteUrl}${ogImage}`;
+---
+
+<!doctype html>
+<html class="dark" lang={SITE_CONFIG.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>{title}</title>
+    <meta content={description} name="description" />
+    {noindex && <meta content="noindex, nofollow" name="robots" />}
+    <link href={canonicalUrl} rel="canonical" />
+
+    <meta content="website" property="og:type" />
+    <meta content={SITE_CONFIG.locale} property="og:locale" />
+    <meta content={SITE_CONFIG.brandName} property="og:site_name" />
+    <meta content={title} property="og:title" />
+    <meta content={description} property="og:description" />
+    <meta content={canonicalUrl} property="og:url" />
+    <meta content={ogImageUrl} property="og:image" />
+
+    <meta content="summary_large_image" name="twitter:card" />
+    <meta content={title} name="twitter:title" />
+    <meta content={description} name="twitter:description" />
+    <meta content={ogImageUrl} name="twitter:image" />
+
+    <link href="/images/logo-opticore-branca.png" rel="icon" type="image/png" />
+    <link
+      as="font"
+      crossorigin
+      href="/fonts/manrope-latin.woff2"
+      rel="preload"
+      type="font/woff2"
+    />
+
+    {
+      structuredData && (
+        <script
+          set:html={JSON.stringify(structuredData)}
+          type="application/ld+json"
+        />
+      )
+    }
+  </head>
+  <body class="bg-surface-base font-body text-text-primary min-h-screen flex flex-col">
+    <a
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-action-solid focus:text-white focus:font-bold"
+      href="#conteudo-principal"
+    >
+      Ir para o conteúdo principal
+    </a>
+
+    <Header currentPath={currentPath} />
+
+    <main class="w-full pt-[76px] md:pt-20 bg-surface-base flex-1" id="conteudo-principal">
+      <slot />
+    </main>
+
+    <Footer />
+    <WhatsAppFloat />
+    <CookieConsent />
+    <script>
+      const recordLocalEvent = (payload: Record<string, unknown>) => {
+        const win = window as unknown as {
+          __opticoreConsent?: { hasConsent: (category: 'analytics') => boolean };
+          __opticoreEvents?: Record<string, unknown>[];
+          dataLayer?: Record<string, unknown>[];
+        };
+        if (win.__opticoreConsent?.hasConsent('analytics') !== true) return;
+        win.__opticoreEvents = win.__opticoreEvents || [];
+        win.__opticoreEvents.push(payload);
+        win.dataLayer = win.dataLayer || [];
+        win.dataLayer.push(payload);
+      };
+
+      document.querySelectorAll('a[href*="wa.me/"]').forEach((anchor) => {
+        anchor.addEventListener('click', () => {
+          recordLocalEvent({
+            event: 'whatsapp_cta_click',
+            page_path: window.location.pathname || '/',
+            cta_text: (anchor.textContent || '').trim() || 'WhatsApp Flutuante',
+            destination: 'whatsapp_oficial',
+            simulated: true,
+            is_production_conversion: false,
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-track="portal_product_click"]').forEach((anchor) => {
+        anchor.addEventListener('click', () => {
+          const el = anchor as HTMLElement;
+          recordLocalEvent({
+            event: 'portal_product_click',
+            page_path: window.location.pathname || '/',
+            product: el.dataset.product || 'api_oficial_whatsapp',
+            cta_text: (el.textContent || '').trim(),
+            destination: 'portal_cliente_produto',
+            simulated: true,
+            is_production_conversion: false,
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-track="portal_client_area_click"]').forEach((anchor) => {
+        anchor.addEventListener('click', () => {
+          const el = anchor as HTMLElement;
+          recordLocalEvent({
+            event: 'portal_client_area_click',
+            page_path: window.location.pathname || '/',
+            cta_text: (el.textContent || '').trim() || 'Área do Cliente',
+            destination: 'portal_cliente',
+            simulated: true,
+            is_production_conversion: false,
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

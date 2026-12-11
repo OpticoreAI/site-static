@@ -1,0 +1,17 @@
+Atribuicoes e Licencas de Fontes e Icones Auto-Hospedados
+=========================================================
+
+1. Manrope (`manrope-latin.woff2`, `manrope-latin-ext.woff2`)
+   - Autor / Fundicao: Mikhail Sharanda & Mirko Velimirovic (Gentlefolk)
+   - Licenca: SIL Open Font License 1.1 (OFL-1.1)
+   - Permissao: Uso, distribuicao e auto-hospedagem comercial gratuitos permitidos sob os termos da OFL-1.1.
+
+2. Audiowide (`audiowide-latin.woff2`, `audiowide-latin-ext.woff2`)
+   - Autor / Fundicao: Brian J. Bonislawsky (Astigmatic)
+   - Licenca: SIL Open Font License 1.1 (OFL-1.1)
+   - Permissao: Uso, distribuicao e auto-hospedagem comercial gratuitos permitidos sob os termos da OFL-1.1.
+
+3. Material Symbols Outlined (`material-symbols-outlined.woff2`)
+   - Autor: Google LLC
+   - Licenca: Apache License 2.0
+   - Permissao: Uso, modificacao e distribuicao comercial gratuitos permitidos sob os termos da Apache-2.0.

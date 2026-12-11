@@ -1,0 +1,165 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE_CONFIG } from '../config/site';
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Termos de Serviço e Uso | Opticore AI',
+    description: 'Termos de Serviço da Opticore AI — regras para uso, responsabilidades e limitações.',
+    url: `${SITE_CONFIG.siteUrl}/terms.html`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_CONFIG.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Termos de Uso', item: `${SITE_CONFIG.siteUrl}/terms.html` },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  canonicalPath="/terms.html"
+  currentPath="/terms.html"
+  description="Termos de Serviço da Opticore AI — regras para uso do site, prestação de serviços, responsabilidades e limitações."
+  structuredData={structuredData}
+  title="Termos de Serviço | Opticore AI"
+>
+  <div class="flex flex-col w-full bg-surface-base text-text-primary">
+    <Breadcrumbs items={[{ label: 'Termos de Uso' }]} />
+
+    <section class="w-full pt-8 pb-20">
+      <div class="max-w-[960px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <article class="rounded-2xl bg-surface-panel border border-border-line p-6 md:p-12 space-y-6">
+          <header class="border-b border-border-line/60 pb-6">
+            <p class="text-[12px] font-extrabold tracking-widest uppercase text-brand-magenta-light mb-2">
+              Relação transparente
+            </p>
+            <h1 class="text-[2rem] md:text-[2.75rem] font-extrabold tracking-tight text-text-primary">
+              Termos de Serviço
+            </h1>
+            <p class="text-[13px] text-text-muted mt-2">
+              Versão: <strong class="text-text-secondary">2026-12-11</strong>
+            </p>
+          </header>
+
+          <p class="text-[15px] leading-relaxed text-text-secondary">
+            Estes Termos de Serviço (“Termos”) regem o uso deste site e dos serviços prestados pela{' '}
+            <strong>Opticore AI</strong>, nome empresarial de <strong>63.759.540 ANDRE LORENTE RODRIGUES</strong>, inscrita no CNPJ
+            sob o nº <strong>63.759.540/0001-73</strong>, com atuação em Minas Gerais, Brasil (doravante “Opticore AI”). Ao acessar
+            o site, aplicam-se as condições de uso pertinentes. O envio de uma solicitação de contato não constitui contratação de serviço.
+          </p>
+
+          <div class="space-y-3">
+            <h2 class="text-[20px] font-bold text-text-primary pt-2">1. Serviços</h2>
+            <p class="text-[15px] text-text-secondary leading-relaxed">
+              A Opticore AI desenvolve e implanta agentes de inteligência artificial e automações para processos empresariais,
+              incluindo atendimento, qualificação, follow-up e rotinas internas, podendo realizar integrações com sistemas do
+              cliente mediante acordo e configuração técnica.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <h2 class="text-[20px] font-bold text-text-primary pt-2">2. Contratação e Propostas</h2>
+            <p class="text-[15px] text-text-secondary leading-relaxed">
+              As condições comerciais, escopo, prazos e responsabilidades serão detalhadas em proposta ou contrato específico
+              celebrado entre as partes. O envio do formulário inicia um contato comercial. A contratação depende da aceitação da proposta ou do instrumento específico. A utilização de um serviço no Portal do Cliente segue as condições aplicáveis àquele serviço. Estes Termos complementam tais contratos.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <h2 class="text-[20px] font-bold text-text-primary pt-2">3. Obrigações do Cliente</h2>
+            <ul class="list-disc pl-6 space-y-2 text-[15px] text-text-secondary leading-relaxed">
+              <li>Fornecer acesso e informações necessárias para integração e operação do serviço.</li>
+              <li>Garantir que dados e materiais disponibilizados não violem direitos de terceiros.</li>
+              <li>Manter credenciais seguras e notificar eventuais incidentes de segurança.</li>
+            </ul>
+          </div>
+
+          <div class="space-y-3">
+            <h2 class="text-[20px] font-bold text-text-primary pt-2">4. Propriedade Intelectual</h2>
+            <p class="text-[15px] text-text-secondary leading-relaxed">
+              Os agentes de IA, códigos, documentação, modelos e materiais fornecidos pela Opticore AI permanecem de sua
+              propriedade, exceto quando acordado de outra forma por contrato. O cliente recebe licença limitada para usar os
+              serviços conforme o contrato.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <h2 class="text-[20px] font-bold text-text-primary pt-2">5. Privacidade e Dados</h2>
+            <p class="text-[15px] text-text-secondary leading-relaxed">
+              O tratamento de dados seguirá a nossa{' '}
+              <a class="text-brand-magenta-light underline hover:text-text-primary" href="/privacy.html">
+                Política de Privacidade
+              </a>{' '}
+              e as cláusulas contratuais aplicáveis. O cliente é responsável por obtenção de consentimentos necessários para dados
+              de titulares quando aplicável.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <h2 class="text-[20px] font-bold text-text-primary pt-2">6. Segurança e Conformidade</h2>
+            <p class="text-[15px] text-text-secondary leading-relaxed">
+              Implementamos medidas razoáveis de segurança; contudo, não garantimos defesa absoluta contra ataques. Notificaremos
+              o cliente conforme requisitos legais em caso de incidente que afete dados pessoais.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <h2 class="text-[20px] font-bold text-text-primary pt-2">7. Limitação de Responsabilidade</h2>
+            <p class="text-[15px] text-text-secondary leading-relaxed">
+              Até o limite permitido por lei, nossa responsabilidade por danos diretos decorrentes do uso do serviço será limitada
+              ao montante pago pelo cliente nos últimos 12 meses. Não nos responsabilizamos por lucros cessantes, perdas indiretas
+              ou danos consequenciais.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <h2 class="text-[20px] font-bold text-text-primary pt-2">8. Rescisão</h2>
+            <p class="text-[15px] text-text-secondary leading-relaxed">
+              Podemos suspender ou encerrar o serviço em caso de descumprimento material destes Termos, violação de leis, ou uso
+              indevido. O cliente pode rescindir conforme cláusulas do contrato específico.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <h2 class="text-[20px] font-bold text-text-primary pt-2">9. Suporte</h2>
+            <p class="text-[15px] text-text-secondary leading-relaxed">
+              Suporte técnico e atualizações serão fornecidos conforme o plano contratado. Nosso contato comercial é{' '}
+              <a class="text-brand-magenta-light underline hover:text-text-primary" href={`mailto:${SITE_CONFIG.email}`}>
+                <strong>{SITE_CONFIG.email}</strong>
+              </a>.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <h2 class="text-[20px] font-bold text-text-primary pt-2">10. Alterações</h2>
+            <p class="text-[15px] text-text-secondary leading-relaxed">
+              Reservamo-nos o direito de alterar estes Termos mediante aviso. Mudanças relevantes serão comunicadas com
+              antecedência razoável.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <h2 class="text-[20px] font-bold text-text-primary pt-2">11. Legislação e Foro</h2>
+            <p class="text-[15px] text-text-secondary leading-relaxed">
+              Estes Termos serão regidos pelas leis do país/estado acordado em contrato. Em caso de litígio, as partes buscarão
+              solução amigável antes de submeter-se ao foro competente indicado no contrato.
+            </p>
+          </div>
+
+          <footer class="pt-6 border-t border-border-line/60 flex flex-wrap items-center justify-between gap-4 text-[13px]">
+            <a class="font-bold text-brand-magenta-light hover:underline" href="/">← Voltar para o início</a>
+            <a class="font-bold text-text-secondary hover:text-text-primary underline" href="/privacy.html">
+              Ler Política de Privacidade
+            </a>
+          </footer>
+        </article>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

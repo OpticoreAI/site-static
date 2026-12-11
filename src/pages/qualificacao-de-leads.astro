@@ -1,0 +1,313 @@
+---
+import AtendimentoFlowBlock from '../components/AtendimentoFlowBlock.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { SITE_CONFIG } from '../config/site';
+
+const faqs = [
+  {
+    q: 'A inteligência artificial substitui a conversa do vendedor?',
+    a: 'Não. A IA não substitui o consultor. Sua função é apoiar a etapa inicial de triagem para que o time comercial receba oportunidades mais organizadas, com contexto prévio validado.',
+  },
+  {
+    q: 'O contato percebe que está respondendo a uma triagem estruturada?',
+    a: 'A comunicação é conduzida com clareza e transparência, evitando questionários excessivos e direcionando o contato rapidamente para a etapa humana adequada.',
+  },
+  {
+    q: 'A solução pode se integrar ao nosso CRM ou sistemas internos?',
+    a: 'Sim, conforme viabilidade técnica avaliada no diagnóstico inicial, estruturamos integrações via API ou webhooks para registrar o resumo e o histórico no fluxo comercial da empresa.',
+  },
+  {
+    q: 'E se o contato fizer perguntas técnicas específicas?',
+    a: 'O fluxo responde apenas sobre o escopo validado pela empresa e encaminha dúvidas complexas ou exceções diretamente para um especialista humano.',
+  },
+];
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Qualificação de Leads com IA',
+    serviceType: 'Triagem e priorização de oportunidades comerciais com supervisão humana',
+    provider: { '@type': 'Organization', name: SITE_CONFIG.brandName, url: `${SITE_CONFIG.siteUrl}/` },
+    url: `${SITE_CONFIG.siteUrl}/qualificacao-de-leads.html`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_CONFIG.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Soluções', item: `${SITE_CONFIG.siteUrl}/solucoes.html` },
+      { '@type': 'ListItem', position: 3, name: 'Qualificação de Leads', item: `${SITE_CONFIG.siteUrl}/qualificacao-de-leads.html` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  canonicalPath="/qualificacao-de-leads.html"
+  currentPath="/qualificacao-de-leads.html"
+  description="Estruture a triagem e priorização de oportunidades comerciais com coleta de contexto e supervisão humana antes da abordagem do seu time."
+  ogImage="/images/dupla-profissionais-realista.webp"
+  structuredData={structuredData}
+  title="Qualificação de Leads com IA | Opticore AI"
+>
+  <div class="flex flex-col w-full bg-surface-base text-text-primary">
+    <Breadcrumbs items={[{ label: 'Soluções', href: '/solucoes.html' }, { label: 'Qualificação de Leads' }]} />
+
+    <!-- HERO -->
+    <section class="relative w-full pt-8 pb-16 lg:pb-24">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <div class="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-brand-magenta/10 border border-brand-magenta/40">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta animate-pulse" />
+              <span class="text-[12px] font-extrabold tracking-widest text-brand-magenta-light uppercase">
+                Automação Personalizada com IA
+              </span>
+            </div>
+            <h1 class="text-[2.125rem] md:text-[3rem] leading-[1.12] font-extrabold tracking-tight text-text-primary max-w-2xl">
+              Qualificação de Leads com Inteligência Artificial para Equipes Comerciais
+            </h1>
+            <p class="text-[15px] md:text-[18px] leading-[1.62] text-text-secondary max-w-xl">
+              Colete informações relevantes, identifique o momento da demanda e entregue oportunidades estruturadas para seus consultores com agilidade e supervisão humana.
+            </p>
+            <div class="flex flex-wrap items-center gap-4 pt-1">
+              <a
+                class="inline-flex items-center justify-center gradient-action text-white font-extrabold text-[15px] px-7 py-3.5 rounded-[10px] shadow-cta hover:shadow-cta-hover hover:-translate-y-0.5 transition-all"
+                href="/contato.html"
+              >
+                <span>Estruturar qualificação de leads</span>
+                <span class="material-symbols-outlined ml-2 text-[18px]">arrow_forward</span>
+              </a>
+              <a
+                aria-label={SITE_CONFIG.whatsapp.ariaLabel}
+                class="inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-hover text-[#08091C] font-bold text-[15px] px-6 py-3.5 rounded-[10px] transition-colors"
+                href={SITE_CONFIG.whatsapp.urlAutomacao}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <WhatsAppIcon class="w-4 h-4" />
+                <span>{SITE_CONFIG.whatsapp.ctaLabel}</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 max-w-lg border-t border-border-line/40">
+              <div>
+                <span class="font-numeral text-brand-magenta-light text-[16px] font-bold block">Triagem</span>
+                <span class="text-[12px] text-text-subtle">Critérios objetivos definidos com o time</span>
+              </div>
+              <div>
+                <span class="font-numeral text-brand-violet-text text-[16px] font-bold block">Agilidade</span>
+                <span class="text-[12px] text-text-subtle">Recepção inicial organizada</span>
+              </div>
+              <div>
+                <span class="font-numeral text-brand-indigo-text text-[16px] font-bold block">Foco</span>
+                <span class="text-[12px] text-text-subtle">Mais contexto antes da abordagem</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 relative">
+            <div class="relative rounded-2xl overflow-hidden bg-surface-panel border border-border-line shadow-2xl">
+              <img
+                alt="Consultores analisando critérios e fluxo de qualificação de leads"
+                class="w-full h-[360px] md:h-[420px] object-cover object-center"
+                decoding="async"
+                fetchpriority="high"
+                height="420"
+                sizes="(max-width: 1024px) 100vw, 540px"
+                src="/images/dupla-profissionais-realista-1200w.webp"
+                srcset="/images/dupla-profissionais-realista-640w.webp 640w, /images/dupla-profissionais-realista-1200w.webp 1200w"
+                width="600"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-surface-base via-surface-panel/30 to-transparent" />
+              <div class="absolute bottom-4 left-4 right-4 bg-surface-panel/95 backdrop-blur-md p-4 rounded-xl border border-border-line">
+                <div class="flex items-center justify-between pb-2">
+                  <span class="text-[12px] font-bold text-text-primary uppercase tracking-wide">
+                    Exemplo ilustrativo de ficha
+                  </span>
+                  <span class="px-2 py-0.5 rounded-full bg-brand-magenta/20 text-brand-magenta-light text-[12px] font-bold">
+                    Prioridade definida
+                  </span>
+                </div>
+                <div class="space-y-1.5 text-[12px] text-text-secondary">
+                  <div class="flex justify-between bg-surface-base/60 px-2.5 py-1 rounded">
+                    <span class="text-text-subtle">Contexto:</span>
+                    <span class="text-text-primary font-semibold">Necessidade mapeada na triagem</span>
+                  </div>
+                  <div class="flex justify-between bg-surface-base/60 px-2.5 py-1 rounded">
+                    <span class="text-text-subtle">Encaminhamento:</span>
+                    <span class="text-brand-indigo-text font-semibold">Consultor comercial responsável</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16 py-12 w-full"><AtendimentoFlowBlock /></section>
+
+    <!-- DESAFIOS -->
+    <section class="w-full py-16 bg-surface-panel/40 border-y border-border-line/40">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="max-w-2xl mb-10">
+          <span class="text-[12px] font-extrabold tracking-widest text-brand-indigo-text uppercase">
+            Fricções no Funil
+          </span>
+          <h2 class="text-[1.9375rem] md:text-[2.65rem] font-bold text-text-primary mt-1 mb-3">
+            Desafios Comerciais na Entrada de Contatos
+          </h2>
+          <p class="text-[15px] md:text-[16px] text-text-secondary">
+            Sem filtro e contexto na recepção, o time comercial perde tempo respondendo demandas fora de perfil enquanto oportunidades relevantes esperam.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-surface-panel p-6 rounded-xl border border-border-line">
+            <span class="material-symbols-outlined text-brand-magenta text-[26px] mb-3 block">hourglass_disabled</span>
+            <h3 class="text-[18px] font-bold text-text-primary mb-2">Tempo gasto sem triagem prévia</h3>
+            <p class="text-[14px] text-text-secondary leading-relaxed">
+              Vendedores dedicam parte da agenda a contatos sem aderência à oferta ou em momento incompatível de compra.
+            </p>
+          </div>
+          <div class="bg-surface-panel p-6 rounded-xl border border-border-line">
+            <span class="material-symbols-outlined text-brand-violet-text text-[26px] mb-3 block">schedule_send</span>
+            <h3 class="text-[18px] font-bold text-text-primary mb-2">Demora fora do horário comercial</h3>
+            <p class="text-[14px] text-text-secondary leading-relaxed">
+              Contatos que chegam à noite ou em finais de semana ficam sem recepção organizada até o próximo dia útil.
+            </p>
+          </div>
+          <div class="bg-surface-panel p-6 rounded-xl border border-border-line">
+            <span class="material-symbols-outlined text-brand-indigo-text text-[26px] mb-3 block">rule</span>
+            <h3 class="text-[18px] font-bold text-text-primary mb-2">Falta de padronização no diagnóstico</h3>
+            <p class="text-[14px] text-text-secondary leading-relaxed">
+              Cada atendimento coleta informações diferentes, dificultando a priorização e gerando reuniões pouco objetivas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 PILARES DA QUALIFICAÇÃO -->
+    <section class="w-full py-16 lg:py-24">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="max-w-2xl mb-12">
+          <span class="text-[12px] font-extrabold tracking-widest text-brand-magenta-light uppercase">
+            Arquitetura da Solução
+          </span>
+          <h2 class="text-[1.9375rem] md:text-[2.65rem] font-bold text-text-primary mt-1 mb-3">
+            Como estruturamos a Qualificação Dinâmica
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="bg-surface-panel p-7 rounded-xl border border-border-line">
+            <span class="font-numeral text-brand-magenta-light text-[14px] block mb-3">PILAR 01</span>
+            <h3 class="text-[18px] font-bold text-text-primary mb-2">Coleta Conversacional Clara</h3>
+            <p class="text-[14px] text-text-secondary leading-relaxed">
+              Perguntas objetivas e naturais sobre necessidade, setor e momento da empresa antes de transferir para o time comercial.
+            </p>
+          </div>
+          <div class="bg-surface-panel p-7 rounded-xl border border-border-line">
+            <span class="font-numeral text-brand-violet-text text-[14px] block mb-3">PILAR 02</span>
+            <h3 class="text-[18px] font-bold text-text-primary mb-2">Critérios Parametrizados</h3>
+            <p class="text-[14px] text-text-secondary leading-relaxed">
+              Regras definidas com a liderança comercial para classificar prioridade e encaminhar ao canal correto com transparência.
+            </p>
+          </div>
+          <div class="bg-surface-panel p-7 rounded-xl border border-border-line">
+            <span class="font-numeral text-brand-indigo-text text-[14px] block mb-3">PILAR 03</span>
+            <h3 class="text-[18px] font-bold text-text-primary mb-2">Resumo Pronto para o Consultor</h3>
+            <p class="text-[14px] text-text-secondary leading-relaxed">
+              O vendedor recebe os dados organizados e o histórico completo da conversa, integrável aos sistemas internos conforme escopo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="w-full py-16 bg-surface-panel/30 border-y border-border-line/40">
+      <div class="max-w-[960px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="text-center mb-10">
+          <span class="text-[12px] font-extrabold tracking-widest text-brand-indigo-text uppercase">Esclarecimentos</span>
+          <h2 class="text-[1.9375rem] md:text-[2.5rem] font-bold text-text-primary mt-2">Perguntas Frequentes</h2>
+        </div>
+
+        <div class="space-y-3">
+          {
+            faqs.map((faq) => (
+              <details class="group bg-surface-panel rounded-xl border border-border-line overflow-hidden">
+                <summary class="p-5 flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-[16px] text-text-primary">
+                  <span>{faq.q}</span>
+                  <span class="material-symbols-outlined text-text-subtle group-open:rotate-180 transition-transform">
+                    expand_more
+                  </span>
+                </summary>
+                <div class="px-5 pb-5 text-[14px] md:text-[15px] text-text-secondary leading-relaxed">
+                  {faq.a}
+                </div>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPLEMENTARES + CTA -->
+    <section class="w-full py-16">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16 space-y-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <a class="p-6 rounded-xl bg-surface-panel border border-border-line hover:border-whatsapp/60 transition-all" href="/atendimento-whatsapp-ia.html">
+            <h3 class="text-[18px] font-bold text-text-primary mb-2">Atendimento WhatsApp com IA</h3>
+            <p class="text-[14px] text-text-secondary mb-3">Leve a triagem estruturada para o atendimento inicial no WhatsApp com supervisão humana.</p>
+            <span class="text-[13px] font-bold text-whatsapp">Conhecer Atendimento WhatsApp →</span>
+          </a>
+          <a class="p-6 rounded-xl bg-surface-panel border border-border-line hover:border-brand-violet-text/60 transition-all" href="/automacao-processos-empresariais.html">
+            <h3 class="text-[18px] font-bold text-text-primary mb-2">Automação de Processos Empresariais</h3>
+            <p class="text-[14px] text-text-secondary mb-3">Conecte a entrada de leads às etapas operacionais e administrativas seguintes.</p>
+            <span class="text-[13px] font-bold text-brand-violet-text">Conhecer Automação de Processos →</span>
+          </a>
+        </div>
+
+        <div class="rounded-2xl gradient-surface-contact border border-border-contact p-8 md:p-12 text-center">
+          <h2 class="text-[1.85rem] md:text-[2.5rem] font-extrabold text-text-primary mb-3">
+            Pronto para organizar a entrada do seu funil comercial?
+          </h2>
+          <p class="text-[15px] md:text-[17px] text-text-secondary max-w-2xl mx-auto mb-7">
+            Converse com a Opticore AI para desenhar critérios claros de triagem alinhados à realidade da sua equipe de vendas.
+          </p>
+          <div class="flex flex-wrap justify-center gap-4">
+            <a class="inline-flex items-center gap-2 px-7 py-3.5 rounded-[10px] gradient-action text-white font-extrabold text-[15px]" href="/contato.html">
+              <span>Quero qualificar meus contatos</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
+            <a
+              aria-label={SITE_CONFIG.whatsapp.ariaLabel}
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-[10px] bg-whatsapp hover:bg-whatsapp-hover text-[#08091C] font-bold text-[15px] transition-colors"
+              href={SITE_CONFIG.whatsapp.urlAutomacao}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <WhatsAppIcon class="w-4 h-4" />
+              <span>{SITE_CONFIG.whatsapp.ctaLabel}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

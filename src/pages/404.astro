@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { SITE_CONFIG } from '../config/site';
+---
+
+<BaseLayout
+  canonicalPath="/404.html"
+  currentPath="/404.html"
+  description="Página não encontrada no site institucional da Opticore AI. Acesse nossas soluções ou fale diretamente com a equipe."
+  noindex={true}
+  title="Página não encontrada (404) | Opticore AI"
+>
+  <section class="w-full py-20 lg:py-28 bg-surface-base text-text-primary">
+    <div class="max-w-[920px] mx-auto px-[18px] md:px-7 lg:px-16 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-magenta/10 border border-brand-magenta/40 mb-6">
+        <span class="font-numeral text-[12px] font-bold tracking-widest text-brand-magenta-light uppercase">
+          Erro 404
+        </span>
+      </div>
+
+      <h1 class="text-[2.25rem] md:text-[3.25rem] leading-[1.12] font-extrabold tracking-tight text-text-primary mb-5">
+        Esta página não foi encontrada.
+      </h1>
+
+      <p class="text-[16px] md:text-[18px] text-text-secondary max-w-xl mx-auto mb-10 leading-relaxed">
+        O endereço acessado pode ter sido alterado ou não existir mais. Utilize os caminhos abaixo para continuar navegando pelo site da Opticore AI.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 mb-14">
+        <a
+          class="inline-flex items-center justify-center gradient-action text-white font-extrabold text-[15px] px-7 py-3.5 rounded-[10px] shadow-cta hover:shadow-cta-hover transition-all"
+          href="/"
+        >
+          <span>Ir para a página inicial</span>
+          <span class="material-symbols-outlined ml-2 text-[18px]">home</span>
+        </a>
+
+        <a
+          class="inline-flex items-center justify-center bg-surface-panel hover:bg-surface-container border border-border-line text-text-primary font-bold text-[15px] px-6 py-3.5 rounded-[10px] transition-colors"
+          href="/solucoes.html"
+        >
+          <span>Ver soluções</span>
+          <span class="material-symbols-outlined ml-2 text-[18px]">arrow_forward</span>
+        </a>
+
+        <a
+          aria-label={SITE_CONFIG.whatsapp.ariaLabel}
+          class="inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-hover text-[#08091C] font-bold text-[15px] px-6 py-3.5 rounded-[10px] transition-colors"
+          href={SITE_CONFIG.whatsapp.urlWithGreeting}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <WhatsAppIcon class="w-4 h-4" />
+          <span>{SITE_CONFIG.whatsapp.ctaLabel}</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+        <a class="p-5 rounded-xl bg-surface-panel border border-border-line hover:border-brand-magenta/50 transition-colors" href="/como-trabalhamos.html">
+          <h2 class="text-[15px] font-bold text-text-primary mb-1">Como Trabalhamos</h2>
+          <p class="text-[13px] text-text-secondary">Conheça nossa metodologia prática e governança.</p>
+        </a>
+        <a class="p-5 rounded-xl bg-surface-panel border border-border-line hover:border-brand-violet-text/50 transition-colors" href="/diagnostico-operacional-com-ia.html">
+          <h2 class="text-[15px] font-bold text-text-primary mb-1">Diagnóstico Operacional</h2>
+          <p class="text-[13px] text-text-secondary">Estruture indicadores e avalie prioridades.</p>
+        </a>
+        <a class="p-5 rounded-xl bg-surface-panel border border-border-line hover:border-brand-blue-accent/50 transition-colors" href="/contato.html">
+          <h2 class="text-[15px] font-bold text-text-primary mb-1">Contato Comercial</h2>
+          <p class="text-[13px] text-text-secondary">Envie sua solicitação ou fale via WhatsApp.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

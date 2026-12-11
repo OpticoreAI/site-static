@@ -1,0 +1,14 @@
+---
+const stages = [
+  {title:'Origem do contato',text:'O interessado chega pelo canal definido pela empresa.'},
+  {title:'Necessidade apresentada',text:'O fluxo identifica o contexto do pedido.'},
+  {title:'Informações fornecidas pelo interessado',text:'São organizados apenas os dados necessários ao atendimento.'},
+  {title:'Próximo passo definido para o atendimento',text:'A equipe recebe o contexto e assume a próxima ação conforme o escopo.'},
+];
+---
+<div class="rounded-2xl bg-surface-panel border border-border-line p-6">
+  <span class="text-[12px] font-extrabold uppercase tracking-widest text-brand-violet-text">Fluxo conceitual</span>
+  <h3 class="text-[20px] font-bold text-text-primary mt-2 mb-5">Do primeiro contato ao próximo passo</h3>
+  <ol class="flex flex-col gap-3">{stages.map((stage,i)=><li class="flex gap-3 p-3.5 rounded-lg bg-surface-container"><span class="font-numeral text-brand-magenta-light shrink-0">{String(i+1).padStart(2,'0')}</span><div><p class="text-[14px] font-bold text-text-primary">{stage.title}</p><p class="text-[13px] text-text-secondary">{stage.text}</p></div></li>)}</ol>
+  <p class="mt-4 text-[12px] text-text-muted">Exemplo conceitual, não uma tela de produto ou atendimento real. Etapas definidas conforme cada projeto.</p>
+</div>

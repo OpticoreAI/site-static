@@ -1,0 +1,284 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { SITE_CONFIG } from '../config/site';
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Automação de Processos Empresariais',
+    serviceType: 'Integração de rotinas e automação de processos corporativos com supervisão humana',
+    provider: { '@type': 'Organization', name: SITE_CONFIG.brandName, url: `${SITE_CONFIG.siteUrl}/` },
+    url: `${SITE_CONFIG.siteUrl}/automacao-processos-empresariais.html`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_CONFIG.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Soluções', item: `${SITE_CONFIG.siteUrl}/solucoes.html` },
+      { '@type': 'ListItem', position: 3, name: 'Automação de Processos Empresariais', item: `${SITE_CONFIG.siteUrl}/automacao-processos-empresariais.html` },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  canonicalPath="/automacao-processos-empresariais.html"
+  currentPath="/automacao-processos-empresariais.html"
+  description="Reduza atritos e tarefas manuais repetitivas integrando sistemas e rotinas empresariais com rastreabilidade e controle humano."
+  ogImage="/images/reuniao-estrategica.webp"
+  structuredData={structuredData}
+  title="Automação de Processos Empresariais | Opticore AI"
+>
+  <div class="flex flex-col w-full bg-surface-base text-text-primary">
+    <Breadcrumbs items={[{ label: 'Soluções', href: '/solucoes.html' }, { label: 'Automação de Processos Empresariais' }]} />
+
+    <!-- HERO -->
+    <section class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16 pt-8 pb-16 lg:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 flex flex-col gap-6">
+          <div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-surface-container border border-border-line">
+            <span class="w-2 h-2 rounded-full bg-brand-magenta animate-pulse" />
+            <span class="text-[12px] font-extrabold text-brand-magenta-light uppercase tracking-wider">
+              Automação Personalizada com IA
+            </span>
+          </div>
+          <h1 class="text-[2.125rem] md:text-[3.25rem] leading-[1.12] font-bold tracking-[-0.04em] text-text-primary">
+            Automação de Processos Empresariais para Reduzir Atritos e Erros Manuais
+          </h1>
+          <p class="text-[15px] md:text-[18px] leading-[1.62] text-text-secondary max-w-2xl">
+            Conecte ferramentas, elimine retrabalho em rotinas repetitivas e estruture fluxos operacionais com rastreabilidade, controle humano e implantação gradual.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-1">
+            <a
+              class="inline-flex items-center justify-center font-extrabold text-[15px] text-white gradient-action px-7 py-3.5 rounded-[10px] shadow-cta hover:shadow-cta-hover hover:-translate-y-0.5 transition-all"
+              href="/contato.html"
+            >
+              <span>Avaliar meus processos</span>
+              <span class="material-symbols-outlined ml-2 text-[19px]">arrow_forward</span>
+            </a>
+            <a
+              aria-label={SITE_CONFIG.whatsapp.ariaLabel}
+              class="inline-flex items-center justify-center gap-2 font-bold text-[15px] text-[#08091C] bg-whatsapp hover:bg-whatsapp-hover px-6 py-3.5 rounded-[10px] transition-colors"
+              href={SITE_CONFIG.whatsapp.urlAutomacao}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <WhatsAppIcon class="w-4 h-4" />
+              <span>{SITE_CONFIG.whatsapp.ctaLabel}</span>
+            </a>
+          </div>
+          <div class="flex flex-wrap items-center gap-5 pt-2 text-text-muted text-[12px]">
+            <span class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-brand-magenta-light text-[16px]">verified_user</span>
+              Rastreabilidade estruturada
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-brand-indigo-text text-[16px]">sync</span>
+              Integração conforme viabilidade
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-brand-blue-accent text-[16px]">bolt</span>
+              Implantação gradual por prioridade
+            </span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="relative rounded-2xl overflow-hidden shadow-2xl bg-surface-panel border border-border-line">
+            <img
+              alt="Consultores de tecnologia revisando arquitetura de automação de processos empresariais"
+              class="w-full h-[340px] md:h-[420px] object-cover object-center"
+              decoding="async"
+              fetchpriority="high"
+              height="420"
+              sizes="(max-width: 1024px) 100vw, 540px"
+              src="/images/equipe-enterprise-1200w.webp"
+              srcset="/images/equipe-enterprise-640w.webp 640w, /images/equipe-enterprise-1200w.webp 1200w"
+              width="600"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-surface-base via-surface-base/40 to-transparent" />
+            <div class="absolute bottom-4 left-4 right-4 bg-surface-panel/95 backdrop-blur-md p-4 rounded-xl border border-border-line">
+              <div class="flex items-center justify-between pb-2">
+                <span class="text-[12px] font-bold uppercase tracking-wider text-text-primary">
+                  Automação de Rotinas
+                </span>
+                <span class="text-[12px] text-brand-magenta-light font-semibold">
+                  Fluxos estruturados com validação
+                </span>
+              </div>
+              <div class="w-full bg-surface-container-highest rounded-full h-2 overflow-hidden flex">
+                <div class="bg-brand-magenta h-full w-2/5" />
+                <div class="bg-brand-violet-text h-full w-2/5" />
+                <div class="bg-brand-blue-accent h-full w-1/5" />
+              </div>
+              <div class="flex justify-between items-center pt-2 text-[12px] text-text-subtle">
+                <span>Entrada de Dados</span>
+                <span>Regras de Negócio</span>
+                <span>Revisão Humana</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GARGALOS -->
+    <section class="w-full bg-surface-panel py-16 border-y border-border-line/40">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="max-w-2xl mb-10">
+          <span class="text-[12px] font-extrabold text-brand-magenta-light uppercase tracking-wider">
+            Identificação de Gargalos
+          </span>
+          <h2 class="text-[1.9375rem] md:text-[2.65rem] font-bold text-text-primary mt-1 mb-3">
+            Gargalos Operacionais Típicos
+          </h2>
+          <p class="text-[15px] md:text-[16px] text-text-secondary">
+            Fricções diárias costumam se acumular em microatividades manuais, drenando tempo da equipe e gerando retrabalho.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl bg-surface-container border border-border-line">
+            <span class="material-symbols-outlined text-2xl text-brand-magenta-light mb-3 block">hourglass_empty</span>
+            <h3 class="text-[18px] font-bold text-text-primary mb-2">Tarefas Repetitivas e Manuais</h3>
+            <p class="text-[14px] text-text-secondary leading-relaxed">
+              Equipes ocupadas preenchendo formulários, copiando dados entre telas e consolidando relatórios estáticos manualmente.
+            </p>
+          </div>
+          <div class="p-6 rounded-2xl bg-surface-container border border-border-line">
+            <span class="material-symbols-outlined text-2xl text-brand-violet-text mb-3 block">table_rows_narrow</span>
+            <h3 class="text-[18px] font-bold text-text-primary mb-2">Informações Desencontradas</h3>
+            <p class="text-[14px] text-text-secondary leading-relaxed">
+              Dados dispersos entre planilhas, e-mails e sistemas internos dificultam a conferência e aumentam o risco de divergência.
+            </p>
+          </div>
+          <div class="p-6 rounded-2xl bg-surface-container border border-border-line">
+            <span class="material-symbols-outlined text-2xl text-brand-blue-accent mb-3 block">visibility_off</span>
+            <h3 class="text-[18px] font-bold text-text-primary mb-2">Falta de Rastreabilidade</h3>
+            <p class="text-[14px] text-text-secondary leading-relaxed">
+              Ausência de registro claro das etapas de aprovação, alteração de status e responsáveis por cada tarefa.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÁREAS DE APLICAÇÃO -->
+    <section class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16 py-16 lg:py-24 w-full" id="metodologia">
+      <div class="max-w-2xl mb-12">
+        <span class="text-[12px] font-extrabold text-brand-magenta-light uppercase tracking-wider">
+          Escopo de Atuação
+        </span>
+        <h2 class="text-[1.9375rem] md:text-[2.65rem] font-bold text-text-primary mt-1 mb-3">
+          Áreas de Aplicação nas Empresas
+        </h2>
+        <p class="text-[15px] md:text-[16px] text-text-secondary">
+          Mapeamos e automatizamos rotinas prioritárias respeitando os sistemas que a empresa já utiliza, sempre mediante diagnóstico de viabilidade.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 rounded-2xl bg-surface-panel border border-border-line">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-numeral text-brand-magenta font-bold">01</span>
+            <span class="material-symbols-outlined text-text-muted">payments</span>
+          </div>
+          <h3 class="text-[17px] font-bold text-text-primary mb-2">Rotinas Administrativas</h3>
+          <p class="text-[14px] text-text-secondary leading-relaxed">
+            Organização de fluxos de aprovação, conferência documental e avisos operacionais internos.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-surface-panel border border-border-line">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-numeral text-brand-violet-text font-bold">02</span>
+            <span class="material-symbols-outlined text-text-muted">local_shipping</span>
+          </div>
+          <h3 class="text-[17px] font-bold text-text-primary mb-2">Operações Internas</h3>
+          <p class="text-[14px] text-text-secondary leading-relaxed">
+            Triagem de ordens de serviço, atualização de status e distribuição de demandas entre setores.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-surface-panel border border-border-line">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-numeral text-brand-indigo-text font-bold">03</span>
+            <span class="material-symbols-outlined text-text-muted">support_agent</span>
+          </div>
+          <h3 class="text-[17px] font-bold text-text-primary mb-2">Suporte e Triagem</h3>
+          <p class="text-[14px] text-text-secondary leading-relaxed">
+            Classificação inicial de solicitações e encaminhamento com contexto para a equipe responsável.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-surface-panel border border-border-line">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-numeral text-brand-blue-accent font-bold">04</span>
+            <span class="material-symbols-outlined text-text-muted">sync_saved_locally</span>
+          </div>
+          <h3 class="text-[17px] font-bold text-text-primary mb-2">Integração de Cadastros</h3>
+          <p class="text-[14px] text-text-secondary leading-relaxed">
+            Sincronização assistida entre atendimento, planilhas e sistemas internos da empresa.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOLUÇÕES COMPLEMENTARES -->
+    <section class="w-full py-16 bg-surface-panel/50 border-t border-border-line/40">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <h2 class="text-[1.75rem] md:text-[2.25rem] font-bold text-text-primary mb-8">
+          Soluções Complementares
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <a class="p-6 rounded-xl bg-surface-panel border border-border-line hover:border-whatsapp/60 transition-all" href="/atendimento-whatsapp-ia.html">
+            <h3 class="text-[18px] font-bold text-text-primary mb-2">Atendimento WhatsApp com IA</h3>
+            <p class="text-[14px] text-text-secondary mb-3">Organize a triagem de conversas no WhatsApp conectada aos seus fluxos internos.</p>
+            <span class="text-[13px] font-bold text-whatsapp">Explorar atendimento com IA →</span>
+          </a>
+          <a class="p-6 rounded-xl bg-surface-panel border border-border-line hover:border-brand-magenta/60 transition-all" href="/qualificacao-de-leads.html">
+            <h3 class="text-[18px] font-bold text-text-primary mb-2">Qualificação de Leads</h3>
+            <p class="text-[14px] text-text-secondary mb-3">Estruture a coleta de contexto e priorização de oportunidades para o time comercial.</p>
+            <span class="text-[13px] font-bold text-brand-magenta-light">Explorar qualificação de leads →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="w-full py-16">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="rounded-3xl p-8 md:p-12 gradient-surface-contact border border-border-contact flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div class="max-w-2xl">
+            <h2 class="text-[1.85rem] md:text-[2.5rem] font-bold text-text-primary mb-3">
+              Vamos mapear qual processo destravar primeiro?
+            </h2>
+            <p class="text-[15px] md:text-[17px] text-text-secondary">
+              Comece por uma prioridade operacional com escopo claro, testes guiados e participação humana.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-4 shrink-0">
+            <a class="inline-flex items-center gap-2 px-7 py-3.5 rounded-[10px] gradient-action text-white font-extrabold text-[15px]" href="/contato.html">
+              <span>Solicitar diagnóstico</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
+            <a
+              aria-label={SITE_CONFIG.whatsapp.ariaLabel}
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-[10px] bg-whatsapp hover:bg-whatsapp-hover text-[#08091C] font-bold text-[15px] transition-colors"
+              href={SITE_CONFIG.whatsapp.urlAutomacao}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <WhatsAppIcon class="w-4 h-4" />
+              <span>{SITE_CONFIG.whatsapp.ctaLabel}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

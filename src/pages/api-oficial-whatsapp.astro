@@ -1,0 +1,358 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { SITE_CONFIG } from '../config/site';
+
+const capabilities = [
+  {
+    icon: 'hub',
+    color: 'text-whatsapp',
+    title: 'Benefícios da Comunicação Integrada',
+    desc: 'Centralização do histórico de conversas, redução de ruídos entre canais e maior visibilidade sobre a jornada do cliente, conforme os sistemas integrados na implantação.',
+  },
+  {
+    icon: 'shield_lock',
+    color: 'text-brand-magenta-light',
+    title: 'Segurança e Governança',
+    desc: 'Configuração orientada a boas práticas de privacidade, controle de acesso da equipe e alinhamento às diretrizes da plataforma, observando as políticas aplicáveis antes da operação.',
+  },
+  {
+    icon: 'account_tree',
+    color: 'text-brand-violet-text',
+    title: 'Possibilidades de Automação',
+    desc: 'Triagem inicial estruturada, encaminhamento para setores responsáveis e integração com fluxos comerciais ou operacionais definidos sob medida para o negócio.',
+  },
+  {
+    icon: 'supervisor_account',
+    color: 'text-brand-blue-accent',
+    title: 'Supervisão Humana',
+    desc: 'A tecnologia apoia o atendimento sem substituir o critério da sua equipe: pontos de transbordo humano garantem acompanhamento próximo em situações sensíveis.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Posso continuar usando o aplicativo WhatsApp Business no mesmo número?',
+    a: 'Quando a conta e o número atendem aos critérios de elegibilidade da plataforma para coexistência, é possível manter o aplicativo WhatsApp Business em paralelo à conexão oficial via API.',
+  },
+  {
+    q: 'A conexão à API oficial elimina qualquer risco de restrições na conta?',
+    a: 'Não há garantia absoluta contra restrições. A operação permanece sujeita às políticas de uso e qualidade da plataforma; por isso, estruturamos boas práticas de envio, opt-in e governança desde a implantação.',
+  },
+  {
+    q: 'Como funciona a contratação e o início da implantação?',
+    a: 'Realizamos uma avaliação inicial do seu cenário, verificamos elegibilidade e necessidades de integração e conduzimos a implantação assistida junto à sua equipe.',
+  },
+];
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'API Oficial do WhatsApp',
+    serviceType: 'Implantação e integração da API oficial WhatsApp Business Platform com governança e coexistência quando elegível',
+    provider: { '@type': 'Organization', name: SITE_CONFIG.brandName, url: `${SITE_CONFIG.siteUrl}/` },
+    url: `${SITE_CONFIG.siteUrl}/api-oficial-whatsapp.html`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_CONFIG.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Soluções', item: `${SITE_CONFIG.siteUrl}/solucoes.html` },
+      { '@type': 'ListItem', position: 3, name: 'API Oficial do WhatsApp', item: `${SITE_CONFIG.siteUrl}/api-oficial-whatsapp.html` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  canonicalPath="/api-oficial-whatsapp.html"
+  currentPath="/api-oficial-whatsapp.html"
+  description="Conecte seu número empresarial à API oficial do WhatsApp Business Platform com segurança, governança, automação assistida e coexistência quando elegível."
+  ogImage="/images/equipe-enterprise.webp"
+  structuredData={structuredData}
+  title="API Oficial do WhatsApp | Opticore AI"
+>
+  <div class="flex flex-col w-full bg-surface-base text-text-primary">
+    <Breadcrumbs items={[{ label: 'Soluções', href: '/solucoes.html' }, { label: 'API Oficial do WhatsApp' }]} />
+
+    <!-- 1. HERO -->
+    <section class="relative w-full pt-8 pb-16 lg:pb-24">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <div class="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-whatsapp/10 border border-whatsapp/40">
+              <span class="w-1.5 h-1.5 rounded-full bg-whatsapp" />
+              <span class="text-[12px] font-extrabold tracking-widest text-whatsapp uppercase">
+                WhatsApp Business Platform
+              </span>
+            </div>
+            <h1 class="text-[2.125rem] md:text-[3rem] leading-[1.12] font-extrabold tracking-tight text-text-primary max-w-2xl">
+              Portal Opticore: conecte sua empresa à <span class="text-whatsapp">API oficial do WhatsApp.</span>
+            </h1>
+            <p class="text-[15px] md:text-[18px] leading-[1.62] text-text-secondary max-w-xl">
+              Conheça o Portal Opticore, disponível para conexão do número empresarial à API oficial do WhatsApp Business Platform, com coexistência quando elegível. Você pode acessar o produto ou conversar com a equipe para entender as etapas e condições.
+            </p>
+            <div class="flex flex-wrap items-center gap-3.5 pt-1">
+              <a
+                class="inline-flex items-center justify-center gap-2 gradient-action text-white font-extrabold text-[15px] px-7 py-3.5 rounded-[10px] shadow-cta hover:shadow-cta-hover hover:-translate-y-0.5 transition-all"
+                data-product="api_oficial_whatsapp"
+                data-track="portal_product_click"
+                href={SITE_CONFIG.portal.whatsappApiProductUrl}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span>{SITE_CONFIG.portal.whatsappApiProductLabel}</span>
+                <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+              </a>
+              <a
+                aria-label={SITE_CONFIG.whatsapp.ariaLabel}
+                class="inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-hover text-[#08091C] font-extrabold text-[15px] px-6 py-3.5 rounded-[10px] transition-colors"
+                href={SITE_CONFIG.whatsapp.urlPortal}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <WhatsAppIcon class="w-4 h-4" />
+                <span>{SITE_CONFIG.whatsapp.ctaLabel}</span>
+              </a>
+              <a
+                class="inline-flex items-center justify-center bg-surface-panel hover:bg-surface-container border border-brand-magenta/60 hover:border-brand-magenta text-text-primary font-extrabold text-[15px] px-6 py-3.5 rounded-[10px] transition-all"
+                href="/contato.html"
+              >
+                <span>Fale com um especialista</span>
+                <span class="material-symbols-outlined ml-2 text-[18px]">arrow_forward</span>
+              </a>
+            </div>
+            <div class="pt-3 flex flex-wrap items-center gap-4 text-text-muted text-[13px]">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-whatsapp text-[18px]">verified_user</span>
+                <span>Conexão oficial via API</span>
+              </div>
+              <span class="w-1 h-1 rounded-full bg-outline-variant hidden sm:inline-block" />
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-brand-magenta-light text-[18px]">sync_alt</span>
+                <span>Coexistência quando elegível</span>
+              </div>
+              <span class="w-1 h-1 rounded-full bg-outline-variant hidden sm:inline-block" />
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-secondary text-[18px]">supervisor_account</span>
+                <span>Supervisão humana</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 relative flex flex-col gap-4">
+            <div class="relative rounded-2xl overflow-hidden border border-border-line shadow-2xl bg-surface-panel">
+              <img
+                alt="Profissionais avaliando integração de canais de comunicação em escritório"
+                class="w-full h-[280px] md:h-[320px] object-cover object-center"
+                decoding="async"
+                fetchpriority="high"
+                height="320"
+                sizes="(max-width: 1024px) 100vw, 540px"
+                src="/images/equipe-enterprise-1200w.webp"
+                srcset="/images/equipe-enterprise-640w.webp 640w, /images/equipe-enterprise-1200w.webp 1200w"
+                width="540"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-surface-panel via-surface-panel/30 to-transparent" />
+              <div class="absolute bottom-3 left-4 right-4">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-surface-panel/90 border border-border-line text-[12px] text-text-secondary font-medium">
+                  <span class="w-2 h-2 rounded-full bg-whatsapp" />
+                  Comunicação Corporativa Estruturada
+                </span>
+              </div>
+            </div>
+
+            <div class="rounded-2xl p-5 bg-surface-panel border border-border-line flex flex-col gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-whatsapp flex items-center justify-center text-[#08091C] shrink-0">
+                  <WhatsAppIcon class="w-5 h-5" />
+                </div>
+                <div>
+                  <div class="text-[15px] font-bold text-text-primary">WhatsApp Business Platform</div>
+                  <div class="text-[12px] text-text-muted">Arquitetura oficial para operação empresarial</div>
+                </div>
+              </div>
+              <p class="text-[13px] text-text-secondary">
+                Implantação assistida, respeitando os critérios técnicos e políticas da plataforma vigentes para cada conta.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CONEXÃO E COEXISTÊNCIA -->
+    <section class="w-full py-16 bg-surface-panel/40 border-y border-border-line/40">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="max-w-3xl mb-10">
+          <span class="text-[12px] font-extrabold tracking-widest text-whatsapp uppercase">
+            Arquitetura de Conexão
+          </span>
+          <h2 class="text-[1.75rem] md:text-[2.375rem] font-extrabold text-text-primary mt-2">
+            Conexão oficial do número empresarial e coexistência
+          </h2>
+          <p class="text-[15px] text-text-secondary mt-3">
+            Estruturamos a integração da conta empresarial à API oficial do WhatsApp de acordo com o momento operacional e elegibilidade técnica do número.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
+          <article class="p-7 md:p-8 rounded-2xl bg-surface-panel border border-border-line flex flex-col gap-4">
+            <div class="w-12 h-12 rounded-xl bg-whatsapp/15 border border-whatsapp/30 flex items-center justify-center text-whatsapp">
+              <span class="material-symbols-outlined text-[26px]">link</span>
+            </div>
+            <h3 class="text-[20px] font-bold text-text-primary">
+              Conexão de Números Empresariais à API Oficial
+            </h3>
+            <p class="text-[15px] text-text-secondary leading-relaxed">
+              Conecte o número comercial da sua empresa à infraestrutura da WhatsApp Business Platform, permitindo comunicação integrada com sistemas internos e organização dos atendimentos sem depender de soluções improvisadas.
+            </p>
+          </article>
+
+          <article class="p-7 md:p-8 rounded-2xl bg-surface-panel border border-border-line flex flex-col gap-4">
+            <div class="w-12 h-12 rounded-xl bg-brand-violet-fill/25 border border-brand-violet-text/30 flex items-center justify-center text-brand-violet-text">
+              <span class="material-symbols-outlined text-[26px]">devices</span>
+            </div>
+            <h3 class="text-[20px] font-bold text-text-primary">
+              Coexistência com o WhatsApp Business (Quando Elegível)
+            </h3>
+            <p class="text-[15px] text-text-secondary leading-relaxed">
+              Em cenários elegíveis conforme os requisitos da plataforma, a coexistência permite manter o uso do aplicativo WhatsApp Business no mesmo número conectado à API, facilitando a transição gradual da equipe.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CAPACIDADES E GOVERNANÇA -->
+    <section class="w-full py-16">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="max-w-3xl mb-10">
+          <span class="text-[12px] font-extrabold tracking-widest text-brand-magenta-light uppercase">
+            Capacidades &amp; Governança
+          </span>
+          <h2 class="text-[1.75rem] md:text-[2.375rem] font-extrabold text-text-primary mt-2">
+            Comunicação integrada com controle humano
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {
+            capabilities.map((cap) => (
+              <div class="p-6 rounded-2xl bg-surface-panel border border-border-line flex flex-col gap-3">
+                <div class="w-11 h-11 rounded-xl bg-surface-container flex items-center justify-center">
+                  <span class={`material-symbols-outlined text-[24px] ${cap.color}`}>{cap.icon}</span>
+                </div>
+                <h3 class="text-[18px] font-bold text-text-primary">{cap.title}</h3>
+                <p class="text-[14px] text-text-secondary leading-relaxed">{cap.desc}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FAQ -->
+    <section class="w-full py-16 bg-surface-panel/40 border-y border-border-line/40">
+      <div class="max-w-[960px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="text-center mb-10">
+          <span class="text-[12px] font-extrabold tracking-widest text-whatsapp uppercase">
+            Perguntas Frequentes
+          </span>
+          <h2 class="text-[1.75rem] md:text-[2.25rem] font-extrabold text-text-primary mt-2">
+            Esclarecimentos sobre a API Oficial do WhatsApp
+          </h2>
+        </div>
+
+        <div class="space-y-3">
+          {
+            faqs.map((faq) => (
+              <details class="group bg-surface-panel border border-border-line rounded-xl overflow-hidden">
+                <summary class="flex items-center justify-between p-5 font-bold text-[15px] md:text-[16px] text-text-primary cursor-pointer list-none">
+                  <span>{faq.q}</span>
+                  <span class="material-symbols-outlined text-whatsapp transition-transform group-open:rotate-180">
+                    expand_more
+                  </span>
+                </summary>
+                <div class="px-5 pb-5 text-[14px] md:text-[15px] text-text-secondary leading-relaxed">
+                  {faq.a}
+                </div>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. COMPLEMENTARES + CTA -->
+    <section class="w-full py-16">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16 space-y-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <a class="p-6 rounded-xl bg-surface-panel border border-border-line hover:border-brand-magenta/60 transition-all" href="/atendimento-whatsapp-ia.html">
+            <h3 class="text-[18px] font-bold text-text-primary mb-2">Atendimento WhatsApp com IA</h3>
+            <p class="text-[14px] text-text-secondary mb-3">Estruture triagem e respostas organizadas sobre a API oficial com supervisão da sua equipe.</p>
+            <span class="text-[13px] font-bold text-brand-magenta-light">Conhecer Atendimento com IA →</span>
+          </a>
+          <a class="p-6 rounded-xl bg-surface-panel border border-border-line hover:border-brand-violet-text/60 transition-all" href="/criacao-de-sites-e-landing-pages.html">
+            <h3 class="text-[18px] font-bold text-text-primary mb-2">Criação de Sites e Landing Pages</h3>
+            <p class="text-[14px] text-text-secondary mb-3">Direcione visitantes do seu site diretamente para um fluxo oficial e estruturado no WhatsApp.</p>
+            <span class="text-[13px] font-bold text-brand-violet-text">Conhecer Sites e Landing Pages →</span>
+          </a>
+        </div>
+
+        <div class="rounded-2xl gradient-surface-contact border border-border-contact p-8 md:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div class="max-w-xl">
+            <span class="text-[12px] font-extrabold tracking-widest text-whatsapp uppercase">
+              Atendimento Comercial
+            </span>
+            <h2 class="text-[1.75rem] md:text-[2.25rem] font-extrabold text-text-primary mt-2 mb-3">
+              Avalie a conexão oficial do WhatsApp na sua empresa
+            </h2>
+            <p class="text-[15px] text-text-secondary">
+              Converse com um especialista da Opticore AI para verificar elegibilidade, coexistência e possibilidades de integração para o seu negócio.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3.5 shrink-0">
+            <a
+              class="inline-flex items-center gap-2 px-7 py-3.5 rounded-[10px] gradient-action text-white font-extrabold text-[15px]"
+              data-product="api_oficial_whatsapp"
+              data-track="portal_product_click"
+              href={SITE_CONFIG.portal.whatsappApiProductUrl}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <span>{SITE_CONFIG.portal.whatsappApiProductLabel}</span>
+              <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+            </a>
+            <a
+              aria-label={SITE_CONFIG.whatsapp.ariaLabel}
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-[10px] bg-whatsapp hover:bg-whatsapp-hover text-[#08091C] font-extrabold text-[15px] transition-colors"
+              href={SITE_CONFIG.whatsapp.urlPortal}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <WhatsAppIcon class="w-4 h-4" />
+              <span>{SITE_CONFIG.whatsapp.ctaLabel}</span>
+            </a>
+            <a class="inline-flex items-center gap-2 px-6 py-3.5 rounded-[10px] bg-surface-panel hover:bg-surface-container border border-brand-magenta/60 text-text-primary font-extrabold text-[15px]" href="/contato.html">
+              <span>Fale com um especialista</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

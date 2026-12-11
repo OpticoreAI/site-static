@@ -1,0 +1,363 @@
+---
+import CommercialOffers from '../components/CommercialOffers.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { COMMERCIAL_SOLUTIONS, SITE_CONFIG } from '../config/site';
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Como Trabalhamos | Opticore AI',
+    url: `${SITE_CONFIG.siteUrl}/como-trabalhamos.html`,
+    inLanguage: SITE_CONFIG.lang,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_CONFIG.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Como Trabalhamos', item: `${SITE_CONFIG.siteUrl}/como-trabalhamos.html` },
+    ],
+  },
+];
+
+const steps = [
+  {
+    num: '01',
+    phase: 'Etapa 01 — Entender',
+    title: 'Entendemos seu desafio',
+    desc: 'Conversamos sobre a realidade da empresa, seus objetivos, dificuldades operacionais e o fluxo dos processos atuais.',
+    tag: 'Diagnóstico inicial',
+    icon: 'hearing',
+    color: 'text-brand-magenta',
+  },
+  {
+    num: '02',
+    phase: 'Etapa 02 — Planejar',
+    title: 'Desenhamos o caminho',
+    desc: 'Analisamos possibilidades e organizamos uma proposta de solução, ponderando prioridades de negócio e viabilidade real.',
+    tag: 'Roadmap & arquitetura',
+    icon: 'architecture',
+    color: 'text-secondary',
+  },
+  {
+    num: '03',
+    phase: 'Etapa 03 — Desenvolver',
+    title: 'Construímos a solução',
+    desc: 'Com o escopo definido, avançamos na configuração, integrações necessárias e desenvolvimento dos fluxos.',
+    tag: 'Engenharia aplicada',
+    icon: 'developer_mode_tv',
+    color: 'text-brand-violet-text',
+  },
+  {
+    num: '04',
+    phase: 'Etapa 04 — Validar',
+    title: 'Testamos e ajustamos',
+    desc: 'Verificamos o comportamento prático em cenários simulados, ajustando parâmetros com rigor antes da ativação.',
+    tag: 'QA & homologação',
+    icon: 'fact_check',
+    color: 'text-brand-blue-accent',
+  },
+  {
+    num: '05',
+    phase: 'Etapa 05 — Acompanhar',
+    title: 'Avaliamos próximos passos',
+    desc: 'Conforme o serviço contratado, acompanhamos a utilização da solução e identificamos oportunidades de aprimoramento.',
+    tag: 'Evolução contínua',
+    icon: 'insights',
+    color: 'text-primary',
+  },
+];
+---
+
+<BaseLayout
+  canonicalPath="/como-trabalhamos.html"
+  currentPath="/como-trabalhamos.html"
+  description="Metodologia clara do diagnóstico à implantação assistida para gerar organização e eficiência operacional com supervisão humana."
+  ogImage="/images/ambiente-corporativo-colaborativo.webp"
+  structuredData={structuredData}
+  title="Como Trabalhamos | Opticore AI"
+>
+  <div class="flex flex-col w-full bg-surface-base text-text-primary">
+    <Breadcrumbs items={[{ label: 'Como Trabalhamos' }]} />
+
+    <!-- HERO -->
+    <section class="w-full pt-8 pb-16 lg:pb-24">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="flex flex-col items-center text-center max-w-4xl mx-auto">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-magenta/10 border border-brand-magenta/40 mb-6">
+            <span class="w-2 h-2 rounded-full bg-brand-magenta animate-pulse" />
+            <span class="text-[12px] font-extrabold text-brand-magenta-light uppercase tracking-widest">
+              Como Trabalhamos
+            </span>
+          </div>
+          <h1 class="text-[2.25rem] md:text-[3.375rem] leading-[1.12] font-bold tracking-[-0.045em] text-text-primary mb-5">
+            Da necessidade à solução, com{' '}
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-magenta via-secondary to-brand-blue-accent">
+              método e clareza
+            </span>
+            .
+          </h1>
+          <p class="text-[15px] md:text-[18px] leading-[1.62] text-text-secondary max-w-3xl mb-8">
+            Cada empresa tem seus próprios desafios. Por isso, começamos entendendo sua operação, identificamos prioridades e construímos caminhos tecnológicos alinhados às suas reais necessidades.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-4 mb-12">
+            <a
+              class="inline-flex items-center justify-center font-extrabold text-[15px] text-white px-7 py-3.5 rounded-[10px] gradient-action shadow-cta hover:shadow-cta-hover hover:-translate-y-0.5 transition-all"
+              href="/solucoes.html"
+            >
+              <span>Conheça nossas soluções</span>
+              <span class="material-symbols-outlined ml-2 text-[20px]">arrow_forward</span>
+            </a>
+            <a
+              class="inline-flex items-center justify-center font-bold text-[15px] text-text-primary px-7 py-3.5 rounded-[10px] bg-surface-container-low border border-brand-magenta/60 hover:bg-brand-magenta/15 transition-all"
+              href="/contato.html"
+            >
+              <span class="material-symbols-outlined text-[18px] text-brand-magenta-light mr-2">chat</span>
+              <span>Falar sobre meu projeto</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="relative rounded-[24px] overflow-hidden bg-surface-panel border border-border-line shadow-[0_24px_64px_rgba(0,0,0,0.5)]">
+          <img
+            alt="Profissionais em reunião de planejamento operacional em ambiente corporativo"
+            class="w-full h-[300px] sm:h-[420px] lg:h-[520px] object-cover object-center"
+            decoding="async"
+            fetchpriority="high"
+            height="520"
+            sizes="(max-width: 1024px) 100vw, 1200px"
+            src="/images/ambiente-corporativo-colaborativo-1200w.webp"
+            srcset="/images/ambiente-corporativo-colaborativo-640w.webp 640w, /images/ambiente-corporativo-colaborativo-1200w.webp 1200w"
+            width="1240"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-surface-base via-surface-base/30 to-transparent pointer-events-none" />
+          <div class="hidden sm:flex absolute bottom-6 left-6 max-w-2xl bg-surface-banner/90 backdrop-blur-xl border border-border-line rounded-xl px-5 py-3.5 items-center gap-4">
+            <div class="w-10 h-10 rounded-lg bg-brand-violet-fill/30 border border-brand-magenta/40 flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-brand-magenta-light text-[22px]">assured_workload</span>
+            </div>
+            <div>
+              <p class="text-[12px] font-bold uppercase tracking-wider text-brand-magenta-light">
+                Supervisão consultiva &amp; governança de processos
+              </p>
+              <p class="text-[14px] text-text-primary">
+                Da análise do problema à evolução contínua com clareza operacional
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <CommercialOffers sectionId="caminhos" />
+
+    <!-- PROCESSO EM 5 ETAPAS -->
+    <section class="w-full py-16 lg:py-24 border-t border-border-line/40 bg-surface-dim/40">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 text-[12px] font-extrabold text-brand-magenta-light uppercase tracking-widest mb-2">
+              <span class="material-symbols-outlined text-[16px]">account_tree</span>
+              <span>Da Conversa à Implementação</span>
+            </div>
+            <h2 class="text-[1.9375rem] md:text-[2.75rem] font-bold tracking-tight text-text-primary">
+              Um caminho estruturado para transformar desafios em soluções.
+            </h2>
+          </div>
+          <p class="text-[15px] md:text-[16px] text-text-secondary max-w-md lg:text-right">
+            Unimos entendimento do negócio, planejamento e tecnologia para propor soluções que façam sentido na prática.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+          {
+            steps.map((step) => (
+              <div class="flex flex-col justify-between bg-surface-panel rounded-[18px] p-5 border border-border-line">
+                <div>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class={`font-numeral text-[20px] ${step.color}`}>{step.num}</span>
+                    <div class="w-10 h-10 rounded-xl bg-surface-base border border-border-line flex items-center justify-center">
+                      <span class={`material-symbols-outlined text-[22px] ${step.color}`}>{step.icon}</span>
+                    </div>
+                  </div>
+                  <span class="text-[12px] text-text-muted uppercase tracking-wider block">
+                    {step.phase}
+                  </span>
+                  <h3 class="text-[17px] font-bold text-text-primary mt-1 mb-2">{step.title}</h3>
+                  <p class="text-[14px] text-text-secondary leading-relaxed">{step.desc}</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-border-line/40 text-[12px] text-text-muted">
+                  {step.tag}
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- PRINCÍPIOS OPERACIONAIS -->
+    <section class="w-full py-16 lg:py-24">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5 flex flex-col gap-5">
+            <span class="text-[12px] font-extrabold text-brand-magenta-light uppercase tracking-widest">
+              Princípios Operacionais
+            </span>
+            <h2 class="text-[1.9375rem] md:text-[2.6rem] font-bold text-text-primary leading-tight">
+              A tecnologia precisa fazer sentido para a sua operação.
+            </h2>
+            <p class="text-[15px] md:text-[17px] text-text-secondary">
+              Uma solução tecnológica não deve ser escolhida apenas por novidade. Ela precisa responder a uma necessidade real e se integrar ao funcionamento da empresa.
+            </p>
+            <div class="p-6 rounded-2xl bg-surface-panel border-l-4 border-l-brand-magenta border-y border-r border-border-line">
+              <p class="text-[13px] font-bold text-brand-magenta-light uppercase tracking-wider mb-1">
+                Clareza antes da tecnologia
+              </p>
+              <p class="text-[14px] text-text-secondary leading-relaxed">
+                Entender o cenário de ponta a ponta e mapear os gargalos prioritários antes de propor qualquer automatização.
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-6 rounded-[20px] bg-surface-panel border border-border-line">
+              <h3 class="text-[18px] font-bold text-text-primary mb-2">Necessidade Real</h3>
+              <p class="text-[14px] text-text-secondary leading-relaxed">
+                Identificamos o problema concreto e o impacto na rotina da empresa antes de qualquer implantação.
+              </p>
+            </div>
+            <div class="p-6 rounded-[20px] bg-surface-panel border border-border-line">
+              <h3 class="text-[18px] font-bold text-text-primary mb-2">Integração Viável</h3>
+              <p class="text-[14px] text-text-secondary leading-relaxed">
+                Conectamos fluxos às ferramentas e sistemas que a empresa já utiliza, respeitando o ambiente existente.
+              </p>
+            </div>
+            <div class="p-6 rounded-[20px] bg-surface-panel border border-border-line">
+              <h3 class="text-[18px] font-bold text-text-primary mb-2">Supervisão Humana</h3>
+              <p class="text-[14px] text-text-secondary leading-relaxed">
+                Pontos críticos, exceções e decisões comerciais preservam a aprovação e responsabilidade humana.
+              </p>
+            </div>
+            <div class="p-6 rounded-[20px] bg-surface-panel border border-border-line">
+              <h3 class="text-[18px] font-bold text-text-primary mb-2">Evolução Gradual</h3>
+              <p class="text-[14px] text-text-secondary leading-relaxed">
+                Implantação por prioridades com validação a cada marco, evitando mudanças bruscas sem controle.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPROMISSOS & TRANSPARÊNCIA -->
+    <section class="w-full py-16 lg:py-24 bg-surface-dim/60 border-t border-border-line/40">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="text-[12px] font-extrabold text-brand-magenta-light uppercase tracking-widest">
+            Postura Institucional
+          </span>
+          <h2 class="text-[1.9375rem] md:text-[2.75rem] font-bold text-text-primary mt-2 mb-3">
+            Transparência em cada etapa do trabalho
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-7 rounded-[22px] bg-surface-panel border border-border-line">
+            <h3 class="text-[18px] font-bold text-text-primary mb-4">O que fazemos</h3>
+            <ul class="space-y-3 text-[14px] text-text-secondary">
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-brand-magenta text-[18px] shrink-0 mt-0.5">check_circle</span>
+                <span>Diagnóstico honesto da operação atual</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-brand-magenta text-[18px] shrink-0 mt-0.5">check_circle</span>
+                <span>Desenho de fluxos compreensíveis</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-brand-magenta text-[18px] shrink-0 mt-0.5">check_circle</span>
+                <span>Acompanhamento consultivo na implantação</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="p-7 rounded-[22px] bg-surface-panel border border-border-line">
+            <h3 class="text-[18px] font-bold text-text-primary mb-4">O que evitamos</h3>
+            <ul class="space-y-3 text-[14px] text-text-secondary">
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-error text-[18px] shrink-0 mt-0.5">cancel</span>
+                <span>Promessas irreais de automação total</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-error text-[18px] shrink-0 mt-0.5">cancel</span>
+                <span>Jargões técnicos sem aplicação prática</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-error text-[18px] shrink-0 mt-0.5">cancel</span>
+                <span>Substituição indiscriminada de equipes humanas</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="p-7 rounded-[22px] bg-surface-panel border border-border-line">
+            <h3 class="text-[18px] font-bold text-text-primary mb-4">Governança &amp; Segurança</h3>
+            <ul class="space-y-3 text-[14px] text-text-secondary">
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-brand-blue-accent text-[18px] shrink-0 mt-0.5">lock</span>
+                <span>Critérios de confidencialidade das informações</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-brand-blue-accent text-[18px] shrink-0 mt-0.5">lock</span>
+                <span>Boas práticas de privacidade desde o projeto</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-brand-blue-accent text-[18px] shrink-0 mt-0.5">lock</span>
+                <span>Transparência sobre limites técnicos e escopo</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRÓXIMOS PASSOS -->
+    <section class="w-full py-16 lg:py-24 border-t border-border-line/40">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="p-8 md:p-12 rounded-[28px] gradient-surface-contact border border-border-contact flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div class="max-w-2xl">
+            <span class="text-[12px] font-extrabold uppercase tracking-widest text-brand-magenta-light block mb-2">
+              Pronto para começar com clareza?
+            </span>
+            <h2 class="text-[1.85rem] md:text-[2.5rem] font-bold text-text-primary mb-3">
+              Vamos conversar sobre a realidade da sua empresa?
+            </h2>
+            <p class="text-[15px] md:text-[17px] text-text-secondary">
+              Compartilhe sua prioridade operacional e veja como estruturar uma primeira etapa viável e segura.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-4 shrink-0">
+            <a
+              class="inline-flex items-center gap-2 px-7 py-3.5 rounded-[10px] gradient-action text-white font-extrabold text-[15px]"
+              href="/contato.html"
+            >
+              <span>Falar sobre meu processo</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
+            <a
+              aria-label={SITE_CONFIG.whatsapp.ariaLabel}
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-[10px] bg-whatsapp hover:bg-whatsapp-hover text-[#08091C] font-bold text-[15px] transition-colors"
+              href={SITE_CONFIG.whatsapp.urlWithGreeting}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <WhatsAppIcon class="w-4 h-4" />
+              <span>{SITE_CONFIG.whatsapp.ctaLabel}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,390 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { SITE_CONFIG } from '../config/site';
+
+const pillars = [
+  {
+    icon: 'strategy',
+    accent: 'bg-brand-magenta/15 border-brand-magenta/30 text-brand-magenta-light',
+    title: 'Planejamento Estratégico de Conteúdo',
+    desc: 'Definição de pilares temáticos, tom de voz institucional e objetivos de comunicação alinhados ao momento comercial do negócio.',
+  },
+  {
+    icon: 'edit_note',
+    accent: 'bg-brand-violet-fill/20 border-brand-violet-text/30 text-brand-violet-text',
+    title: 'Produção de Conteúdo Digital',
+    desc: 'Estruturação de textos, roteiros e peças informativas com clareza, coerência visual e foco em autoridade empresarial.',
+  },
+  {
+    icon: 'event_note',
+    accent: 'bg-brand-indigo-text/15 border-brand-blue-accent/30 text-brand-blue-accent',
+    title: 'Organização de Calendários Editoriais',
+    desc: 'Visão clara de datas, formatos e cadência de publicações para evitar improvisos e manter regularidade nos canais.',
+  },
+];
+
+const operations = [
+  {
+    icon: 'schedule_send',
+    color: 'text-brand-magenta-light',
+    title: 'Automação de Publicações',
+    desc: 'Agendamento e organização do fluxo de postagens nas redes sociais compatíveis com o escopo definido na implantação.',
+  },
+  {
+    icon: 'folder_managed',
+    color: 'text-brand-violet-text',
+    title: 'Organização dos Canais Digitais',
+    desc: 'Padronização de perfis, mensagens institucionais e direcionamento organizado para o site e atendimento comercial.',
+  },
+  {
+    icon: 'verified_user',
+    color: 'text-brand-blue-accent',
+    title: 'Fluxos de Revisão e Aprovação',
+    desc: 'Nenhuma publicação avança sem validação da equipe responsável, preservando a identidade e a segurança da marca.',
+  },
+];
+
+const workflow = [
+  { num: '01', color: 'text-brand-magenta-light', title: 'Diagnóstico de Marca', desc: 'Levantamento de posicionamento, público-alvo, canais ativos e prioridades comerciais.' },
+  { num: '02', color: 'text-brand-violet-text', title: 'Calendário e Pautas', desc: 'Estruturação de linhas editoriais, frequência e formatos adequados ao negócio.' },
+  { num: '03', color: 'text-brand-blue-accent', title: 'Produção e Revisão', desc: 'Elaboração dos conteúdos com rodada de validação e aprovação humana.' },
+  { num: '04', color: 'text-whatsapp', title: 'Agendamento Assistido', desc: 'Organização das publicações e acompanhamento contínuo junto à equipe.' },
+];
+
+const faqs = [
+  {
+    q: 'A automação publica conteúdos sem a aprovação da empresa?',
+    a: 'A proposta prevê revisão e aprovação humana. A plataforma ainda está em desenvolvimento; as funcionalidades serão confirmadas na disponibilização.',
+  },
+  {
+    q: 'Quais canais podem fazer parte da rotina?',
+    a: 'Os canais e integrações serão confirmados quando a plataforma estiver disponível.',
+  },
+  {
+    q: 'Como essa frente se conecta ao site e ao atendimento?',
+    a: 'Essa integração faz parte da proposta em desenvolvimento. As soluções personalizadas de automação e criação de sites são oferecidas separadamente.',
+  },
+];
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'OptiFlow — Em breve',
+    description: 'Plataforma de gestão de redes sociais em desenvolvimento.',
+    provider: { '@type': 'Organization', name: SITE_CONFIG.brandName, url: `${SITE_CONFIG.siteUrl}/` },
+    url: `${SITE_CONFIG.siteUrl}/marketing-e-automacao-de-publicacoes.html`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_CONFIG.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Soluções', item: `${SITE_CONFIG.siteUrl}/solucoes.html` },
+      { '@type': 'ListItem', position: 3, name: 'Marketing e Automação de Publicações', item: `${SITE_CONFIG.siteUrl}/marketing-e-automacao-de-publicacoes.html` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  canonicalPath="/marketing-e-automacao-de-publicacoes.html"
+  currentPath="/marketing-e-automacao-de-publicacoes.html"
+  description="Conheça o OptiFlow, iniciativa de gestão de redes sociais em desenvolvimento pela Opticore AI."
+  ogImage="/images/equipe-colaborativa-4-5.webp"
+  structuredData={structuredData}
+  title="OptiFlow — Em breve | Opticore AI"
+>
+  <div class="flex flex-col w-full bg-surface-base text-text-primary">
+    <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16 pt-6"><p class="p-4 rounded-xl border border-brand-magenta/40 bg-surface-panel text-[14px] text-text-secondary">As funcionalidades e fluxos descritos abaixo são propostas para a plataforma em desenvolvimento, não recursos já disponíveis para contratação. Consulte nossas soluções atuais.</p></div>
+    <Breadcrumbs items={[{ label: 'Soluções', href: '/solucoes.html' }, { label: 'Marketing e Automação de Publicações' }]} />
+
+    <!-- 1. HERO -->
+    <section class="relative w-full pt-8 pb-16 lg:pb-24">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <div class="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-brand-magenta/10 border border-brand-magenta/40">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta" />
+              <span class="text-[12px] font-extrabold tracking-widest text-brand-magenta-light uppercase">
+                OptiFlow — Em breve
+              </span>
+            </div>
+            <h1 class="text-[2.125rem] md:text-[3rem] leading-[1.12] font-extrabold tracking-tight text-text-primary max-w-2xl">
+              OptiFlow — <span class="text-brand-magenta-light">Em breve.</span>
+            </h1>
+            <p class="text-[15px] md:text-[18px] leading-[1.62] text-text-secondary max-w-2xl">
+              Estamos desenvolvendo uma plataforma para organizar a gestão de redes sociais, calendários editoriais e publicações. Ainda não há uma data de lançamento anunciada.
+            </p>
+            <div class="flex flex-wrap items-center gap-4 pt-1">
+              <a
+                class="inline-flex items-center justify-center gradient-action text-white font-extrabold text-[15px] px-7 py-3.5 rounded-[10px] shadow-cta hover:shadow-cta-hover hover:-translate-y-0.5 transition-all"
+                href="/contato.html"
+              >
+                <span>Conversar sobre meu interesse</span>
+                <span class="material-symbols-outlined ml-2 text-[18px]">arrow_forward</span>
+              </a>
+              <a
+                aria-label={SITE_CONFIG.whatsapp.ariaLabel}
+                class="inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-hover text-[#08091C] font-bold text-[15px] px-6 py-3.5 rounded-[10px] transition-colors"
+                href={SITE_CONFIG.whatsapp.urlWithGreeting}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <WhatsAppIcon class="w-4 h-4" />
+                <span>{SITE_CONFIG.whatsapp.ctaLabel}</span>
+              </a>
+            </div>
+            <div class="flex flex-wrap items-center gap-5 pt-2 text-text-muted text-[13px]">
+              <span class="inline-flex items-center gap-2">
+                <span class="material-symbols-outlined text-brand-magenta-light text-[18px]">calendar_month</span>
+                Calendário editorial estruturado
+              </span>
+              <span class="inline-flex items-center gap-2">
+                <span class="material-symbols-outlined text-brand-violet-text text-[18px]">fact_check</span>
+                Revisão e aprovação humana
+              </span>
+              <span class="inline-flex items-center gap-2">
+                <span class="material-symbols-outlined text-brand-blue-accent text-[18px]">hub</span>
+                Organização de canais digitais
+              </span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="relative rounded-2xl p-5 bg-surface-panel border border-border-line shadow-2xl">
+              <div class="relative rounded-xl overflow-hidden mb-4">
+                <img
+                  alt="Profissionais em planejamento de conteúdo digital em escritório"
+                  class="w-full h-64 object-cover object-center"
+                  decoding="async"
+                  fetchpriority="high"
+                  height="256"
+                  sizes="(max-width: 1024px) 100vw, 500px"
+                  src="/images/equipe-colaborativa-4-5-1200w.webp"
+                  srcset="/images/equipe-colaborativa-4-5-640w.webp 640w, /images/equipe-colaborativa-4-5-1200w.webp 1200w"
+                  width="500"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-base/90 via-transparent to-transparent" />
+                <div class="absolute bottom-3 left-3 right-3">
+                  <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-base/90 border border-border-line text-[12px] text-text-primary">
+                    <span class="w-2 h-2 rounded-full bg-brand-magenta-light" />
+                    Governança Editorial &amp; Publicação
+                  </span>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="p-3.5 rounded-xl bg-surface-field border border-border-line">
+                  <span class="text-[11px] font-extrabold uppercase text-brand-magenta-light">Estratégia</span>
+                  <p class="text-[15px] font-bold text-text-primary mt-1">Planejamento Editorial</p>
+                  <p class="text-[12px] text-text-muted mt-0.5">Pautas alinhadas ao posicionamento</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-surface-field border border-border-line">
+                  <span class="text-[11px] font-extrabold uppercase text-brand-violet-text">Controle</span>
+                  <p class="text-[15px] font-bold text-text-primary mt-1">Aprovação Humana</p>
+                  <p class="text-[12px] text-text-muted mt-0.5">Validação prévia antes de publicar</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PLANEJAMENTO E PRODUÇÃO -->
+    <section class="w-full py-16 bg-surface-panel/40 border-y border-border-line/40">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="max-w-2xl mb-10">
+          <span class="text-[12px] font-extrabold tracking-widest text-brand-magenta uppercase">
+            Marketing para Empresas
+          </span>
+          <h2 class="text-[1.75rem] md:text-[2.375rem] font-extrabold text-text-primary mt-2">
+            Planejamento estratégico e produção de conteúdo digital
+          </h2>
+          <p class="text-[15px] text-text-secondary mt-3">
+            Organizamos a rotina de comunicação da sua empresa desde a definição de linhas editoriais até a preparação dos materiais para os canais digitais.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {
+            pillars.map((item) => (
+              <article class="rounded-2xl p-6 bg-surface-panel border border-border-line flex flex-col gap-4">
+                <div class={`w-12 h-12 rounded-xl border flex items-center justify-center ${item.accent}`}>
+                  <span class="material-symbols-outlined text-[26px]">{item.icon}</span>
+                </div>
+                <h3 class="text-[18px] font-bold text-text-primary">{item.title}</h3>
+                <p class="text-[14px] text-text-secondary leading-relaxed">{item.desc}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. OPERAÇÃO E GOVERNANÇA -->
+    <section class="w-full py-16">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="max-w-2xl mb-10">
+          <span class="text-[12px] font-extrabold tracking-widest text-brand-blue-accent uppercase">
+            Operação &amp; Governança
+          </span>
+          <h2 class="text-[1.75rem] md:text-[2.375rem] font-extrabold text-text-primary mt-2">
+            Automação assistida com revisão e aprovação humana
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {
+            operations.map((op) => (
+              <div class="rounded-2xl p-6 bg-surface-panel border border-border-line flex flex-col gap-3">
+                <span class={`material-symbols-outlined text-[28px] ${op.color}`}>{op.icon}</span>
+                <h3 class="text-[18px] font-bold text-text-primary">{op.title}</h3>
+                <p class="text-[14px] text-text-secondary leading-relaxed">{op.desc}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. METODOLOGIA DE TRABALHO -->
+    <section class="w-full py-16 bg-surface-panel/40 border-y border-border-line/40">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="max-w-2xl mb-10">
+          <span class="text-[12px] font-extrabold tracking-widest text-brand-violet-text uppercase">
+            Metodologia de Trabalho
+          </span>
+          <h2 class="text-[1.75rem] md:text-[2.375rem] font-extrabold text-text-primary mt-2">
+            Fluxo estruturado do planejamento à publicação
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {
+            workflow.map((step) => (
+              <div class="rounded-2xl p-6 bg-surface-panel border border-border-line flex flex-col gap-3">
+                <span class={`font-numeral text-[22px] font-bold ${step.color}`}>{step.num}</span>
+                <h3 class="text-[18px] font-bold text-text-primary">{step.title}</h3>
+                <p class="text-[14px] text-text-secondary leading-relaxed">{step.desc}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FAQ -->
+    <section class="w-full py-16">
+      <div class="max-w-[960px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="text-center mb-10">
+          <span class="text-[12px] font-extrabold tracking-widest text-brand-magenta-light uppercase">
+            Perguntas Frequentes
+          </span>
+          <h2 class="text-[1.75rem] md:text-[2.25rem] font-extrabold text-text-primary mt-2">
+            Dúvidas sobre marketing e automação editorial
+          </h2>
+        </div>
+
+        <div class="space-y-3">
+          {
+            faqs.map((faq) => (
+              <details class="group bg-surface-panel border border-border-line rounded-xl overflow-hidden">
+                <summary class="flex items-center justify-between p-5 font-bold text-[15px] md:text-[16px] text-text-primary cursor-pointer list-none">
+                  <span>{faq.q}</span>
+                  <span class="material-symbols-outlined text-brand-magenta-light transition-transform group-open:rotate-180">
+                    expand_more
+                  </span>
+                </summary>
+                <div class="px-5 pb-5 text-[14px] md:text-[15px] text-text-secondary leading-relaxed">
+                  {faq.a}
+                </div>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. COMPLEMENTARES + CTA -->
+    <section class="w-full py-16 bg-surface-panel/40 border-t border-border-line/40">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16 space-y-12">
+        <div>
+          <span class="text-[12px] font-extrabold tracking-widest text-brand-indigo-text uppercase">
+            Soluções Complementares
+          </span>
+          <h2 class="text-[1.5rem] md:text-[2rem] font-extrabold text-text-primary mt-1 mb-6">
+            Integre presença digital e atendimento
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <a class="p-6 rounded-xl bg-surface-panel border border-border-line hover:border-brand-magenta/60 transition-all flex flex-col justify-between gap-4" href="/criacao-de-sites-e-landing-pages.html">
+              <div>
+                <span class="text-[12px] font-bold uppercase text-brand-magenta-light">Presença Digital</span>
+                <h3 class="text-[18px] font-bold text-text-primary mt-2 mb-2">Criação de Sites e Landing Pages</h3>
+                <p class="text-[14px] text-text-secondary">Receba o tráfego das suas publicações em páginas orientadas à conversão.</p>
+              </div>
+              <span class="text-[13px] font-bold text-brand-magenta-light">Conhecer solução →</span>
+            </a>
+            <a class="p-6 rounded-xl bg-surface-panel border border-border-line hover:border-whatsapp/60 transition-all flex flex-col justify-between gap-4" href="/api-oficial-whatsapp.html">
+              <div>
+                <span class="text-[12px] font-bold uppercase text-whatsapp">Canais Oficiais</span>
+                <h3 class="text-[18px] font-bold text-text-primary mt-2 mb-2">API Oficial do WhatsApp</h3>
+                <p class="text-[14px] text-text-secondary">Conecte o número empresarial à WhatsApp Business Platform com governança.</p>
+              </div>
+              <span class="text-[13px] font-bold text-whatsapp">Conhecer API Oficial →</span>
+            </a>
+            <a class="p-6 rounded-xl bg-surface-panel border border-border-line hover:border-brand-violet-text/60 transition-all flex flex-col justify-between gap-4" href="/qualificacao-de-leads.html">
+              <div>
+                <span class="text-[12px] font-bold uppercase text-brand-violet-text">Conversão</span>
+                <h3 class="text-[18px] font-bold text-text-primary mt-2 mb-2">Qualificação de Leads com IA</h3>
+                <p class="text-[14px] text-text-secondary">Organize a triagem dos contatos gerados pelas suas campanhas digitais.</p>
+              </div>
+              <span class="text-[13px] font-bold text-brand-violet-text">Explorar qualificação →</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="rounded-2xl gradient-surface-contact border border-border-contact p-8 md:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div class="max-w-xl">
+            <span class="text-[12px] font-extrabold tracking-widest text-brand-magenta-light uppercase">
+              Contato Comercial
+            </span>
+            <h2 class="text-[1.75rem] md:text-[2.25rem] font-extrabold text-text-primary mt-2 mb-3">
+              Quer conhecer a proposta do OptiFlow?
+            </h2>
+            <p class="text-[15px] text-text-secondary">
+              Converse com a equipe para conhecer a iniciativa em desenvolvimento ou avaliar uma das soluções que já oferecemos.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-4 shrink-0">
+            <a class="inline-flex items-center gap-2 px-7 py-3.5 rounded-[10px] gradient-action text-white font-extrabold text-[15px]" href="/contato.html">
+              <span>Conversar sobre meu interesse</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
+            <a
+              aria-label={SITE_CONFIG.whatsapp.ariaLabel}
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-[10px] bg-whatsapp hover:bg-whatsapp-hover text-[#08091C] font-bold text-[15px] transition-colors"
+              href={SITE_CONFIG.whatsapp.urlWithGreeting}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <WhatsAppIcon class="w-4 h-4" />
+              <span>{SITE_CONFIG.whatsapp.ctaLabel}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

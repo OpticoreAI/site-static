@@ -1,0 +1,270 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { SITE_CONFIG } from '../config/site';
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: 'Sobre a Opticore AI | Tecnologia para Empresas',
+    url: `${SITE_CONFIG.siteUrl}/sobre.html`,
+    inLanguage: SITE_CONFIG.lang,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_CONFIG.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Sobre a Opticore AI', item: `${SITE_CONFIG.siteUrl}/sobre.html` },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  canonicalPath="/sobre.html"
+  currentPath="/sobre.html"
+  description="Tecnologia que entende pessoas, processos e negócios, com arquitetura sob medida, clareza operacional e supervisão humana."
+  ogImage="/images/sala-executiva-moderna.webp"
+  structuredData={structuredData}
+  title="Sobre a Opticore AI | Tecnologia para Empresas"
+>
+  <div class="flex flex-col w-full bg-surface-base text-text-primary">
+    <Breadcrumbs items={[{ label: 'Sobre a Opticore AI' }]} />
+
+    <!-- HERO -->
+    <section class="max-w-[1240px] mx-auto px-[18px] md:px-7 lg:px-16 pt-8 pb-16 lg:pb-24">
+      <div class="flex flex-col items-center text-center max-w-4xl mx-auto mb-12">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-magenta/10 border border-brand-magenta/60 mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta animate-pulse" />
+          <span class="text-[12px] font-extrabold uppercase tracking-[0.18em] text-brand-magenta-light">
+            Sobre a Opticore AI
+          </span>
+        </div>
+        <h1 class="text-[2.125rem] md:text-[3rem] leading-[1.12] font-bold tracking-[-0.04em] text-text-primary mb-6">
+          Tecnologia que entende{' '}
+          <span class="bg-gradient-to-r from-brand-magenta via-brand-violet-text to-brand-blue-accent bg-clip-text text-transparent">
+            pessoas, processos
+          </span>{' '}
+          e negócios.
+        </h1>
+        <p class="text-[15px] md:text-[18px] text-text-secondary max-w-3xl leading-relaxed mb-8">
+          Na Opticore AI, acreditamos que a tecnologia deve estar a serviço das necessidades reais das empresas. Conectamos planejamento e soluções digitais para organizar processos, aprimorar a presença digital e apoiar decisões humanas.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a
+            class="inline-flex items-center justify-center font-extrabold text-[15px] text-white gradient-action rounded-[10px] px-8 py-3.5 shadow-cta hover:shadow-cta-hover hover:-translate-y-0.5 transition-all"
+            href="/solucoes.html"
+          >
+            <span>Conheça nossas soluções</span>
+            <span class="material-symbols-outlined ml-2 text-[20px]">arrow_forward</span>
+          </a>
+          <a
+            class="inline-flex items-center justify-center font-bold text-[15px] text-text-primary bg-brand-magenta/10 border border-brand-magenta rounded-[10px] px-7 py-3.5 hover:bg-brand-magenta/20 transition-all"
+            href="/como-trabalhamos.html"
+          >
+            Como trabalhamos
+          </a>
+        </div>
+      </div>
+
+      <div class="relative w-full rounded-2xl md:rounded-[24px] overflow-hidden border border-border-line bg-surface-panel shadow-[0_24px_54px_rgba(0,0,0,0.55)]">
+        <div class="relative aspect-[16/9] md:aspect-[21/9] w-full overflow-hidden">
+          <img
+            alt="Profissionais colaborando em reunião empresarial sobre estratégia e processos"
+            class="w-full h-full object-cover object-center"
+            decoding="async"
+            fetchpriority="high"
+            height="540"
+            sizes="(max-width: 1024px) 100vw, 1200px"
+            src="/images/sala-executiva-moderna-1200w.webp"
+            srcset="/images/sala-executiva-moderna-640w.webp 640w, /images/sala-executiva-moderna-1200w.webp 1200w"
+            width="1240"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-surface-base via-surface-base/30 to-transparent" />
+          <div class="hidden sm:block absolute bottom-6 left-6 max-w-xl p-5 rounded-xl bg-surface-base/85 backdrop-blur-md border border-border-strong">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-brand-magenta/20 border border-brand-magenta/40 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-brand-magenta text-[22px]">verified_user</span>
+              </div>
+              <div>
+                <span class="text-[12px] font-extrabold uppercase text-brand-violet-text block mb-1">
+                  Supervisão consultiva &amp; inteligência prática
+                </span>
+                <p class="text-[14px] text-text-primary leading-snug">
+                  Conectando tecnologia a objetivos compreensíveis de negócio, com método analítico e participação humana contínua.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUEM SOMOS -->
+    <section class="max-w-[1240px] mx-auto px-[18px] md:px-7 lg:px-16 py-16 lg:py-24 border-t border-border-line/40">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 flex flex-col gap-6">
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-brand-violet-fill/15 border border-brand-violet-text/30 w-fit text-[12px] font-extrabold uppercase tracking-widest text-brand-violet-text">
+            Nossa Identidade
+          </span>
+          <h2 class="text-[1.9375rem] md:text-[2.5rem] leading-[1.15] font-bold tracking-tight text-text-primary">
+            Uma empresa de tecnologia com olhar para o negócio.
+          </h2>
+          <div class="flex flex-col gap-4 text-text-secondary text-[16px] leading-relaxed">
+            <p>
+              A Opticore AI atua na construção de soluções digitais voltadas às necessidades das empresas. Nosso foco está em aproximar tecnologia e operação, considerando que cada negócio possui desafios, processos e prioridades próprios.
+            </p>
+            <p>
+              Nosso serviço principal é automação personalizada com IA. Também oferecemos o Portal Opticore e criação de sites. OptiFlow e Plataforma Multiagente estão em desenvolvimento.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-container border border-border-line text-[12px] font-bold uppercase text-text-primary">
+              <span class="material-symbols-outlined text-brand-magenta text-[18px]">find_in_page</span>
+              Diagnóstico Claro
+            </span>
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-container border border-border-line text-[12px] font-bold uppercase text-text-primary">
+              <span class="material-symbols-outlined text-brand-violet-text text-[18px]">memory</span>
+              Engenharia Aplicada
+            </span>
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-container border border-border-line text-[12px] font-bold uppercase text-text-primary">
+              <span class="material-symbols-outlined text-brand-blue-accent text-[18px]">groups</span>
+              Presença Ativa
+            </span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="p-7 md:p-9 rounded-[20px] bg-gradient-to-br from-surface-panel via-surface-container to-surface-base border border-border-line flex flex-col gap-4">
+            <div class="pb-3 border-b border-border-line/60 flex items-center justify-between">
+              <span class="text-[12px] text-text-muted uppercase tracking-wider">
+                Arquitetura de Atuação Corporativa
+              </span>
+              <span class="w-2 h-2 rounded-full bg-brand-magenta" />
+            </div>
+
+            <div class="flex items-center justify-between p-4 rounded-xl bg-surface-base/80 border border-brand-violet-text/25">
+              <div>
+                <h3 class="text-[15px] font-bold text-text-primary">01. Pessoas</h3>
+                <p class="text-[13px] text-text-secondary">Liderança, discernimento e contexto real</p>
+              </div>
+              <span class="font-numeral text-[14px] text-brand-violet-text">01</span>
+            </div>
+
+            <div class="flex items-center justify-between p-4 rounded-xl bg-surface-base/80 border border-brand-magenta/25">
+              <div>
+                <h3 class="text-[15px] font-bold text-text-primary">02. Processos</h3>
+                <p class="text-[13px] text-text-secondary">Rotinas, critérios operacionais e fluxos</p>
+              </div>
+              <span class="font-numeral text-[14px] text-brand-magenta">02</span>
+            </div>
+
+            <div class="flex items-center justify-between p-4 rounded-xl bg-surface-base/80 border border-brand-blue-accent/25">
+              <div>
+                <h3 class="text-[15px] font-bold text-text-primary">03. Tecnologia</h3>
+                <p class="text-[13px] text-text-secondary">IA, canais e automação consistente</p>
+              </div>
+              <span class="font-numeral text-[14px] text-brand-blue-accent">03</span>
+            </div>
+
+            <div class="mt-2 p-4 rounded-xl bg-gradient-to-r from-brand-magenta/15 via-brand-violet-fill/20 to-brand-indigo-fill/20 border border-border-strong text-center">
+              <span class="text-[12px] font-extrabold uppercase text-brand-magenta-light block mb-1">
+                Convergência
+              </span>
+              <p class="text-[16px] text-text-primary font-bold">
+                Solução Coerente, Mensurável &amp; Sustentável
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PILARES EDITORIAIS -->
+    <section class="max-w-[1240px] mx-auto px-[18px] md:px-7 lg:px-16 py-16 lg:py-24 border-t border-border-line/40">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-flex px-3.5 py-1 rounded-full bg-brand-magenta/10 border border-brand-magenta/40 text-[12px] font-extrabold uppercase tracking-widest text-brand-magenta-light mb-4">
+          O Que Nos Move
+        </span>
+        <h2 class="text-[1.9375rem] md:text-[2.75rem] font-bold tracking-tight text-text-primary mb-4">
+          Transformar complexidade em caminhos mais claros.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-7 rounded-[18px] gradient-surface-card border border-border-line flex flex-col justify-between">
+          <div>
+            <span class="font-numeral text-2xl text-brand-magenta block mb-5">01</span>
+            <h3 class="text-[18px] font-bold uppercase text-text-primary mb-3">Compreender</h3>
+            <p class="text-[14px] text-text-secondary leading-relaxed">
+              Entender o cenário, as necessidades e os objetivos antes de definir uma solução tecnológica.
+            </p>
+          </div>
+          <p class="mt-6 pt-4 border-t border-border-line/40 text-[12px] text-text-subtle">
+            Diagnóstico sem atalhos precipitados
+          </p>
+        </div>
+
+        <div class="p-7 rounded-[18px] gradient-surface-card border border-border-line flex flex-col justify-between">
+          <div>
+            <span class="font-numeral text-2xl text-brand-magenta block mb-5">02</span>
+            <h3 class="text-[18px] font-bold uppercase text-text-primary mb-3">Conectar</h3>
+            <p class="text-[14px] text-text-secondary leading-relaxed">
+              Aproximar pessoas, processos e ferramentas para construir fluxos coerentes com a realidade da empresa.
+            </p>
+          </div>
+          <p class="mt-6 pt-4 border-t border-border-line/40 text-[12px] text-text-subtle">
+            Integração contextual e prática
+          </p>
+        </div>
+
+        <div class="p-7 rounded-[18px] gradient-surface-card border border-border-line flex flex-col justify-between">
+          <div>
+            <span class="font-numeral text-2xl text-brand-magenta block mb-5">03</span>
+            <h3 class="text-[18px] font-bold uppercase text-text-primary mb-3">Evoluir</h3>
+            <p class="text-[14px] text-text-secondary leading-relaxed">
+              Considerar melhorias e novas etapas de acordo com a maturidade e os resultados observados no negócio.
+            </p>
+          </div>
+          <p class="mt-6 pt-4 border-t border-border-line/40 text-[12px] text-text-subtle">
+            Escala gradual e sustentada
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="max-w-[1240px] mx-auto px-[18px] md:px-7 lg:px-16 pb-20 pt-4">
+      <div class="p-8 md:p-14 rounded-[28px] gradient-surface-contact border border-border-contact text-center">
+        <h2 class="text-[1.9375rem] md:text-[2.75rem] font-bold text-text-primary mb-4">
+          Vamos descobrir o que a tecnologia pode fazer pelo seu negócio?
+        </h2>
+        <p class="text-[15px] md:text-[18px] text-text-secondary mb-8 max-w-2xl mx-auto">
+          Conheça nossas áreas de atuação e converse conosco sobre as possibilidades para sua empresa.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a
+            class="inline-flex items-center justify-center font-extrabold text-[15px] text-white gradient-action rounded-[10px] px-8 py-3.5"
+            href="/solucoes.html"
+          >
+            <span>Conheça nossas soluções</span>
+            <span class="material-symbols-outlined ml-2 text-[19px]">arrow_forward</span>
+          </a>
+          <a
+            aria-label={SITE_CONFIG.whatsapp.ariaLabel}
+            class="inline-flex items-center justify-center gap-2 font-bold text-[15px] bg-whatsapp hover:bg-whatsapp-hover text-[#08091C] rounded-[10px] px-7 py-3.5 transition-colors"
+            href={SITE_CONFIG.whatsapp.urlWithGreeting}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <WhatsAppIcon class="w-4 h-4" />
+            <span>{SITE_CONFIG.whatsapp.ctaLabel}</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

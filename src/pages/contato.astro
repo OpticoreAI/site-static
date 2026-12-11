@@ -1,0 +1,425 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ContactForm from '../components/ContactForm.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { SITE_CONFIG } from '../config/site';
+
+const faqs = [
+  {
+    q: 'Preciso saber exatamente qual tecnologia contratar?',
+    a: 'Não necessariamente. Você pode começar explicando seu desafio ou objetivo. A definição das possibilidades tecnológicas depende da análise do contexto operacional.',
+  },
+  {
+    q: 'A Opticore AI trabalha apenas com automação?',
+    a: 'Nossa principal oferta é automação personalizada com IA. Também oferecemos criação de sites e o Portal Opticore. OptiFlow e Plataforma Multiagente estão em desenvolvimento.',
+  },
+  {
+    q: 'Toda empresa precisa da mesma solução?',
+    a: 'Não. As necessidades, os processos e as prioridades variam entre empresas. O diagnóstico inicial ajuda a definir o caminho mais adequado por etapa.',
+  },
+  {
+    q: 'Posso apresentar um projeto que ainda está no início?',
+    a: 'Sim. Uma ideia ou gargalo inicial já serve como ponto de partida para uma conversa objetiva sobre viabilidade, limites técnicos e próximos passos.',
+  },
+];
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    name: 'Contato | Opticore AI',
+    url: `${SITE_CONFIG.siteUrl}/contato.html`,
+    inLanguage: SITE_CONFIG.lang,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_CONFIG.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Contato', item: `${SITE_CONFIG.siteUrl}/contato.html` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  },
+];
+
+const topics = [
+  {
+    id: 'sites',
+    eyebrow: 'Presença Web',
+    title: 'Sites e Landing Pages',
+    desc: 'Quero criar ou aprimorar a presença digital da minha empresa.',
+    icon: 'language',
+  },
+  {
+    id: 'whatsapp',
+    eyebrow: 'Comunicação',
+    title: 'Meta e WhatsApp Business',
+    desc: 'Quero organizar a comunicação e o atendimento empresarial no WhatsApp.',
+    icon: 'chat_bubble',
+  },
+  {
+    id: 'automacao',
+    eyebrow: 'Eficiência',
+    title: 'Automação de Processos',
+    desc: 'Quero reduzir atividades repetitivas e estruturar fluxos da empresa.',
+    icon: 'sync_alt',
+  },
+  {
+    id: 'marketing',
+    eyebrow: 'Estratégia',
+    title: 'OptiFlow — Em breve',
+    desc: 'Tenho interesse na plataforma de gestão de redes sociais em desenvolvimento.',
+    icon: 'campaign',
+  },
+];
+---
+
+<BaseLayout
+  canonicalPath="/contato.html"
+  currentPath="/contato.html"
+  description="Fale com um especialista da Opticore AI pelo formulário de contato ou diretamente pelo WhatsApp oficial (11) 5192-7579."
+  ogImage="/images/dupla-profissionais-editorial.webp"
+  structuredData={structuredData}
+  title="Contato | Opticore AI"
+>
+  <div class="flex flex-col w-full bg-surface-base text-text-primary">
+    <Breadcrumbs items={[{ label: 'Contato' }]} />
+
+    <!-- 1. HERO -->
+    <section class="w-full max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16 pt-8 pb-16 lg:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 flex flex-col items-start gap-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-magenta/10 border border-brand-magenta/40">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta animate-pulse" />
+            <span class="text-[12px] font-extrabold tracking-widest uppercase text-brand-magenta-light">
+              Fale com a Opticore AI
+            </span>
+          </div>
+          <h1 class="text-[2.25rem] md:text-[3.375rem] leading-[1.12] font-bold tracking-[-0.045em] text-text-primary">
+            Toda grande solução começa com uma{' '}
+            <span class="bg-gradient-to-r from-brand-magenta via-brand-violet-text to-brand-blue-accent bg-clip-text text-transparent">
+              boa conversa
+            </span>
+            .
+          </h1>
+          <p class="text-[15px] md:text-[18px] leading-[1.62] text-text-secondary max-w-2xl">
+            Conte um pouco sobre o desafio da sua empresa. Podemos explorar possibilidades para fortalecer sua presença digital, organizar processos e aplicar tecnologia de forma prática.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-1">
+            <a
+              class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-[10px] gradient-action font-extrabold text-[15px] text-white shadow-cta hover:shadow-cta-hover hover:-translate-y-0.5 transition-all"
+              href="#formulario-contato"
+            >
+              <span>Conte seu desafio</span>
+              <span class="material-symbols-outlined text-[19px]">arrow_forward</span>
+            </a>
+            <a
+              aria-label={SITE_CONFIG.whatsapp.ariaLabel}
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[10px] bg-whatsapp hover:bg-whatsapp-hover text-[#08091C] font-bold text-[15px] transition-colors"
+              href={SITE_CONFIG.whatsapp.urlWithGreeting}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <WhatsAppIcon class="w-4 h-4" />
+              <span>WhatsApp {SITE_CONFIG.whatsapp.display}</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 relative">
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl bg-surface-panel border border-border-line">
+            <img
+              alt="Profissionais em reunião consultiva avaliando soluções empresariais"
+              class="w-full h-[360px] md:h-[440px] object-cover object-center"
+              decoding="async"
+              fetchpriority="high"
+              height="440"
+              sizes="(max-width: 1024px) 100vw, 540px"
+              src="/images/dupla-profissionais-editorial-1200w.webp"
+              srcset="/images/dupla-profissionais-editorial-640w.webp 640w, /images/dupla-profissionais-editorial-1200w.webp 1200w"
+              width="600"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-surface-base via-transparent to-transparent opacity-80" />
+            <div class="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-surface-panel/95 backdrop-blur-md border border-border-line">
+              <p class="text-[14px] font-bold text-text-primary">
+                Supervisão consultiva &amp; inteligência prática
+              </p>
+              <p class="text-[13px] text-text-secondary">
+                Diálogo aberto e diagnóstico transparente antes de qualquer decisão tecnológica.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SELETOR DE TEMA -->
+    <section class="w-full max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16 py-12 lg:py-16 border-t border-border-line/40">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-[12px] font-extrabold tracking-widest uppercase text-brand-magenta-light">
+          Seu desafio é o ponto de partida
+        </span>
+        <h2 class="text-[1.9375rem] md:text-[2.75rem] font-bold text-text-primary mt-2 mb-3">
+          Em qual área podemos ajudar sua empresa?
+        </h2>
+        <p class="text-[15px] md:text-[17px] text-text-secondary">
+          Selecione um tema abaixo para preencher automaticamente o formulário ou role até os canais de contato.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+        {
+          topics.map((topic) => (
+            <button
+              class="text-left p-6 rounded-2xl bg-surface-panel border border-border-line hover:border-brand-magenta/60 hover:-translate-y-0.5 transition-all cursor-pointer"
+              data-select-topic={topic.id}
+              type="button"
+            >
+              <div class="w-11 h-11 rounded-xl bg-surface-container flex items-center justify-center text-brand-violet-text mb-4">
+                <span class="material-symbols-outlined text-[22px]">{topic.icon}</span>
+              </div>
+              <span class="text-[12px] font-extrabold text-brand-violet-text uppercase tracking-wider block mb-1">
+                {topic.eyebrow}
+              </span>
+              <h3 class="text-[18px] font-bold text-text-primary mb-2">{topic.title}</h3>
+              <p class="text-[14px] text-text-secondary leading-relaxed">{topic.desc}</p>
+            </button>
+          ))
+        }
+      </div>
+
+      <button
+        class="w-full text-left p-5 rounded-2xl bg-surface-container/60 border border-border-line hover:border-brand-magenta/60 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 transition-all cursor-pointer"
+        data-select-topic="nao-sei"
+        type="button"
+      >
+        <div class="flex items-center gap-4">
+          <div class="w-11 h-11 rounded-xl bg-surface-panel flex items-center justify-center text-brand-indigo-text shrink-0">
+            <span class="material-symbols-outlined text-[24px]">help_outline</span>
+          </div>
+          <div>
+            <span class="text-[12px] text-text-subtle uppercase tracking-wider block">Diagnóstico Inicial</span>
+            <h3 class="text-[17px] font-bold text-text-primary">Ainda não sei qual solução preciso</h3>
+            <p class="text-[14px] text-text-secondary">
+              Tenho um desafio operacional e gostaria de conversar sobre as possibilidades.
+            </p>
+          </div>
+        </div>
+        <span class="px-4 py-2 rounded-lg bg-surface-field text-[13px] font-bold text-brand-magenta-light shrink-0">
+          Selecionar conversa aberta
+        </span>
+      </button>
+    </section>
+
+    <!-- 3. FORMULÁRIO DE CONTATO -->
+    <section class="w-full max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16 py-16 lg:py-20 scroll-mt-24" id="formulario-contato">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <div>
+            <span class="text-[12px] font-extrabold tracking-widest uppercase text-brand-magenta-light">
+              Estruturação de Diálogo
+            </span>
+            <h2 class="text-[1.9375rem] md:text-[2.5rem] font-bold text-text-primary mt-2 mb-3">
+              Vamos entender melhor o que você precisa.
+            </h2>
+            <p class="text-[15px] md:text-[17px] text-text-secondary">
+              Uma breve descrição do seu objetivo já ajuda a orientar uma primeira conversa sobre possibilidades e próximos passos.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-4">
+            <div class="p-4 rounded-2xl bg-surface-panel border border-border-line flex items-start gap-4">
+              <span class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center font-numeral text-brand-magenta-light shrink-0">
+                01
+              </span>
+              <div>
+                <h3 class="text-[16px] font-bold text-text-primary">Apresente sua necessidade</h3>
+                <p class="text-[14px] text-text-secondary">Conte qual desafio sua empresa deseja enfrentar.</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-surface-panel border border-border-line flex items-start gap-4">
+              <span class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center font-numeral text-brand-violet-text shrink-0">
+                02
+              </span>
+              <div>
+                <h3 class="text-[16px] font-bold text-text-primary">Explique o contexto</h3>
+                <p class="text-[14px] text-text-secondary">Compartilhe como sua operação funciona atualmente.</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-surface-panel border border-border-line flex items-start gap-4">
+              <span class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center font-numeral text-brand-blue-accent shrink-0">
+                03
+              </span>
+              <div>
+                <h3 class="text-[16px] font-bold text-text-primary">Vamos avaliar possibilidades</h3>
+                <p class="text-[14px] text-text-secondary">Definimos juntos se faz sentido iniciar uma primeira etapa.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <ContactForm formId="form-contato-principal" submitLabel="Enviar solicitação de contato" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CANAIS DIRETOS -->
+    <section class="w-full max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16 py-16 border-t border-border-line/40">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-[12px] font-extrabold tracking-widest uppercase text-brand-magenta-light">
+          Canais de Comunicação
+        </span>
+        <h2 class="text-[1.9375rem] md:text-[2.5rem] font-bold text-text-primary mt-2">
+          Escolha o caminho mais conveniente para conversar.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-7 rounded-2xl bg-surface-panel border border-whatsapp/40 flex flex-col justify-between gap-6">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-whatsapp/15 flex items-center justify-center text-whatsapp">
+                <WhatsAppIcon class="w-6 h-6" />
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-whatsapp/15 text-[12px] font-bold text-whatsapp">
+                Canal Oficial
+              </span>
+            </div>
+            <h3 class="text-[18px] font-bold text-text-primary mb-2">Conversa pelo WhatsApp</h3>
+            <p class="text-[14px] text-text-secondary leading-relaxed">
+              Atendimento comercial direto pelo número oficial {SITE_CONFIG.whatsapp.display}.
+            </p>
+          </div>
+          <a
+            aria-label={SITE_CONFIG.whatsapp.ariaLabel}
+            class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-[10px] bg-whatsapp hover:bg-whatsapp-hover text-[#08091C] font-bold text-[14px] transition-colors"
+            href={SITE_CONFIG.whatsapp.urlWithGreeting}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <WhatsAppIcon class="w-4 h-4" />
+            <span>{SITE_CONFIG.whatsapp.ctaLabel}</span>
+          </a>
+        </div>
+
+        <div class="p-7 rounded-2xl bg-surface-panel border border-border-line flex flex-col justify-between gap-6">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-brand-violet-fill/20 flex items-center justify-center text-brand-violet-text">
+                <span class="material-symbols-outlined text-2xl">mail</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-surface-container text-[12px] text-text-secondary">
+                E-mail Corporativo
+              </span>
+            </div>
+            <h3 class="text-[18px] font-bold text-text-primary mb-2">Contato por e-mail</h3>
+            <p class="text-[14px] text-text-secondary leading-relaxed">
+              Envie detalhes gerais do seu projeto ou solicitação institucional para nossa equipe.
+            </p>
+          </div>
+          <a
+            class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-[10px] bg-surface-container hover:bg-surface-container-high border border-border-line text-text-primary font-bold text-[14px] transition-colors"
+            href={`mailto:${SITE_CONFIG.email}`}
+          >
+            <span class="material-symbols-outlined text-[18px]">mail</span>
+            <span>{SITE_CONFIG.email}</span>
+          </a>
+        </div>
+
+        <div class="p-7 rounded-2xl bg-surface-panel border border-border-line flex flex-col justify-between gap-6">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-brand-magenta/15 flex items-center justify-center text-brand-magenta-light">
+                <span class="material-symbols-outlined text-2xl">edit_note</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-surface-container text-[12px] text-text-secondary">
+                Contato comercial
+              </span>
+            </div>
+            <h3 class="text-[18px] font-bold text-text-primary mb-2">Formulário do site</h3>
+            <p class="text-[14px] text-text-secondary leading-relaxed">
+              Use o formulário acima para informar sua necessidade e escolher o canal de retorno.
+            </p>
+          </div>
+          <a
+            class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-[10px] border border-brand-magenta/60 hover:bg-brand-magenta/15 text-text-primary font-bold text-[14px] transition-colors"
+            href="#formulario-contato"
+          >
+            <span>Ir para o formulário</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_upward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FAQ -->
+    <section class="w-full max-w-[1120px] mx-auto px-[18px] md:px-7 lg:px-16 py-16 border-t border-border-line/40">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-[12px] font-extrabold tracking-widest uppercase text-brand-magenta-light">
+          Perguntas Frequentes
+        </span>
+        <h2 class="text-[1.9375rem] md:text-[2.5rem] font-bold text-text-primary mt-2">
+          Dúvidas antes de começar?
+        </h2>
+      </div>
+
+      <div class="flex flex-col gap-4">
+        {
+          faqs.map((faq) => (
+            <details class="group rounded-2xl bg-surface-panel border border-border-line overflow-hidden">
+              <summary class="px-6 py-5 flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-[17px] text-text-primary">
+                <span>{faq.q}</span>
+                <span class="material-symbols-outlined text-brand-violet-text group-open:rotate-180 transition-transform">
+                  expand_more
+                </span>
+              </summary>
+              <div class="px-6 pb-5 text-[15px] text-text-secondary leading-relaxed">
+                {faq.a}
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const topicToPriority: Record<string, string> = {
+      sites: 'Criação de Sites e Landing Pages',
+      whatsapp: 'API Oficial do WhatsApp',
+      automacao: 'Automação de Processos Empresariais',
+      marketing: 'Marketing e Automação de Publicações',
+      'nao-sei': 'Diagnóstico Operacional Completo',
+    };
+    const topicButtons = document.querySelectorAll('[data-select-topic]');
+    const selectEl = document.getElementById('form-contato-principal-prioridade') as HTMLSelectElement | null;
+    const formSection = document.getElementById('formulario-contato');
+
+    topicButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const topic = btn.getAttribute('data-select-topic');
+        if (selectEl && topic) {
+          selectEl.value = topicToPriority[topic] || 'Diagnóstico Operacional Completo';
+        }
+        if (formSection) {
+          formSection.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</BaseLayout>

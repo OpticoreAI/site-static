@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.env*
+!.env.example
+backups/
+experimentos/
+homologacao/
+reports/*.zip

@@ -1,0 +1,368 @@
+---
+import AtendimentoFlowBlock from '../components/AtendimentoFlowBlock.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { SITE_CONFIG } from '../config/site';
+
+const faqs = [
+  {
+    q: 'A IA substitui os atendentes humanos da minha empresa?',
+    a: 'Não. A tecnologia atua como uma camada inicial de triagem, acolhimento e organização. Ela responde dúvidas recorrentes definidas com a empresa, enquanto negociações, exceções e suporte complexo seguem para a equipe humana com o histórico estruturado.',
+  },
+  {
+    q: 'Como funciona a integração no número de WhatsApp corporativo?',
+    a: 'A conexão é avaliada e estruturada por meio da infraestrutura oficial do WhatsApp Business Platform, observando os requisitos de elegibilidade, permissões e políticas da plataforma vigentes para cada operação.',
+  },
+  {
+    q: 'A empresa define o que a inteligência artificial pode ou não responder?',
+    a: 'Sim. Estabelecemos diretrizes claras (guardrails) que delimitam tópicos permitidos, tom de voz, regras comerciais e pontos obrigatórios de encaminhamento humano.',
+  },
+  {
+    q: 'O que acontece quando o cliente faz uma pergunta fora do escopo mapeado?',
+    a: 'O fluxo evita suposições, informa com clareza ao cliente que a solicitação será direcionada e encaminha o atendimento ao responsável da equipe com o resumo da conversa.',
+  },
+];
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Atendimento WhatsApp com IA',
+    serviceType: 'Automação de atendimento empresarial no WhatsApp com supervisão humana',
+    provider: { '@type': 'Organization', name: SITE_CONFIG.brandName, url: `${SITE_CONFIG.siteUrl}/` },
+    url: `${SITE_CONFIG.siteUrl}/atendimento-whatsapp-ia.html`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_CONFIG.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Soluções', item: `${SITE_CONFIG.siteUrl}/solucoes.html` },
+      { '@type': 'ListItem', position: 3, name: 'Atendimento WhatsApp com IA', item: `${SITE_CONFIG.siteUrl}/atendimento-whatsapp-ia.html` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  canonicalPath="/atendimento-whatsapp-ia.html"
+  currentPath="/atendimento-whatsapp-ia.html"
+  description="Organize o atendimento no WhatsApp com triagem estruturada, IA assistida, encaminhamento por setor e supervisão humana."
+  ogImage="/images/equipe-especialista-homem.webp"
+  structuredData={structuredData}
+  title="Atendimento WhatsApp com IA | Opticore AI"
+>
+  <div class="flex flex-col w-full bg-surface-base text-text-primary">
+    <Breadcrumbs items={[{ label: 'Soluções', href: '/solucoes.html' }, { label: 'Atendimento WhatsApp com IA' }]} />
+
+    <!-- HERO -->
+    <section class="relative w-full pt-8 pb-16 lg:pb-24">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 flex flex-col items-start">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-magenta/10 border border-brand-magenta/40 text-brand-magenta-light text-[12px] font-extrabold tracking-widest uppercase mb-5">
+              <span class="material-symbols-outlined text-[15px]">token</span>
+              <span>Automação Personalizada com IA</span>
+            </div>
+            <h1 class="text-[2.125rem] md:text-[3rem] leading-[1.12] font-extrabold tracking-tight text-text-primary mb-5">
+              Atendimento WhatsApp com IA para Organizar a Comunicação da sua Empresa
+            </h1>
+            <p class="text-[15px] md:text-[18px] leading-[1.62] text-text-secondary mb-8 max-w-2xl">
+              Estruture o primeiro contato, organize demandas em tempo real e integre inteligência artificial aos fluxos de atendimento com supervisão humana ativa e respeito à privacidade dos dados.
+            </p>
+            <div class="flex flex-wrap items-center gap-4 w-full sm:w-auto">
+              <a
+                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[10px] bg-action-solid hover:bg-brand-magenta text-white font-extrabold text-[15px] shadow-cta hover:-translate-y-0.5 transition-all"
+                href="/contato.html"
+              >
+                <span class="material-symbols-outlined text-[20px]">forum</span>
+                <span>Falar com um especialista</span>
+              </a>
+              <a
+                aria-label={SITE_CONFIG.whatsapp.ariaLabel}
+                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[10px] bg-whatsapp hover:bg-whatsapp-hover text-[#08091C] font-bold text-[15px] transition-colors"
+                href={SITE_CONFIG.whatsapp.urlAutomacao}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <WhatsAppIcon class="w-4 h-4" />
+                <span>{SITE_CONFIG.whatsapp.ctaLabel}</span>
+              </a>
+              <a
+                class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-[10px] bg-surface-container/80 hover:bg-surface-container-high text-text-primary font-bold text-[14px] border border-border-line transition-all"
+                href="#arquitetura-solucao"
+              >
+                <span class="material-symbols-outlined text-[18px]">account_tree</span>
+                <span>Ver fluxo</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10 pt-6 border-t border-border-line/40 w-full">
+              <div>
+                <span class="text-[16px] font-bold text-text-primary block">Rastreabilidade</span>
+                <span class="text-[12px] text-text-subtle">Histórico organizado das conversas</span>
+              </div>
+              <div>
+                <span class="text-[16px] font-bold text-text-primary block">Modelo Híbrido</span>
+                <span class="text-[12px] text-text-subtle">IA assistida + equipe humana</span>
+              </div>
+              <div>
+                <span class="text-[16px] font-bold text-text-primary block">Governança</span>
+                <span class="text-[12px] text-text-subtle">Critérios claros de privacidade</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-surface-panel p-4 md:p-5 border border-border-line shadow-2xl">
+              <div class="relative w-full h-56 rounded-xl overflow-hidden mb-4">
+                <img
+                  alt="Especialista em operações analisando fluxos de atendimento corporativo"
+                  class="w-full h-full object-cover object-center"
+                  decoding="async"
+                  fetchpriority="high"
+                  height="224"
+                  sizes="(max-width: 1024px) 100vw, 520px"
+                  src="/images/equipe-especialista-homem-1200w.webp"
+                  srcset="/images/equipe-especialista-homem-640w.webp 640w, /images/equipe-especialista-homem-1200w.webp 1200w"
+                  width="520"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-panel via-surface-panel/40 to-transparent" />
+                <div class="absolute top-3 right-3 px-3 py-1 rounded-full bg-surface-base/90 text-whatsapp text-[12px] font-bold flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-whatsapp" />
+                  <span>Exemplo ilustrativo de fluxo</span>
+                </div>
+              </div>
+
+              <div class="space-y-3 text-[13px]">
+                <div class="bg-surface-container p-3 rounded-xl text-text-primary">
+                  <p class="text-[12px] text-text-subtle mb-0.5">Contato recebido • Exemplo</p>
+                  <p>"Olá! Gostaria de entender como organizar o atendimento comercial da nossa equipe no WhatsApp."</p>
+                </div>
+                <div class="bg-surface-container-high p-3 rounded-xl text-text-secondary">
+                  <p class="text-[12px] text-brand-magenta-light font-bold mb-1">Triagem assistida</p>
+                  <p>"Perfeito! Vou registrar suas informações iniciais e encaminhar para o especialista responsável avaliar o cenário com você."</p>
+                </div>
+                <div class="p-2.5 rounded-lg bg-surface-banner text-[12px] text-brand-indigo-text flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[16px] text-brand-magenta">swap_horizontal_circle</span>
+                  <span>Transferência assistida com contexto para atendimento humano</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GARGALOS -->
+    <section class="w-full py-16 bg-surface-dim border-y border-border-line/40">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="text-[12px] font-extrabold text-brand-magenta uppercase tracking-widest">Gargalos Operacionais</span>
+          <h2 class="text-[1.9375rem] md:text-[2.75rem] font-bold text-text-primary mt-2 mb-3">
+            O impacto da desorganização nos canais de WhatsApp
+          </h2>
+          <p class="text-[15px] md:text-[17px] text-text-secondary">
+            Sem uma estrutura clara, conversas importantes se perdem, a equipe fica sobrecarregada e leads aguardam tempo excessivo por retorno.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-xl bg-surface-panel border border-border-line">
+            <span class="material-symbols-outlined text-[28px] text-brand-magenta mb-3 block">hourglass_disabled</span>
+            <h3 class="text-[18px] font-bold text-text-primary mb-2">Sobrecarga em Horários de Pico</h3>
+            <p class="text-[14px] text-text-secondary leading-relaxed">
+              Oscilações de demanda geram filas no primeiro atendimento, fazendo com que contatos busquem alternativas antes da resposta inicial.
+            </p>
+          </div>
+          <div class="p-6 rounded-xl bg-surface-panel border border-border-line">
+            <span class="material-symbols-outlined text-[28px] text-brand-violet-text mb-3 block">folder_off</span>
+            <h3 class="text-[18px] font-bold text-text-primary mb-2">Conversas Sem Histórico Centralizado</h3>
+            <p class="text-[14px] text-text-secondary leading-relaxed">
+              Informações espalhadas em aparelhos individuais dificultam a continuidade do atendimento quando há troca de turno ou setor.
+            </p>
+          </div>
+          <div class="p-6 rounded-xl bg-surface-panel border border-border-line">
+            <span class="material-symbols-outlined text-[28px] text-brand-blue-accent mb-3 block">filter_alt_off</span>
+            <h3 class="text-[18px] font-bold text-text-primary mb-2">Falta de Triagem Entre Setores</h3>
+            <p class="text-[14px] text-text-secondary leading-relaxed">
+              Consultores dedicam tempo a dúvidas básicas enquanto solicitações prioritárias aguardam na mesma fila sem classificação.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARQUITETURA DA SOLUÇÃO -->
+    <section class="w-full py-16 lg:py-24" id="arquitetura-solucao">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 flex flex-col gap-5">
+            <span class="text-[12px] font-extrabold text-brand-indigo-text uppercase tracking-widest">
+              Engenharia de Interação
+            </span>
+            <h2 class="text-[1.9375rem] md:text-[2.65rem] font-bold text-text-primary">
+              Arquitetura com Supervisão Humana Integrada
+            </h2>
+            <p class="text-[15px] md:text-[16px] text-text-secondary">
+              Estruturamos fluxos que compreendem a intenção do contato sem depender apenas de menus numéricos rígidos, respeitando as diretrizes definidas pela empresa.
+            </p>
+            <div class="space-y-4">
+              <div class="p-4 rounded-xl bg-surface-panel border border-border-line">
+                <h3 class="text-[16px] font-bold text-text-primary mb-1">Triagem Inicial Contextual</h3>
+                <p class="text-[14px] text-text-secondary">
+                  Apoio para responder dúvidas recorrentes homologadas e coletar dados essenciais antes do direcionamento.
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-surface-panel border border-border-line">
+                <h3 class="text-[16px] font-bold text-text-primary mb-1">Regras Definidas com a Empresa</h3>
+                <p class="text-[14px] text-text-secondary">
+                  Limites explícitos sobre o que o assistente pode responder e em quais situações acionar imediatamente a equipe.
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-surface-panel border border-border-line">
+                <h3 class="text-[16px] font-bold text-text-primary mb-1">Transição Fluida para Especialistas</h3>
+                <p class="text-[14px] text-text-secondary">
+                  Transferência para o setor adequado acompanhada do resumo da conversa para evitar repetições ao cliente.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <AtendimentoFlowBlock />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="w-full py-16 bg-surface-dim border-y border-border-line/40">
+      <div class="max-w-[960px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="text-center mb-10">
+          <span class="text-[12px] font-extrabold text-brand-magenta uppercase tracking-widest">
+            Esclarecimentos Técnicos
+          </span>
+          <h2 class="text-[1.9375rem] md:text-[2.5rem] font-bold text-text-primary mt-2">
+            Perguntas Frequentes sobre Atendimento com IA
+          </h2>
+        </div>
+
+        <div class="space-y-3">
+          {
+            faqs.map((faq) => (
+              <details class="group rounded-xl bg-surface-panel border border-border-line overflow-hidden">
+                <summary class="p-5 flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-[16px] text-text-primary">
+                  <span>{faq.q}</span>
+                  <span class="material-symbols-outlined text-text-subtle group-open:rotate-180 transition-transform">
+                    expand_more
+                  </span>
+                </summary>
+                <div class="px-5 pb-5 text-[14px] md:text-[15px] text-text-secondary leading-relaxed">
+                  {faq.a}
+                </div>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- SOLUÇÕES COMPLEMENTARES -->
+    <section class="w-full py-16">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="mb-8">
+          <span class="text-[12px] font-extrabold text-text-subtle uppercase tracking-widest">
+            Ecossistema Integrado
+          </span>
+          <h2 class="text-[1.75rem] md:text-[2.25rem] font-bold text-text-primary mt-1">
+            Soluções Complementares
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <a class="p-6 rounded-xl bg-surface-panel border border-border-line hover:border-whatsapp/60 transition-all flex flex-col justify-between gap-4" href="/api-oficial-whatsapp.html">
+            <div>
+              <span class="text-[12px] text-whatsapp font-bold uppercase">Infraestrutura Oficial</span>
+              <h3 class="text-[18px] font-bold text-text-primary mt-1 mb-2">API Oficial do WhatsApp</h3>
+              <p class="text-[14px] text-text-secondary">Conexão oficial à WhatsApp Business Platform com governança e análise de coexistência.</p>
+            </div>
+            <span class="text-[13px] font-bold text-whatsapp inline-flex items-center gap-1">
+              Explorar API Oficial <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </span>
+          </a>
+
+          <a class="p-6 rounded-xl bg-surface-panel border border-border-line hover:border-brand-magenta/60 transition-all flex flex-col justify-between gap-4" href="/qualificacao-de-leads.html">
+            <div>
+              <span class="text-[12px] text-brand-magenta-light font-bold uppercase">Triagem Comercial</span>
+              <h3 class="text-[18px] font-bold text-text-primary mt-1 mb-2">Qualificação de Leads</h3>
+              <p class="text-[14px] text-text-secondary">Priorize oportunidades comerciais coletando contexto estruturado antes da abordagem.</p>
+            </div>
+            <span class="text-[13px] font-bold text-brand-magenta-light inline-flex items-center gap-1">
+              Ver Qualificação de Leads <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </span>
+          </a>
+
+          <a class="p-6 rounded-xl bg-surface-panel border border-border-line hover:border-brand-violet-text/60 transition-all flex flex-col justify-between gap-4" href="/automacao-processos-empresariais.html">
+            <div>
+              <span class="text-[12px] text-brand-violet-text font-bold uppercase">Operações</span>
+              <h3 class="text-[18px] font-bold text-text-primary mt-1 mb-2">Automação de Processos</h3>
+              <p class="text-[14px] text-text-secondary">Conecte solicitações recebidas às rotinas internas com rastreabilidade e supervisão humana.</p>
+            </div>
+            <span class="text-[13px] font-bold text-brand-violet-text inline-flex items-center gap-1">
+              Ver Automação de Processos <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="w-full pb-20">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="rounded-2xl gradient-surface-contact border border-border-contact p-8 md:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div class="max-w-2xl">
+            <span class="text-[12px] font-extrabold text-brand-magenta-light uppercase tracking-widest">
+              Diagnóstico de Canais
+            </span>
+            <h2 class="text-[1.85rem] md:text-[2.5rem] font-bold text-text-primary mt-2 mb-3">
+              Pronto para organizar o WhatsApp da sua empresa?
+            </h2>
+            <p class="text-[15px] md:text-[17px] text-text-secondary">
+              Converse com nossos especialistas para avaliar o volume, os fluxos atuais e a viabilidade técnica de implantação.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-4 shrink-0">
+            <a
+              class="inline-flex items-center gap-2 px-7 py-3.5 rounded-[10px] gradient-action text-white font-extrabold text-[15px]"
+              href="/contato.html"
+            >
+              <span>Solicitar diagnóstico</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
+            <a
+              aria-label={SITE_CONFIG.whatsapp.ariaLabel}
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-[10px] bg-whatsapp hover:bg-whatsapp-hover text-[#08091C] font-bold text-[15px] transition-colors"
+              href={SITE_CONFIG.whatsapp.urlAutomacao}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <WhatsAppIcon class="w-4 h-4" />
+              <span>{SITE_CONFIG.whatsapp.ctaLabel}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

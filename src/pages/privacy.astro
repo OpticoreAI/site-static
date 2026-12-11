@@ -1,0 +1,178 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE_CONFIG } from '../config/site';
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Política de Privacidade | Opticore AI',
+    description: 'Política de Privacidade da Opticore AI — informações sobre coleta, uso e compartilhamento de dados.',
+    url: `${SITE_CONFIG.siteUrl}/privacy.html`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_CONFIG.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Política de Privacidade', item: `${SITE_CONFIG.siteUrl}/privacy.html` },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  canonicalPath="/privacy.html"
+  currentPath="/privacy.html"
+  description="Política de Privacidade da Opticore AI — informações sobre coleta, uso, armazenamento e proteção de dados."
+  structuredData={structuredData}
+  title="Política de Privacidade | Opticore AI"
+>
+  <div class="flex flex-col w-full bg-surface-base text-text-primary">
+    <Breadcrumbs items={[{ label: 'Política de Privacidade' }]} />
+
+    <section class="w-full pt-8 pb-20">
+      <div class="max-w-[960px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <article class="rounded-2xl bg-surface-panel border border-border-line p-6 md:p-12 space-y-6">
+          <header class="border-b border-border-line/60 pb-6">
+            <p class="text-[12px] font-extrabold tracking-widest uppercase text-brand-magenta-light mb-2">
+              Transparência e proteção
+            </p>
+            <h1 class="text-[2rem] md:text-[2.75rem] font-extrabold tracking-tight text-text-primary">
+              Política de Privacidade
+            </h1>
+            <p class="text-[13px] text-text-muted mt-2">
+              Versão: <strong class="text-text-secondary">2026-12-11</strong>
+            </p>
+          </header>
+
+          <p class="text-[15px] leading-relaxed text-text-secondary">
+            Esta Política de Privacidade descreve como a <strong>Opticore AI</strong>, nome empresarial de{' '}
+            <strong>63.759.540 ANDRE LORENTE RODRIGUES</strong>, inscrita no CNPJ sob o nº{' '}
+            <strong>63.759.540/0001-73</strong>, com atuação em Minas Gerais, Brasil (doravante “Opticore AI” ou “nós”),
+            coleta, utiliza, compartilha e protege dados pessoais quando você utiliza este site, solicita contato comercial ou
+            contrata nossos serviços de desenvolvimento e implantação de agentes de inteligência artificial e automações.
+          </p>
+
+          <div class="space-y-3">
+            <h2 class="text-[20px] font-bold text-text-primary pt-2">1. Dados que coletamos</h2>
+            <ul class="list-disc pl-6 space-y-2 text-[15px] text-text-secondary leading-relaxed">
+              <li>
+                <strong>Dados fornecidos voluntariamente:</strong> nome, área de interesse, canal de retorno escolhido e contato correspondente. Empresa, segundo contato e mensagem são opcionais no formulário comercial. Também tratamos as informações que você decide enviar por WhatsApp ou e-mail.
+              </li>
+              <li>
+                <strong>Dados técnicos:</strong> endereço IP, tipo de dispositivo, navegador, identificadores de cookies e
+                dados de uso (páginas visitadas, tempo, interações).
+              </li>
+              <li>
+                <strong>Dados de integração:</strong> caso o serviço seja contratado, podemos processar dados funcionais
+                necessários para integração via API, logs de atendimento, transcrições e metadados operacionais conforme contrato.
+              </li>
+            </ul>
+          </div>
+
+          <div class="space-y-3">
+            <h2 class="text-[20px] font-bold text-text-primary pt-2">2. Finalidades do tratamento</h2>
+            <p class="text-[15px] text-text-secondary leading-relaxed">Tratamos dados para as seguintes finalidades:</p>
+            <ul class="list-disc pl-6 space-y-2 text-[15px] text-text-secondary leading-relaxed">
+              <li>Responder solicitações de contato comercial e agendar demonstrações.</li>
+              <li>Preparar propostas, contratos e contato pós-venda.</li>
+              <li>Fornecer, operar e melhorar o serviço de Agente de IA (incluindo integração e suporte técnico).</li>
+              <li>Cumprir obrigações legais, fiscais e de auditoria.</li>
+              <li>Análise de uso e melhoria do site, respeitadas as preferências de privacidade.</li>
+              <li>Enviar novidades, ofertas e informações sobre nossas soluções somente mediante autorização específica, pelo canal escolhido. Essa autorização poderá ser cancelada gratuitamente a qualquer momento pelo e-mail indicado na seção Contato. O cancelamento interrompe os envios promocionais e não prejudica o atendimento comercial.</li>
+            </ul>
+          </div>
+
+          <div class="space-y-3">
+            <h2 class="text-[20px] font-bold text-text-primary pt-2">3. Base legal</h2>
+            <p class="text-[15px] text-text-secondary leading-relaxed">
+              Para usuários no Brasil e em outras jurisdições aplicáveis, as bases legais incluem: consentimento (quando
+              aplicável), execução de contrato, cumprimento de obrigações legais e interesse legítimo para operações e segurança.
+            </p>
+            <p class="text-[15px] text-text-secondary leading-relaxed">Utilizamos os dados necessários ao atendimento de consultas comerciais e de representantes de empresas com fundamento no legítimo interesse, quando compatível com os direitos e as expectativas do titular, conforme os artigos 7º, IX, e 10 da LGPD. Quando o titular solicita procedimentos preliminares necessários à contratação em nome próprio, aplica-se a hipótese do artigo 7º, V. O envio do formulário não representa contratação de serviços. O tratamento para publicidade depende de consentimento específico, independente do atendimento comercial.</p>
+          </div>
+
+          <div class="space-y-3">
+            <h2 class="text-[20px] font-bold text-text-primary pt-2">4. Compartilhamento de dados</h2>
+            <p class="text-[15px] text-text-secondary leading-relaxed">Podemos compartilhar dados com:</p>
+            <ul class="list-disc pl-6 space-y-2 text-[15px] text-text-secondary leading-relaxed">
+              <li>Prestadores de serviço que nos auxiliam (hospedagem, ferramentas de e-mail, analytics, CRM).</li>
+              <li>Parceiros de integração (APIs, provedores de chat, plataformas de ticketing) quando necessário para a prestação do serviço.</li>
+              <li>Autoridades públicas quando exigido por lei.</li>
+            </ul>
+            <p class="text-[15px] text-text-secondary leading-relaxed">
+              Para o formulário comercial, usamos infraestrutura de hospedagem, banco de dados e alerta interno por e-mail à equipe autorizada. A proteção contra envios automatizados utiliza o Cloudflare Turnstile, que trata sinais técnicos do navegador e da conexão. Consulte o <a class="underline text-brand-magenta-light" href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener noreferrer">Aviso de Privacidade do Turnstile</a>. Exigimos práticas de segurança e confidencialidade compatíveis com esta política.
+            </p>
+          </div>
+
+          <div class="space-y-3" id="cookies">
+            <h2 class="text-[20px] font-bold text-text-primary pt-2">5. Cookies e tecnologias semelhantes</h2>
+            <p class="text-[15px] text-text-secondary leading-relaxed">
+              Utilizamos armazenamento local essencial para registrar sua escolha de privacidade. Ferramentas não essenciais de análise e marketing, quando utilizadas, respeitam as preferências de privacidade aplicáveis. A recusa da medição não impede o envio do formulário. Você pode alterar sua escolha em Preferências de cookies no rodapé. O Turnstile trata sinais técnicos necessários à proteção contra envios automatizados.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <h2 class="text-[20px] font-bold text-text-primary pt-2">6. Retenção de dados</h2>
+            <p class="text-[15px] text-text-secondary leading-relaxed">
+              Os dados de contato comercial são mantidos somente enquanto necessários, pelo prazo máximo de 3 anos após o último contato comercial efetivo ou, na ausência de contato posterior, após o recebimento da solicitação. Os registros são revisados mensalmente e eliminados antecipadamente quando cessar a finalidade, ressalvadas as hipóteses legais de conservação. A autorização para publicidade não prorroga automaticamente esse prazo. Os dados relacionados a contratos, registros técnicos e segurança seguem os prazos necessários às respectivas finalidades e às obrigações legais aplicáveis.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <h2 class="text-[20px] font-bold text-text-primary pt-2">7. Segurança</h2>
+            <p class="text-[15px] text-text-secondary leading-relaxed">
+              Adotamos medidas administrativas, técnicas e organizacionais razoáveis para proteger os dados. No entanto, nenhum
+              sistema é 100% seguro; caso ocorra incidente, seguiremos obrigações legais de notificação às autoridades competentes
+              e aos titulares afetados, quando aplicável.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <h2 class="text-[20px] font-bold text-text-primary pt-2">8. Transferência internacional</h2>
+            <p class="text-[15px] text-text-secondary leading-relaxed">
+              Dados poderão ser transferidos para provedores localizados fora do seu país, obedecendo às leis aplicáveis e medidas
+              de proteção adequadas (cláusulas contratuais, políticas de segurança).
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <h2 class="text-[20px] font-bold text-text-primary pt-2">9. Direitos dos titulares</h2>
+            <p class="text-[15px] text-text-secondary leading-relaxed">
+              Você pode solicitar: acesso, correção, eliminação, limitação do tratamento, portabilidade e revogação do
+              consentimento, quando aplicável. Para exercer seus direitos, entre em contato através do e-mail comercial indicado na
+              seção abaixo.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <h2 class="text-[20px] font-bold text-text-primary pt-2">10. Contato</h2>
+            <p class="text-[15px] text-text-secondary leading-relaxed">
+              Para questões sobre privacidade ou para exercer seus direitos, entre em contato com a Opticore AI pelo e-mail{' '}
+              <a class="text-brand-magenta-light underline hover:text-text-primary" href={`mailto:${SITE_CONFIG.email}`}>
+                <strong>{SITE_CONFIG.email}</strong>
+              </a>.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <h2 class="text-[20px] font-bold text-text-primary pt-2">11. Alterações nesta política</h2>
+            <p class="text-[15px] text-text-secondary leading-relaxed">
+              Podemos atualizar esta Política de Privacidade. Notificaremos mudanças relevantes por meio do site ou comunicação
+              direta quando aplicável.
+            </p>
+          </div>
+
+          <footer class="pt-6 border-t border-border-line/60 flex flex-wrap items-center justify-between gap-4 text-[13px]">
+            <a class="font-bold text-brand-magenta-light hover:underline" href="/">← Voltar para o início</a>
+            <a class="font-bold text-text-secondary hover:text-text-primary underline" href="/terms.html">
+              Ler Termos de Uso
+            </a>
+          </footer>
+        </article>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

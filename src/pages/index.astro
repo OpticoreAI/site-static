@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { SITE_CONFIG } from '../config/site';
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE_CONFIG.brandName,
+    url: `${SITE_CONFIG.siteUrl}/`,
+    logo: `${SITE_CONFIG.siteUrl}${SITE_CONFIG.logoLight}`,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: SITE_CONFIG.whatsapp.international,
+      contactType: 'sales',
+      availableLanguage: ['Portuguese'],
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_CONFIG.brandName,
+    url: `${SITE_CONFIG.siteUrl}/`,
+    inLanguage: SITE_CONFIG.lang,
+  },
+];
+---
+
+<BaseLayout
+  canonicalPath="/"
+  currentPath="/"
+  description="Automação personalizada com IA para melhorar processos e atendimento. Conheça o Portal Opticore e a criação de sites para empresas."
+  ogImage="/images/reuniao-estrategica.webp"
+  structuredData={structuredData}
+  title="Opticore AI | Automação personalizada para empresas"
+>
+  <div class="oc-home">
+    <section class="oc-hero" aria-labelledby="oc-hero-title">
+      <div class="oc-wrap oc-hero-grid">
+        <div>
+          <p class="oc-eyebrow">Automa&ccedil;&atilde;o personalizada com IA</p>
+          <h1 id="oc-hero-title">Automa&ccedil;&atilde;o para <em>trabalhar melhor.</em></h1>
+          <p class="oc-lead">Criamos solu&ccedil;&otilde;es com IA para organizar atendimentos, conectar ferramentas e simplificar as tarefas da sua empresa.</p>
+          <div class="oc-actions">
+            <a class="oc-btn oc-whatsapp" href={SITE_CONFIG.whatsapp.urlAutomacao} target="_blank" rel="noopener noreferrer"><WhatsAppIcon class="w-5 h-5" />Conversar pelo WhatsApp</a>
+            <a class="oc-text-link" href="#solucoes">Ver as solu&ccedil;&otilde;es <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <p class="oc-note">A primeira conversa serve para entender sua rotina e definir por onde come&ccedil;ar.</p>
+        </div>
+        <div class="oc-flow-editorial" aria-label="Exemplo ilustrativo de atendimento">
+          <p class="oc-flow-label">Da mensagem &agrave; a&ccedil;&atilde;o</p>
+          <div class="oc-flow-step"><span>O pedido chega</span><h2>Uma necessidade.</h2><p>O que a pessoa precisa resolver?</p></div>
+          <div class="oc-flow-step"><span>A informa&ccedil;&atilde;o se organiza</span><h2>Contexto para agir.</h2><p>Interesse, dados recebidos e canal de retorno.</p></div>
+          <div class="oc-flow-step"><span>O atendimento continua</span><h2>Pr&oacute;ximo passo claro.</h2><p>Conforme o fluxo definido para a empresa.</p></div>
+          <p class="oc-flow-disclaimer">Exemplo conceitual. O fluxo &eacute; definido para cada projeto.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="oc-offers" id="solucoes" aria-labelledby="oc-offers-title">
+      <div class="oc-wrap">
+        <div class="oc-heading"><div><p class="oc-eyebrow">O que entregamos</p><h2 id="oc-offers-title">O que voc&ecirc; quer<br />colocar para funcionar?</h2></div><p>Cada necessidade tem um caminho. Conhe&ccedil;a nossas solu&ccedil;&otilde;es e escolha por onde come&ccedil;ar.</p></div>
+        <article class="oc-main-offer">
+          <div><p class="oc-eyebrow">Servi&ccedil;o principal</p><h3>Automa&ccedil;&atilde;o personalizada</h3></div>
+          <div><p>Atendimento, pedidos e tarefas conectados &agrave; rotina da sua empresa. Definimos o que precisa ser automatizado e desenvolvemos a solu&ccedil;&atilde;o conforme o projeto.</p><a class="oc-inline-whatsapp" href={SITE_CONFIG.whatsapp.urlAutomacao} rel="noopener noreferrer" target="_blank"><WhatsAppIcon class="w-5 h-5" />Conversar sobre minha automa&ccedil;&atilde;o</a></div>
+        </article>
+        <div class="oc-offer-duo">
+          <article><p class="oc-kicker">API oficial do WhatsApp</p><h3>Portal Opticore</h3><p>Conecte seu n&uacute;mero empresarial &agrave; API oficial do WhatsApp. Conhe&ccedil;a as op&ccedil;&otilde;es e siga as etapas de conex&atilde;o dispon&iacute;veis no Portal.</p><a class="oc-brand-link" href={SITE_CONFIG.portal.whatsappApiProductUrl} target="_blank" rel="noopener noreferrer" data-track="portal_product_click" data-product="api_oficial_whatsapp">Conhecer o Portal <span aria-hidden="true">&rarr;</span></a><a class="oc-sub-link" href="/api-oficial-whatsapp.html">Entender a API oficial</a></article>
+          <article><p class="oc-kicker">Sites para empresas</p><h3>Crie seu site</h3><p>Apresente seus servi&ccedil;os e facilite o contato com novos clientes. Criamos seu site a partir do que sua empresa precisa comunicar e alcan&ccedil;ar.</p><a class="oc-inline-whatsapp" href={SITE_CONFIG.whatsapp.urlSites} target="_blank" rel="noopener noreferrer"><WhatsAppIcon class="w-5 h-5" />Conversar sobre meu site</a><a class="oc-sub-link" href="/criacao-de-sites-e-landing-pages.html">Como criamos seu site</a></article>
+        </div>
+        <div class="oc-coming"><strong>Em breve</strong><span>OptiFlow &mdash; Gest&atilde;o de redes sociais</span><span>Plataforma Multiagente &mdash; Coordena&ccedil;&atilde;o de agentes de IA</span></div>
+        <p class="oc-more-link"><a href="/solucoes.html">Explore todas as solu&ccedil;&otilde;es <span aria-hidden="true">&rarr;</span></a></p>
+      </div>
+    </section>
+
+    <section class="oc-demo" id="como-funciona" aria-labelledby="oc-demo-title">
+      <div class="oc-wrap">
+        <div class="oc-demo-heading"><p class="oc-eyebrow">Como o atendimento pode funcionar</p><h2 id="oc-demo-title">Do primeiro contato<br />ao pr&oacute;ximo passo.</h2><p>Um atendimento pode reunir o que a pessoa precisa, organizar as informa&ccedil;&otilde;es e indicar como continuar.</p></div>
+        <div class="oc-demo-grid">
+          <div class="oc-quote"><p class="oc-kicker">O pedido chega</p><blockquote>&ldquo;Quero organizar os pedidos que chegam pelo WhatsApp.&rdquo;</blockquote><p>O fluxo e as integra&ccedil;&otilde;es s&atilde;o definidos conforme cada projeto.</p></div>
+          <div class="oc-data" aria-label="Exemplo ilustrativo do resumo do atendimento"><div><span>Origem</span><strong>Formul&aacute;rio do site</strong></div><div><span>Interesse</span><strong>Automatizar o atendimento</strong></div><div><span>Informa&ccedil;&otilde;es recebidas</span><strong>A empresa precisa acompanhar pedidos e retornos.</strong></div><div><span>Pr&oacute;ximo passo</span><strong>Entender o processo atual e definir o projeto.</strong></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="oc-process" aria-labelledby="oc-process-title">
+      <div class="oc-wrap"><p class="oc-eyebrow">Da conversa &agrave; implanta&ccedil;&atilde;o</p><div class="oc-process-title"><h2 id="oc-process-title">Como constru&iacute;mos sua automa&ccedil;&atilde;o</h2><a href="/como-trabalhamos.html">Conhe&ccedil;a nosso processo <span aria-hidden="true">&rarr;</span></a></div><ol><li><h3>Entendemos sua rotina</h3><p>Voc&ecirc; mostra o que precisa melhorar e como o trabalho acontece hoje.</p></li><li><h3>Definimos o projeto</h3><p>Organizamos o fluxo, as ferramentas envolvidas e o que ser&aacute; entregue.</p></li><li><h3>Desenvolvemos e testamos</h3><p>Implementamos o que foi definido e confirmamos o funcionamento antes da entrada em opera&ccedil;&atilde;o.</p></li></ol></div>
+    </section>
+
+    <section class="oc-contact" id="diagnostico" aria-labelledby="oc-contact-title">
+      <div class="oc-wrap oc-contact-grid">
+        <div class="oc-contact-intro"><p class="oc-eyebrow">Vamos conversar</p><h2 id="oc-contact-title">Conte o que sua empresa precisa.</h2><p>Quer automatizar um processo, criar seu site ou tirar uma d&uacute;vida sobre o Portal? Envie seu pedido e escolha como prefere receber o retorno.</p><a class="oc-btn oc-whatsapp" href={SITE_CONFIG.whatsapp.urlWithGreeting} target="_blank" rel="noopener noreferrer"><WhatsAppIcon class="w-5 h-5" />Prefiro conversar pelo WhatsApp</a><p class="oc-phone">{SITE_CONFIG.whatsapp.display}</p></div>
+        <div class="oc-contact-form"><ContactForm formId="form-home-diagnostico" submitLabel="Enviar meu pedido" leadSource="home_form" /></div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .oc-home{font-family:'Manrope',system-ui,sans-serif;line-height:1.6;--oc-ink:#17182c;--oc-night:#0c0d20;--oc-paper:#f6f7fa;--oc-pink:#eb2085;--oc-muted:#62657a;--oc-border:#dce0e9}
+  .oc-home *{box-sizing:border-box}.oc-wrap{max-width:1280px;padding:0 64px;margin:auto}.oc-home h1,.oc-home h2,.oc-home h3,.oc-home p{margin-top:0}
+  .oc-eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;line-height:1.5;color:#c4186b;margin-bottom:24px}.oc-home a:focus-visible{outline:3px solid #eb2085;outline-offset:4px}
+  .oc-hero{background:var(--oc-night);color:#f8f8fb;padding:98px 0 96px}.oc-hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.7fr);gap:100px;align-items:center}.oc-hero .oc-eyebrow{color:#d0c5fa}.oc-hero h1{font-size:clamp(46px,5vw,76px);line-height:1.1;letter-spacing:-.055em;font-weight:800;max-width:780px;margin:0 0 26px}.oc-hero h1 em{font-style:normal;color:var(--oc-pink);display:block}.oc-lead{font-size:18px;line-height:1.8;color:#c1c3d5;max-width:630px}.oc-actions{display:flex;align-items:center;gap:30px;flex-wrap:wrap;margin:48px 0 24px}.oc-btn{display:inline-flex;align-items:center;justify-content:center;gap:11px;border-radius:5px;padding:15px 22px;font-size:14px;font-weight:800;text-decoration:none;min-height:52px}.oc-whatsapp{background:#25d366;color:#082e1a}.oc-whatsapp:hover{background:#1ebe5d;color:#082e1a}.oc-text-link{font-weight:700;text-decoration:underline;text-underline-offset:5px;color:#f7f7fc;font-size:14px}.oc-note{font-size:13px;color:#b9bbd2}.oc-flow-editorial{border-left:2px solid #5d526f;padding-left:26px;max-width:390px}.oc-flow-label{color:#b8b6d0;font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;margin-bottom:20px}.oc-flow-step{padding:16px 0}.oc-flow-step span{font-size:11px;color:#ed80ba;letter-spacing:.1em;text-transform:uppercase}.oc-flow-step h2{font-size:26px;line-height:1.2;letter-spacing:-.03em;margin:4px 0 5px;font-weight:800}.oc-flow-step p{color:#bfc1d4;font-size:13px;line-height:1.6;margin:0}.oc-flow-disclaimer{font-size:11px;color:#a3a5bd;margin-top:15px}
+  .oc-offers{background:var(--oc-paper);color:var(--oc-ink);padding:95px 0 82px}.oc-heading{display:grid;grid-template-columns:1.1fr .75fr;align-items:end;gap:70px;margin-bottom:50px}.oc-heading h2,.oc-demo-heading h2{font-size:clamp(36px,4vw,51px);line-height:1.13;letter-spacing:-.05em;font-weight:800}.oc-heading>p{font-size:16px;color:#5d6173;max-width:350px;margin:0}.oc-main-offer{display:grid;grid-template-columns:.87fr 1fr;gap:70px;border-top:1px solid var(--oc-border);border-bottom:1px solid var(--oc-border);padding:40px 0}.oc-main-offer h3{font-size:35px;line-height:1.2;letter-spacing:-.04em;font-weight:800;max-width:335px;margin:0}.oc-main-offer .oc-eyebrow{margin-bottom:13px}.oc-main-offer p:not(.oc-eyebrow){color:#5d6173;font-size:16px;margin-bottom:18px;max-width:520px}.oc-inline-whatsapp{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:14px;color:#146d3a;text-decoration:underline;text-underline-offset:4px}.oc-inline-whatsapp:hover{color:#0a4825}.oc-offer-duo{display:grid;grid-template-columns:1fr 1fr;gap:50px;padding:36px 0 30px}.oc-offer-duo article+article{border-left:1px solid var(--oc-border);padding-left:50px}.oc-kicker{font-size:11px;line-height:1.4;letter-spacing:.1em;font-weight:800;text-transform:uppercase;color:#4b4e68;margin-bottom:12px}.oc-offer-duo h3{font-size:27px;font-weight:800;letter-spacing:-.04em;margin-bottom:12px}.oc-offer-duo article>p:not(.oc-kicker){font-size:15px;color:#5d6173;line-height:1.8;max-width:480px}.oc-brand-link{color:#b20f64;font-weight:800;font-size:14px;text-decoration:underline;text-underline-offset:4px;display:block}.oc-sub-link{display:block;margin-top:12px;font-size:13px;color:#4f536c;text-decoration:underline;text-underline-offset:3px}.oc-coming{border-block:1px solid var(--oc-border);display:grid;grid-template-columns:.35fr 1fr 1.1fr;gap:20px;padding:18px 0;color:#6b6e80;font-size:12px}.oc-coming strong{color:#a71861;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.oc-more-link{text-align:right;font-size:14px;font-weight:800;margin-top:25px}.oc-more-link a{color:#8f1c66;text-decoration:underline;text-underline-offset:4px}
+  .oc-demo{background:white;color:var(--oc-ink);padding:96px 0 102px}.oc-demo-heading{max-width:700px;margin-bottom:50px}.oc-demo-heading .oc-eyebrow{margin-bottom:20px}.oc-demo-heading>p:last-child{font-size:17px;color:#62657a;margin:20px 0 0}.oc-demo-grid{display:grid;grid-template-columns:.85fr 1.1fr;gap:85px;align-items:center}.oc-quote blockquote{border-left:2px solid #e4208d;padding-left:22px;font-size:25px;font-weight:800;line-height:1.45;margin:14px 0 30px}.oc-quote>p:last-child{color:#666a7c;font-size:14px;max-width:290px}.oc-data{background:#efebf8;border-top:3px solid #8c56d7;padding:23px 30px}.oc-data>div{display:grid;grid-template-columns:.45fr 1fr;gap:24px;align-items:start;padding:16px 0;border-bottom:1px solid #dcd6e7}.oc-data>div:last-child{border:0}.oc-data span{color:#6c6681;font-size:12px}.oc-data strong{color:#262237;font-size:14px;line-height:1.5;font-weight:650}
+  .oc-process{background:var(--oc-paper);color:var(--oc-ink);padding:87px 0 95px}.oc-process .oc-eyebrow{margin-bottom:15px}.oc-process-title{display:flex;justify-content:space-between;gap:24px;align-items:end}.oc-process-title h2{font-size:clamp(31px,3.2vw,43px);letter-spacing:-.04em;line-height:1.2;font-weight:800}.oc-process-title a{color:#841c63;font-size:14px;text-decoration:underline;text-underline-offset:4px}.oc-process ol{display:grid;grid-template-columns:repeat(3,1fr);gap:58px;list-style:none;margin:58px 0 0;padding:0}.oc-process li:before{content:'';display:block;background:#e32991;width:30px;height:2px;margin-bottom:22px}.oc-process h3{font-size:18px;line-height:1.3;font-weight:800;margin-bottom:12px}.oc-process li p{font-size:15px;color:#63667a;line-height:1.7}
+  .oc-contact{background:var(--oc-night);color:#f7f7fc;padding:92px 0 110px}.oc-contact-grid{display:grid;grid-template-columns:.85fr 1.1fr;gap:85px;align-items:start}.oc-contact .oc-eyebrow{color:#d0c5fa}.oc-contact-intro{padding-top:10px}.oc-contact h2{font-size:clamp(34px,4vw,50px);font-weight:800;line-height:1.15;letter-spacing:-.045em;max-width:440px;margin-bottom:24px}.oc-contact-intro>p:not(.oc-eyebrow):not(.oc-phone){font-size:17px;line-height:1.8;color:#bfc1d4;max-width:430px;margin-bottom:56px}.oc-phone{font-size:13px;font-weight:800;margin:16px 0}.oc-contact-form{max-width:620px}
+  @media(max-width:950px){.oc-wrap{padding:0 36px}.oc-hero-grid{gap:48px}.oc-hero h1{font-size:54px}.oc-flow-step h2{font-size:22px}.oc-offer-duo{gap:30px}.oc-offer-duo article+article{padding-left:30px}.oc-contact-grid{gap:40px}}
+  @media(max-width:720px){.oc-wrap{padding:0 23px}.oc-hero{padding:60px 0 66px}.oc-hero-grid,.oc-heading,.oc-main-offer,.oc-demo-grid,.oc-contact-grid{grid-template-columns:1fr;gap:28px}.oc-hero h1{font-size:clamp(40px,9vw,56px)}.oc-lead{font-size:16px}.oc-actions{margin:30px 0 18px;gap:22px}.oc-flow-editorial{border-top:1px solid #323349;border-left:0;padding:27px 0 0;display:grid;grid-template-columns:1fr;max-width:none}.oc-flow-step{padding:11px 0}.oc-flow-step h2{font-size:22px}.oc-offers,.oc-demo,.oc-process{padding:64px 0}.oc-heading h2,.oc-demo-heading h2{font-size:38px}.oc-heading{margin-bottom:32px}.oc-main-offer{padding:30px 0}.oc-main-offer h3{font-size:30px}.oc-offer-duo{grid-template-columns:1fr;gap:28px}.oc-offer-duo article+article{border-left:0;border-top:1px solid var(--oc-border);padding:25px 0 0}.oc-coming{grid-template-columns:1fr;gap:6px}.oc-demo-grid{gap:28px}.oc-process-title{display:block}.oc-process-title a{display:block;margin-top:12px}.oc-process ol{grid-template-columns:1fr;gap:26px;margin-top:34px}.oc-contact{padding:65px 0 90px}.oc-contact-intro>p:not(.oc-eyebrow):not(.oc-phone){margin-bottom:32px}.oc-contact-form{max-width:none}}
+  @media(max-width:390px){.oc-hero h1{font-size:39px}.oc-btn{width:100%;padding-inline:10px}.oc-hero .oc-flow-step h2{font-size:20px}.oc-heading h2,.oc-demo-heading h2{font-size:34px}.oc-data{padding:15px}.oc-data>div{gap:12px;grid-template-columns:.5fr 1fr}}
+  @media(prefers-reduced-motion:reduce){.oc-home a{transition:none!important}}
+</style>

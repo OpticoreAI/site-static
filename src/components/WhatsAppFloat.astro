@@ -1,0 +1,18 @@
+---
+import { SITE_CONFIG } from '../config/site';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+---
+
+<div class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 [padding-bottom:env(safe-area-inset-bottom)] [padding-right:env(safe-area-inset-right)]">
+  <a
+    aria-label={SITE_CONFIG.whatsapp.ariaLabel}
+    class="w-14 h-14 rounded-full bg-whatsapp hover:bg-whatsapp-hover flex items-center justify-center text-[#082e1a] shadow-[0_10px_24px_rgba(0,0,0,0.32)] hover:shadow-[0_15px_30px_rgba(37,211,102,0.4)] hover:-translate-y-1 transition-all duration-200"
+    data-track="whatsapp_float_click"
+    href={SITE_CONFIG.whatsapp.urlWithGreeting}
+    rel="noopener noreferrer"
+    target="_blank"
+    title={`WhatsApp oficial: ${SITE_CONFIG.whatsapp.display}`}
+  >
+    <WhatsAppIcon class="w-7 h-7" />
+  </a>
+</div>

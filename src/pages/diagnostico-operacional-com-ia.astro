@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ContactForm from '../components/ContactForm.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { SITE_CONFIG } from '../config/site';
+
+const deliverables = [
+  {
+    num: '01',
+    color: 'text-brand-magenta-light',
+    title: 'Cenário atual',
+    desc: 'Entrada, etapas, responsáveis, sistemas, exceções e participação humana no fluxo avaliado.',
+  },
+  {
+    num: '02',
+    color: 'text-brand-violet-text',
+    title: 'Indicadores adequados',
+    desc: 'Tempo, volume, perdas, encaminhamentos ou outros sinais coerentes com o processo analisado.',
+  },
+  {
+    num: '03',
+    color: 'text-brand-blue-accent',
+    title: 'Próximo passo',
+    desc: 'Primeira implantação possível, dependências técnicas, riscos e critérios claros de validação.',
+  },
+];
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Diagnóstico Operacional com IA',
+    serviceType: 'Mapeamento de gargalos, definição de indicadores e plano prático de automação empresarial',
+    provider: { '@type': 'Organization', name: SITE_CONFIG.brandName, url: `${SITE_CONFIG.siteUrl}/` },
+    url: `${SITE_CONFIG.siteUrl}/diagnostico-operacional-com-ia.html`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_CONFIG.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Soluções', item: `${SITE_CONFIG.siteUrl}/solucoes.html` },
+      { '@type': 'ListItem', position: 3, name: 'Diagnóstico Operacional', item: `${SITE_CONFIG.siteUrl}/diagnostico-operacional-com-ia.html` },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  canonicalPath="/diagnostico-operacional-com-ia.html"
+  currentPath="/diagnostico-operacional-com-ia.html"
+  description="Conte qual processo sua empresa precisa melhorar. Vamos avaliar o escopo de uma automação personalizada com IA e os próximos passos."
+  structuredData={structuredData}
+  title="Diagnóstico e indicadores operacionais | Opticore AI"
+>
+  <div class="flex flex-col w-full bg-surface-base text-text-primary">
+    <Breadcrumbs items={[{ label: 'Soluções', href: '/solucoes.html' }, { label: 'Diagnóstico Operacional' }]} />
+
+    <section class="relative w-full pt-8 pb-16 lg:pb-24">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-6 flex flex-col gap-6">
+            <div class="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-brand-magenta/10 border border-brand-magenta/40">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta" />
+              <span class="text-[12px] font-extrabold tracking-widest text-brand-magenta-light uppercase">
+                Diagnóstico e Indicadores Operacionais
+              </span>
+            </div>
+            <h1 class="text-[2.125rem] md:text-[3rem] leading-[1.12] font-extrabold tracking-tight text-text-primary">
+              Antes de escolher a tecnologia, defina o problema e como medir a melhora.
+            </h1>
+            <p class="text-[15px] md:text-[18px] leading-[1.62] text-text-secondary">
+              Mapeamos uma rotina prioritária, avaliamos a viabilidade técnica e definimos um primeiro passo com escopo, responsáveis e indicadores de sucesso claros.
+            </p>
+            <div class="flex flex-wrap items-center gap-4">
+              <a
+                aria-label={SITE_CONFIG.whatsapp.ariaLabel}
+                class="inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-hover text-[#08091C] font-extrabold text-[15px] px-6 py-3.5 rounded-[10px] transition-colors"
+                href={SITE_CONFIG.whatsapp.urlWithGreeting}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <WhatsAppIcon class="w-4 h-4" />
+                <span>Avaliar minha operação no WhatsApp</span>
+              </a>
+              <a
+                class="inline-flex items-center justify-center bg-surface-panel hover:bg-surface-container border border-border-line text-text-primary font-bold text-[15px] px-6 py-3.5 rounded-[10px] transition-colors"
+                href="/como-trabalhamos.html"
+              >
+                Ver como trabalhamos
+              </a>
+            </div>
+            <p class="text-[13px] text-text-muted border-l-2 border-brand-violet-text/60 pl-4 py-1">
+              O diagnóstico não presume que tudo deve ser automatizado. Algumas decisões continuam humanas por segurança, contexto ou responsabilidade.
+            </p>
+          </div>
+
+          <div class="lg:col-span-6 bg-surface-panel border border-border-contact rounded-2xl p-6 md:p-8 shadow-2xl">
+            <div class="mb-6">
+              <span class="text-[11px] font-extrabold tracking-widest uppercase text-brand-magenta-light">
+                Formulário de Diagnóstico Operacional
+              </span>
+              <h2 class="text-[22px] font-bold text-text-primary mt-1">
+                Conte um pouco sobre o processo que você deseja estruturar
+              </h2>
+              <p class="text-[13px] text-text-secondary mt-1">
+                Analisamos seu cenário para indicar por onde começar com menor risco e maior clareza operacional.
+              </p>
+            </div>
+            <ContactForm
+              formId="form-diagnostico-operacional"
+              leadSource="diagnostico_operacional_page"
+              showEmpresa={true}
+              showMensagem={true}
+              submitLabel="Solicitar diagnóstico operacional"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="w-full py-16 bg-surface-panel/40 border-y border-border-line/40">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="max-w-3xl mb-10">
+          <span class="text-[12px] font-extrabold tracking-widest text-brand-violet-text uppercase">
+            Entrega Objetiva
+          </span>
+          <h2 class="text-[1.75rem] md:text-[2.375rem] font-extrabold text-text-primary mt-2">
+            Um ponto de partida que a empresa consegue entender, medir e controlar.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {
+            deliverables.map((item) => (
+              <article class="p-6 rounded-2xl bg-surface-panel border border-border-line flex flex-col gap-3">
+                <span class={`font-numeral text-[22px] font-bold ${item.color}`}>{item.num}</span>
+                <h3 class="text-[19px] font-bold text-text-primary">{item.title}</h3>
+                <p class="text-[14px] text-text-secondary leading-relaxed">{item.desc}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

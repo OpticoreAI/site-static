@@ -1,0 +1,517 @@
+---
+// Componente reutilizavel de consentimento de cookies (LGPD / ANPD)
+// Inventario atual: nenhum cookie HTTP/JS ou rastreador externo opcional ativo nesta versao.
+// Armazenamento utilizado apenas apos decisao explicita do visitante:
+// - localStorage['opticore_cookie_consent_v1'] (estritamente necessario para registrar preferencia)
+// - sessionStorage['opticore_cookie_dismissed_session'] (quando fechado no X sem consentimento)
+---
+
+<aside
+  aria-describedby="cookie-banner-desc"
+  aria-labelledby="cookie-banner-title"
+  class="hidden fixed bottom-3 left-3 sm:bottom-6 sm:left-6 z-40 w-[calc(100vw-88px)] max-w-[294px] sm:max-w-[336px] sm:w-[328px] rounded-2xl bg-white text-[#08091C] border border-[#E4E3F0] shadow-[0_18px_48px_rgba(8,9,28,0.34)] p-3 sm:p-5 font-body"
+  id="cookie-consent-banner"
+  role="region"
+>
+  <div class="flex items-start justify-between gap-2 mb-1 sm:mb-2.5">
+    <h2 class="text-[14px] sm:text-[16px] leading-snug font-extrabold text-[#08091C]" id="cookie-banner-title">
+      Confirme seus cookies
+    </h2>
+    <button
+      aria-label="Fechar aviso de cookies sem aceitar cookies opcionais"
+      class="shrink-0 -mt-1 -mr-1 w-7 h-7 rounded-full flex items-center justify-center text-[#5A5B75] hover:text-[#08091C] hover:bg-[#F1F0F8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C81870] transition-colors cursor-pointer"
+      id="cookie-banner-close"
+      title="Fechar"
+      type="button"
+    >
+      <span aria-hidden="true" class="text-[18px] leading-none font-semibold">×</span>
+    </button>
+  </div>
+
+  <p class="text-[11.5px] sm:text-[13px] leading-snug sm:leading-relaxed text-[#3B3C52] mb-2.5 sm:mb-4" id="cookie-banner-desc">
+    Utilizamos cookies para melhorar sua experiência em nosso site. Saiba mais em nossa{' '}
+    <a
+      class="font-semibold text-[#B81464] underline hover:text-[#4038BF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C81870]"
+      href="/privacy.html"
+    >
+      Política de Privacidade
+    </a>
+    .
+  </p>
+
+  <div class="grid grid-cols-2 gap-1.5 mb-1.5 sm:gap-2.5 sm:mb-2.5">
+    <button
+      class="w-full py-1.5 sm:py-2.5 px-2.5 sm:px-3 rounded-[9px] sm:rounded-[10px] bg-[#C81870] hover:bg-[#A6125C] text-white font-bold text-[12px] sm:text-[13px] shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C81870] transition-colors cursor-pointer"
+      id="cookie-accept-all"
+      type="button"
+    >
+      Aceitar tudo
+    </button>
+    <button
+      class="w-full py-1.5 sm:py-2.5 px-2.5 sm:px-3 rounded-[9px] sm:rounded-[10px] bg-[#F4F3FA] hover:bg-[#E9E7F5] text-[#08091C] border border-[#D4D2E4] font-bold text-[12px] sm:text-[13px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C81870] transition-colors cursor-pointer"
+      id="cookie-open-config"
+      type="button"
+    >
+      Configurar
+    </button>
+  </div>
+
+  <button
+    class="w-full py-1.5 sm:py-2 px-2.5 sm:px-3 rounded-[9px] sm:rounded-[10px] bg-white hover:bg-[#F7F6FC] text-[#2B2C44] border border-[#D4D2E4] font-semibold text-[11px] sm:text-[12px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C81870] transition-colors cursor-pointer"
+    id="cookie-necessary-only"
+    type="button"
+  >
+    Somente necessários
+  </button>
+</aside>
+
+<div
+  aria-hidden="true"
+  aria-labelledby="cookie-prefs-title"
+  aria-modal="true"
+  class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#08091C]/75 backdrop-blur-sm font-body"
+  id="cookie-preferences-modal"
+  role="dialog"
+>
+  <div class="relative w-full max-w-[460px] max-h-[92vh] overflow-y-auto rounded-2xl bg-white text-[#08091C] border border-[#E4E3F0] shadow-[0_24px_64px_rgba(8,9,28,0.45)] p-4 sm:p-6">
+    <div class="flex items-start justify-between gap-4 pb-2.5 border-b border-[#EAE9F4]">
+      <div>
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#B81464]">
+          Privacidade &amp; Controle
+        </span>
+        <h2 class="text-[18px] sm:text-[20px] font-extrabold text-[#08091C] mt-0.5" id="cookie-prefs-title">
+          Preferências de cookies
+        </h2>
+      </div>
+      <button
+        aria-label="Fechar configurações de cookies"
+        class="shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-[#5A5B75] hover:text-[#08091C] hover:bg-[#F1F0F8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C81870] transition-colors cursor-pointer"
+        id="cookie-modal-close"
+        title="Fechar"
+        type="button"
+      >
+        <span aria-hidden="true" class="text-[20px] leading-none font-semibold">×</span>
+      </button>
+    </div>
+
+    <p class="text-[12.5px] sm:text-[13px] leading-relaxed text-[#3B3C52] mt-2.5 mb-3.5">
+      Escolha quais categorias de cookies e armazenamento você autoriza. Cookies estritamente necessários permanecem ativos
+      para registrar sua decisão. Saiba mais em nossa{' '}
+      <a class="font-semibold text-[#B81464] underline hover:text-[#4038BF]" href="/privacy.html">
+        Política de Privacidade
+      </a>
+      .
+    </p>
+
+    <div class="space-y-2.5 mb-4">
+      <!-- Necessarios -->
+      <div class="p-3.5 rounded-xl bg-[#F8F7FC] border border-[#E4E3F0]">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <span class="text-[14px] font-bold text-[#08091C] block">Cookies necessários</span>
+            <span class="inline-block text-[11px] font-bold text-[#0E7A3E] bg-[#E8F8EE] px-2 py-0.5 rounded-full mt-1">
+              Sempre ativos
+            </span>
+          </div>
+          <label class="inline-flex items-center cursor-not-allowed" for="cookie-toggle-necessary">
+            <span class="sr-only">Cookies necessários (sempre ativos)</span>
+            <input
+              checked
+              class="sr-only"
+              disabled
+              id="cookie-toggle-necessary"
+              role="switch"
+              type="checkbox"
+            />
+            <span
+              aria-hidden="true"
+              class="w-11 h-6 rounded-full bg-[#25D366]/80 relative inline-flex items-center px-0.5 opacity-80"
+            >
+              <span class="w-5 h-5 rounded-full bg-white shadow translate-x-5 transition-transform" />
+            </span>
+          </label>
+        </div>
+        <p class="text-[12px] text-[#4C4D66] leading-relaxed mt-2">
+          Armazenamento local essencial (<code class="text-[#08091C]">opticore_cookie_consent_v1</code>) usado exclusivamente para guardar sua preferência de privacidade e manter a navegação segura.
+        </p>
+      </div>
+
+      <!-- Analise -->
+      <div class="p-3.5 rounded-xl bg-white border border-[#DCDBE8]">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <label class="text-[14px] font-bold text-[#08091C] block cursor-pointer" for="cookie-toggle-analytics">
+              Cookies de análise
+            </label>
+            <span class="inline-block text-[11px] font-semibold text-[#4C4D66] bg-[#F1F0F8] px-2 py-0.5 rounded-full mt-1">
+              Opcional • Sem rastreador ativo nesta versão
+            </span>
+          </div>
+          <label class="inline-flex items-center cursor-pointer shrink-0">
+            <input
+              aria-label="Ativar cookies de análise"
+              class="peer sr-only"
+              id="cookie-toggle-analytics"
+              role="switch"
+              type="checkbox"
+            />
+            <span class="w-11 h-6 rounded-full bg-[#D4D2E4] peer-checked:bg-[#D81B78] peer-focus-visible:ring-2 peer-focus-visible:ring-[#D81B78] peer-focus-visible:ring-offset-2 relative inline-flex items-center px-0.5 transition-colors">
+              <span class="w-5 h-5 rounded-full bg-white shadow transform transition-transform peer-checked:translate-x-5" />
+            </span>
+          </label>
+        </div>
+        <p class="text-[12px] text-[#4C4D66] leading-relaxed mt-2">
+          Desativados por padrão. Nenhuma ferramenta de medição externa (como GA4 ou GTM) está ativa neste ambiente; sua escolha prepara o consentimento para integrações futuras autorizadas.
+        </p>
+      </div>
+
+      <!-- Marketing -->
+      <div class="p-3.5 rounded-xl bg-white border border-[#DCDBE8]">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <label class="text-[14px] font-bold text-[#08091C] block cursor-pointer" for="cookie-toggle-marketing">
+              Cookies de marketing
+            </label>
+            <span class="inline-block text-[11px] font-semibold text-[#4C4D66] bg-[#F1F0F8] px-2 py-0.5 rounded-full mt-1">
+              Opcional • Não utilizado atualmente
+            </span>
+          </div>
+          <label class="inline-flex items-center cursor-pointer shrink-0">
+            <input
+              aria-label="Ativar cookies de marketing"
+              class="peer sr-only"
+              id="cookie-toggle-marketing"
+              role="switch"
+              type="checkbox"
+            />
+            <span class="w-11 h-6 rounded-full bg-[#D4D2E4] peer-checked:bg-[#D81B78] peer-focus-visible:ring-2 peer-focus-visible:ring-[#D81B78] peer-focus-visible:ring-offset-2 relative inline-flex items-center px-0.5 transition-colors">
+              <span class="w-5 h-5 rounded-full bg-white shadow transform transition-transform peer-checked:translate-x-5" />
+            </span>
+          </label>
+        </div>
+        <p class="text-[12px] text-[#4C4D66] leading-relaxed mt-2">
+          Desativados por padrão. O site não carrega pixels publicitários ou rastreadores de marketing de terceiros.
+        </p>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-2 pt-3 border-t border-[#EAE9F4]">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button
+          class="w-full py-2.5 px-4 rounded-[10px] bg-[#C81870] hover:bg-[#A6125C] text-white font-bold text-[13px] shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C81870] transition-colors cursor-pointer"
+          id="cookie-save-prefs"
+          type="button"
+        >
+          Salvar preferências
+        </button>
+        <button
+          class="w-full py-2.5 px-4 rounded-[10px] bg-[#F4F3FA] hover:bg-[#E9E7F5] text-[#08091C] border border-[#D4D2E4] font-bold text-[13px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C81870] transition-colors cursor-pointer"
+          id="cookie-modal-accept-all"
+          type="button"
+        >
+          Aceitar tudo
+        </button>
+      </div>
+      <button
+        class="w-full py-2 px-4 rounded-[10px] bg-white hover:bg-[#F7F6FC] text-[#2B2C44] border border-[#D4D2E4] font-semibold text-[12px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C81870] transition-colors cursor-pointer"
+        id="cookie-modal-necessary-only"
+        type="button"
+      >
+        Somente necessários
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Garante deslocamento visual do botao switch quando input estiver checked */
+  #cookie-preferences-modal input.peer:checked + span > span {
+    transform: translateX(1.25rem);
+  }
+</style>
+
+<script>
+  const CONSENT_STORAGE_KEY = 'opticore_cookie_consent_v1';
+  const SESSION_DISMISS_KEY = 'opticore_cookie_dismissed_session';
+  const CONSENT_SCHEMA_VERSION = '2026-12-v2';
+  const ACTIVE_PURPOSES = ['necessary'] as const;
+  const ACTIVE_OPTIONAL_TOOLS = {
+    analytics: [] as string[],
+    marketing: [] as string[],
+  };
+
+  type ConsentDecision = 'accepted_all' | 'necessary_only' | 'custom';
+  interface ConsentState {
+    consentSchemaVersion: string;
+    purposesPresented: string[];
+    grantedTools: {
+      analytics: string[];
+      marketing: string[];
+    };
+    necessary: true;
+    analytics: boolean;
+    marketing: boolean;
+    decision: ConsentDecision;
+    updatedAt: string;
+  }
+
+  const banner = document.getElementById('cookie-consent-banner');
+  const modal = document.getElementById('cookie-preferences-modal');
+  const btnCloseBanner = document.getElementById('cookie-banner-close');
+  const btnAcceptAll = document.getElementById('cookie-accept-all');
+  const btnOpenConfig = document.getElementById('cookie-open-config');
+  const btnNecessaryOnly = document.getElementById('cookie-necessary-only');
+
+  const btnCloseModal = document.getElementById('cookie-modal-close');
+  const btnSavePrefs = document.getElementById('cookie-save-prefs');
+  const btnModalAcceptAll = document.getElementById('cookie-modal-accept-all');
+  const btnModalNecessaryOnly = document.getElementById('cookie-modal-necessary-only');
+
+  const toggleAnalytics = document.getElementById('cookie-toggle-analytics') as HTMLInputElement | null;
+  const toggleMarketing = document.getElementById('cookie-toggle-marketing') as HTMLInputElement | null;
+
+  let lastTriggerEl: HTMLElement | null = null;
+
+  function readSavedConsent(): ConsentState | null {
+    try {
+      const raw = window.localStorage.getItem(CONSENT_STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw) as Partial<ConsentState>;
+      // Nao reutilizar consentimento antigo caso o schema ou ferramentas apresentadas tenham mudado
+      if (parsed.consentSchemaVersion !== CONSENT_SCHEMA_VERSION) {
+        return null;
+      }
+      if (typeof parsed.analytics !== 'boolean' || typeof parsed.marketing !== 'boolean') {
+        return null;
+      }
+      return {
+        consentSchemaVersion: CONSENT_SCHEMA_VERSION,
+        purposesPresented: Array.isArray(parsed.purposesPresented) ? parsed.purposesPresented : [...ACTIVE_PURPOSES],
+        grantedTools: {
+          analytics: Array.isArray(parsed.grantedTools?.analytics) ? parsed.grantedTools.analytics : [],
+          marketing: Array.isArray(parsed.grantedTools?.marketing) ? parsed.grantedTools.marketing : [],
+        },
+        necessary: true,
+        analytics: parsed.analytics,
+        marketing: parsed.marketing,
+        decision: parsed.decision || 'custom',
+        updatedAt: typeof parsed.updatedAt === 'string' ? parsed.updatedAt : new Date().toISOString(),
+      };
+    } catch {
+      return null;
+    }
+  }
+
+  function hideBanner() {
+    banner?.classList.add('hidden');
+  }
+
+  function showBanner() {
+    banner?.classList.remove('hidden');
+  }
+
+  function syncTogglesWithSaved() {
+    const saved = readSavedConsent();
+    if (toggleAnalytics) toggleAnalytics.checked = saved ? saved.analytics : false;
+    if (toggleMarketing) toggleMarketing.checked = saved ? saved.marketing : false;
+  }
+
+  function openModal(trigger?: HTMLElement | null) {
+    lastTriggerEl = trigger || (document.activeElement as HTMLElement | null);
+    syncTogglesWithSaved();
+    if (!modal) return;
+    modal.classList.remove('hidden');
+    modal.setAttribute('aria-hidden', 'false');
+    hideBanner();
+    btnCloseModal?.focus();
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.setAttribute('aria-hidden', 'true');
+    const saved = readSavedConsent();
+    const dismissed = (() => {
+      try {
+        return window.sessionStorage.getItem(SESSION_DISMISS_KEY) === '1';
+      } catch {
+        return false;
+      }
+    })();
+    if (!saved && !dismissed) {
+      showBanner();
+    }
+    if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+      lastTriggerEl.focus();
+    }
+  }
+
+  function persistConsent(analytics: boolean, marketing: boolean, decision: ConsentDecision) {
+    const state: ConsentState = {
+      consentSchemaVersion: CONSENT_SCHEMA_VERSION,
+      purposesPresented: [...ACTIVE_PURPOSES],
+      // Ferramentas futuras especificas nunca herdarao consentimento antigo de categoria inativa
+      grantedTools: {
+        analytics: analytics ? [...ACTIVE_OPTIONAL_TOOLS.analytics] : [],
+        marketing: marketing ? [...ACTIVE_OPTIONAL_TOOLS.marketing] : [],
+      },
+      necessary: true,
+      analytics,
+      marketing,
+      decision,
+      updatedAt: new Date().toISOString(),
+    };
+    try {
+      window.localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(state));
+      window.sessionStorage.removeItem(SESSION_DISMISS_KEY);
+    } catch {
+      // Storage indisponivel
+    }
+    hideBanner();
+    if (modal && !modal.classList.contains('hidden')) {
+      modal.classList.add('hidden');
+      modal.setAttribute('aria-hidden', 'true');
+      if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+        lastTriggerEl.focus();
+      }
+    }
+    window.dispatchEvent(new CustomEvent('opticore:consent-updated', { detail: state }));
+  }
+
+  function revokeConsent() {
+    try {
+      window.localStorage.removeItem(CONSENT_STORAGE_KEY);
+      window.sessionStorage.removeItem(SESSION_DISMISS_KEY);
+    } catch {
+      // Storage indisponivel
+    }
+    syncTogglesWithSaved();
+    showBanner();
+    window.dispatchEvent(
+      new CustomEvent('opticore:consent-updated', {
+        detail: {
+          consentSchemaVersion: CONSENT_SCHEMA_VERSION,
+          purposesPresented: [...ACTIVE_PURPOSES],
+          necessary: true,
+          analytics: false,
+          marketing: false,
+          decision: 'revoked',
+          updatedAt: new Date().toISOString(),
+        },
+      })
+    );
+  }
+
+  // Inicializacao segura: nao exibe repetidamente se ja houver escolha salva ou fechamento na sessao
+  const existingConsent = readSavedConsent();
+  const dismissedThisSession = (() => {
+    try {
+      return window.sessionStorage.getItem(SESSION_DISMISS_KEY) === '1';
+    } catch {
+      return false;
+    }
+  })();
+
+  if (!existingConsent && !dismissedThisSession) {
+    showBanner();
+  }
+
+  // Fechar no X NAO grava consentimento opcional
+  btnCloseBanner?.addEventListener('click', () => {
+    try {
+      window.sessionStorage.setItem(SESSION_DISMISS_KEY, '1');
+    } catch {
+      // Ignora erro de storage
+    }
+    hideBanner();
+  });
+
+  btnAcceptAll?.addEventListener('click', () => persistConsent(true, true, 'accepted_all'));
+  btnNecessaryOnly?.addEventListener('click', () => persistConsent(false, false, 'necessary_only'));
+  btnOpenConfig?.addEventListener('click', () => openModal(btnOpenConfig));
+
+  btnCloseModal?.addEventListener('click', () => closeModal());
+  btnSavePrefs?.addEventListener('click', () =>
+    persistConsent(Boolean(toggleAnalytics?.checked), Boolean(toggleMarketing?.checked), 'custom')
+  );
+  btnModalAcceptAll?.addEventListener('click', () => persistConsent(true, true, 'accepted_all'));
+  btnModalNecessaryOnly?.addEventListener('click', () => persistConsent(false, false, 'necessary_only'));
+
+  // Links/botoes externos (ex.: rodape) com [data-open-cookie-preferences]
+  document.querySelectorAll('[data-open-cookie-preferences]').forEach((trigger) => {
+    trigger.addEventListener('click', (event) => {
+      event.preventDefault();
+      openModal(trigger as HTMLElement);
+    });
+  });
+
+  // Acessibilidade por teclado: focus trap dentro do modal, Escape fecha e retorna foco
+  function getModalFocusable(): HTMLElement[] {
+    if (!modal) return [];
+    const selector = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    return Array.from(modal.querySelectorAll<HTMLElement>(selector)).filter(
+      (el) => el.offsetParent !== null || el.getClientRects().length > 0
+    );
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (!modal || modal.classList.contains('hidden')) return;
+
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeModal();
+      return;
+    }
+
+    if (event.key === 'Tab') {
+      const focusable = getModalFocusable();
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+
+      if (event.shiftKey) {
+        if (!active || active === first || !modal.contains(active)) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else {
+        if (!active || active === last || !modal.contains(active)) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    }
+  });
+
+  modal?.addEventListener('click', (event) => {
+    if (event.target === modal) {
+      closeModal();
+    }
+  });
+
+  // API preparada para futura integracao autorizada de analytics/GTM sem carregar nada nesta etapa
+  const win = window as unknown as {
+    __opticoreConsent?: {
+      get: () => ConsentState | null;
+      hasConsent: (category: 'necessary' | 'analytics' | 'marketing', toolId?: string) => boolean;
+      openPreferences: () => void;
+      revoke: () => void;
+    };
+  };
+
+  win.__opticoreConsent = {
+    get: () => readSavedConsent(),
+    hasConsent: (category, toolId) => {
+      if (category === 'necessary') return true;
+      const saved = readSavedConsent();
+      if (!saved || !saved[category]) return false;
+      if (toolId) {
+        return saved.grantedTools[category].includes(toolId);
+      }
+      return Boolean(saved[category]);
+    },
+    openPreferences: () => openModal(null),
+    revoke: () => revokeConsent(),
+  };
+</script>

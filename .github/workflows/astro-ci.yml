@@ -1,0 +1,55 @@
+name: Validar novo site Astro (sem publicacao)
+
+on:
+  push:
+    branches:
+      - homologacao/novo-site-astro
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: astro-homologacao-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Obter fonte da branch de homologacao
+        uses: actions/checkout@v4
+      - name: Preparar Node compativel com Astro 7
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24.x'
+          cache: npm
+      - name: Instalar dependencias travadas
+        run: npm ci
+      - name: Validar estrutura e SEO
+        run: npm run test:prebuild
+      - name: Compilar 15 paginas Astro
+        run: npm run build
+      - name: Validar formularios com mock (sem envio real)
+        run: node tests/test-marketing.cjs src/components/ContactForm.astro
+      - name: Validar sandbox e isolamento do Portal
+        run: |
+          node tests/test-n8n-sandbox.mjs
+          node tests/test-backup-rollback.mjs
+      - name: Instalar Chromium para testes visuais
+        run: npx playwright-core install --with-deps chromium
+      - name: Executar testes de navegacao e layout
+        run: |
+          CHROME_PATH="$(node -e "console.log(require('playwright-core').chromium.executablePath())")" node tests/validate-site.mjs
+      - name: Guardar evidencias da homologacao (nao publicar)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: astro-homologacao-evidencias
+          path: |
+            dist/
+            reports/
+            evidencias/
+          if-no-files-found: warn
+          retention-days: 7

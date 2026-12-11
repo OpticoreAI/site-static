@@ -1,0 +1,430 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { SITE_CONFIG } from '../config/site';
+
+const formats = [
+  {
+    icon: 'corporate_fare',
+    accentClass: 'bg-brand-magenta/15 border-brand-magenta/30 text-brand-magenta-light',
+    checkColor: 'text-brand-magenta-light',
+    title: 'Sites Institucionais',
+    desc: 'Apresentam a empresa, suas frentes de atuação, diferenciais e canais de contato com clareza e coerência visual, fortalecendo a confiança de clientes e parceiros.',
+    bullets: [
+      'Arquitetura de informação organizada por público e serviço',
+      'Identidade visual consistente em todas as seções',
+      'Base preparada para evolução de conteúdo e novas páginas',
+    ],
+  },
+  {
+    icon: 'ads_click',
+    accentClass: 'bg-brand-violet-fill/25 border-brand-violet-text/30 text-brand-violet-text',
+    checkColor: 'text-brand-violet-text',
+    title: 'Landing Pages Comerciais',
+    desc: 'Páginas focadas em uma oferta, serviço ou campanha específica, reduzindo distrações e conduzindo o visitante de forma objetiva para o contato comercial.',
+    bullets: [
+      'Narrativa comercial com proposta de valor clara logo na dobra inicial',
+      'Chamadas estratégicas para formulário ou WhatsApp',
+      'Estrutura leve para campanhas de mídia paga e tráfego orgânico',
+    ],
+  },
+];
+
+const pillars = [
+  {
+    icon: 'smartphone',
+    color: 'text-brand-magenta-light',
+    title: 'Design Responsivo',
+    desc: 'Interfaces adaptadas para desktop, tablet e celular, mantendo legibilidade, proporção visual e navegação confortável em qualquer tela.',
+  },
+  {
+    icon: 'touch_app',
+    color: 'text-brand-violet-text',
+    title: 'Experiência do Usuário (UX)',
+    desc: 'Hierarquia visual limpa, leitura escaneável e fluxos intuitivos para que o visitante encontre respostas rápidas sem atrito.',
+  },
+  {
+    icon: 'conversion_path',
+    color: 'text-brand-blue-accent',
+    title: 'Estrutura Orientada à Conversão',
+    desc: 'Distribuição intencional de argumentos, provas de contexto, perguntas frequentes e CTAs posicionados nos momentos de decisão.',
+  },
+  {
+    icon: 'travel_explore',
+    color: 'text-brand-magenta-light',
+    title: 'Preparação para SEO',
+    desc: 'HTML semântico, organização correta de títulos, metadados estruturados, URLs amigáveis e boas práticas de carregamento.',
+  },
+  {
+    icon: 'whatsapp',
+    color: 'text-whatsapp',
+    title: 'Integração com Canais de Atendimento',
+    desc: 'Conectamos formulários, botões comerciais de WhatsApp com identidade oficial e fluxos de triagem para que cada contato chegue organizado ao seu time comercial ou CRM, de acordo com o escopo definido na implantação.',
+    wide: true,
+  },
+];
+
+const steps = [
+  {num:'01',color:'text-brand-magenta-light',title:'Conte sobre sua empresa',desc:'Você conta sobre sua empresa e seus objetivos.',tag:'Primeira conversa'},
+  {num:'02',color:'text-brand-violet-text',title:'Definimos o projeto',desc:'Definimos a estrutura e o escopo do projeto.',tag:'Escopo'},
+  {num:'03',color:'text-brand-blue-accent',title:'Criação e entrega',desc:'Criamos a página, apresentamos para aprovação e conduzimos a entrega conforme o combinado.',tag:'Validação e entrega'},
+];
+
+const faqs = [
+  {
+    q: 'Qual a diferença entre site institucional e landing page?',
+    a: 'O site institucional apresenta a empresa como um todo, suas soluções, história e canais de contato. Já a landing page é focada em uma oferta ou campanha específica para acelerar a conversão de visitantes em leads.',
+  },
+  {
+    q: 'As páginas já são entregues preparadas para SEO e celular?',
+    a: 'Sim. Todo projeto é desenvolvido com design responsivo para dispositivos móveis e estrutura semântica adequada para mecanismos de busca, sujeita à validação final de conteúdo e publicação.',
+  },
+  {
+    q: 'É possível integrar o site com o WhatsApp e o atendimento da empresa?',
+    a: 'Sim. Configuramos pontos de contato diretos para WhatsApp e formulários alinhados ao fluxo comercial ou às automações implantadas pela Opticore AI.',
+  },
+];
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Criação de Sites e Landing Pages',
+    serviceType: 'Desenvolvimento de sites institucionais e landing pages comerciais orientados à conversão',
+    provider: { '@type': 'Organization', name: SITE_CONFIG.brandName, url: `${SITE_CONFIG.siteUrl}/` },
+    url: `${SITE_CONFIG.siteUrl}/criacao-de-sites-e-landing-pages.html`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_CONFIG.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Soluções', item: `${SITE_CONFIG.siteUrl}/solucoes.html` },
+      { '@type': 'ListItem', position: 3, name: 'Sites e Landing Pages', item: `${SITE_CONFIG.siteUrl}/criacao-de-sites-e-landing-pages.html` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  canonicalPath="/criacao-de-sites-e-landing-pages.html"
+  currentPath="/criacao-de-sites-e-landing-pages.html"
+  description="Desenvolvimento de sites institucionais e landing pages orientados à conversão, design responsivo, preparação técnica para SEO e integração com WhatsApp."
+  ogImage="/images/escritorio-moderno.webp"
+  structuredData={structuredData}
+  title="Criação de Sites e Landing Pages | Opticore AI"
+>
+  <div class="flex flex-col w-full bg-surface-base text-text-primary">
+    <Breadcrumbs items={[{ label: 'Soluções', href: '/solucoes.html' }, { label: 'Sites e Landing Pages' }]} />
+
+    <!-- 1. HERO -->
+    <section class="relative w-full pt-8 pb-16 lg:pb-24">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <div class="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-brand-magenta/10 border border-brand-magenta/40">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta" />
+              <span class="text-[12px] font-extrabold tracking-widest text-brand-magenta-light uppercase">
+                Presença Digital &amp; Conversão
+              </span>
+            </div>
+            <h1 class="text-[2.125rem] md:text-[3rem] leading-[1.12] font-extrabold tracking-tight text-text-primary max-w-2xl">
+              Crie seu site com a <span class="text-brand-magenta-light">Opticore AI.</span>
+            </h1>
+            <p class="text-[15px] md:text-[18px] leading-[1.62] text-text-secondary max-w-xl">
+              Apresente seu negócio, divulgue seus serviços e facilite o contato com seus clientes. A Opticore desenvolve seu site a partir do que sua empresa precisa comunicar e alcançar.
+            </p>
+            <div class="flex flex-wrap items-center gap-4 pt-1">
+              <a
+                class="inline-flex items-center justify-center gradient-action text-white font-extrabold text-[15px] px-7 py-3.5 rounded-[10px] shadow-cta hover:shadow-cta-hover hover:-translate-y-0.5 transition-all"
+                href="/contato.html"
+              >
+                <span>Enviar pedido pelo formul&aacute;rio</span>
+                <span class="material-symbols-outlined ml-2 text-[18px]">arrow_forward</span>
+              </a>
+              <a
+                aria-label={SITE_CONFIG.whatsapp.ariaLabel}
+                class="inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-hover text-[#08091C] font-bold text-[15px] px-6 py-3.5 rounded-[10px] transition-colors"
+                href={SITE_CONFIG.whatsapp.urlSites}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <WhatsAppIcon class="w-4 h-4" />
+                <span>{SITE_CONFIG.whatsapp.ctaLabel}</span>
+              </a>
+            </div>
+            <div class="pt-3 flex flex-wrap items-center gap-4 text-text-muted text-[13px]">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-brand-magenta-light text-[18px]">devices</span>
+                <span>Design responsivo</span>
+              </div>
+              <span class="w-1 h-1 rounded-full bg-outline-variant hidden sm:inline-block" />
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-brand-blue-accent text-[18px]">search</span>
+                <span>Preparação técnica para SEO</span>
+              </div>
+              <span class="w-1 h-1 rounded-full bg-outline-variant hidden sm:inline-block" />
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-whatsapp text-[18px]">hub</span>
+                <span>Integração com atendimento</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 relative flex flex-col gap-4">
+            <div class="relative rounded-2xl overflow-hidden border border-border-line shadow-2xl bg-surface-panel">
+              <img
+                alt="Profissionais analisando arquitetura digital e experiência do usuário em ambiente corporativo"
+                class="w-full h-[280px] md:h-[320px] object-cover object-center"
+                decoding="async"
+                fetchpriority="high"
+                height="320"
+                sizes="(max-width: 1024px) 100vw, 540px"
+                src="/images/escritorio-moderno-1200w.webp"
+                srcset="/images/escritorio-moderno-640w.webp 640w, /images/escritorio-moderno-1200w.webp 1200w"
+                width="540"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-surface-panel via-surface-panel/30 to-transparent" />
+              <div class="absolute bottom-3 left-4 right-4">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-surface-panel/90 border border-border-line text-[12px] text-text-secondary font-medium">
+                  <span class="w-2 h-2 rounded-full bg-brand-magenta" />
+                  UX/UI &amp; Arquitetura de Conversão
+                </span>
+              </div>
+            </div>
+            <div class="rounded-2xl p-5 bg-surface-panel border border-border-line grid grid-cols-2 gap-4">
+              <div class="p-3.5 rounded-xl bg-surface-field border border-border-line">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-magenta-light">Estrutura</span>
+                <p class="text-[15px] font-bold text-text-primary mt-1">Sites Institucionais</p>
+                <p class="text-[12px] text-text-muted mt-0.5">Posicionamento e autoridade da marca</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-surface-field border border-border-line">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-violet-text">Performance</span>
+                <p class="text-[15px] font-bold text-text-primary mt-1">Landing Pages</p>
+                <p class="text-[12px] text-text-muted mt-0.5">Jornada direta para geração de leads</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FORMATOS DE ENTREGA -->
+    <section class="w-full py-16 bg-surface-panel/40 border-y border-border-line/40">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="max-w-3xl mb-10">
+          <span class="text-[12px] font-extrabold tracking-widest text-brand-magenta-light uppercase">
+            Formatos de Entrega
+          </span>
+          <h2 class="text-[1.75rem] md:text-[2.375rem] font-extrabold text-text-primary mt-2">
+            Páginas desenhadas para cada objetivo da sua operação
+          </h2>
+          <p class="text-[15px] text-text-secondary mt-3">
+            Estruturamos desde a presença institucional completa até páginas dedicadas para campanhas e captação de oportunidades comerciais.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
+          {
+            formats.map((item) => (
+              <article class="p-7 md:p-8 rounded-2xl bg-surface-panel border border-border-line flex flex-col gap-5">
+                <div class={`w-12 h-12 rounded-xl border flex items-center justify-center ${item.accentClass}`}>
+                  <span class="material-symbols-outlined text-[26px]">{item.icon}</span>
+                </div>
+                <div>
+                  <h3 class="text-[22px] font-bold text-text-primary mb-3">{item.title}</h3>
+                  <p class="text-[15px] text-text-secondary leading-relaxed mb-5">{item.desc}</p>
+                  <ul class="flex flex-col gap-2.5 text-[14px] text-text-secondary">
+                    {item.bullets.map((bullet) => (
+                      <li class="flex items-start gap-2.5">
+                        <span class={`material-symbols-outlined text-[18px] mt-0.5 ${item.checkColor}`}>check_circle</span>
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PILARES TÉCNICOS -->
+    <section class="w-full py-16">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="max-w-3xl mb-10">
+          <span class="text-[12px] font-extrabold tracking-widest text-brand-blue-accent uppercase">
+            Fundamentos de Projeto
+          </span>
+          <h2 class="text-[1.75rem] md:text-[2.375rem] font-extrabold text-text-primary mt-2">
+            Qualidade técnica que sustenta a experiência e os resultados
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {
+            pillars.map((pillar) => (
+              <div
+                class={`p-6 rounded-2xl bg-surface-panel border border-border-line flex flex-col gap-3 ${
+                  pillar.wide ? 'md:col-span-2 lg:col-span-2' : ''
+                }`}
+              >
+                <div class="w-11 h-11 rounded-xl bg-surface-container flex items-center justify-center">
+                  {pillar.icon === 'whatsapp' ? (
+                    <WhatsAppIcon class="w-6 h-6 text-whatsapp" />
+                  ) : (
+                    <span class={`material-symbols-outlined text-[24px] ${pillar.color}`}>{pillar.icon}</span>
+                  )}
+                </div>
+                <h3 class="text-[18px] font-bold text-text-primary">{pillar.title}</h3>
+                <p class="text-[14px] text-text-secondary leading-relaxed">{pillar.desc}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. METODOLOGIA DE DESENVOLVIMENTO -->
+    <section class="w-full py-16 bg-surface-panel/40 border-y border-border-line/40">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="max-w-3xl mb-10">
+          <span class="text-[12px] font-extrabold tracking-widest text-brand-violet-text uppercase">
+            Metodologia de Desenvolvimento
+          </span>
+          <h2 class="text-[1.75rem] md:text-[2.375rem] font-extrabold text-text-primary mt-2">
+            Etapas claras do diagnóstico à publicação
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {
+            steps.map((step) => (
+              <div class="p-6 rounded-2xl bg-surface-panel border border-border-line flex flex-col justify-between gap-4">
+                <div>
+                  <span class={`font-numeral text-[22px] font-bold block ${step.color}`}>{step.num}</span>
+                  <h3 class="text-[18px] font-bold text-text-primary mt-3 mb-2">{step.title}</h3>
+                  <p class="text-[14px] text-text-secondary leading-relaxed">{step.desc}</p>
+                </div>
+                <div class="pt-4 border-t border-border-line text-[12px] text-text-muted">{step.tag}</div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FAQ -->
+    <section class="w-full py-16">
+      <div class="max-w-[960px] mx-auto px-[18px] md:px-7 lg:px-16">
+        <div class="text-center mb-10">
+          <span class="text-[12px] font-extrabold tracking-widest text-brand-magenta-light uppercase">
+            Perguntas Frequentes
+          </span>
+          <h2 class="text-[1.75rem] md:text-[2.25rem] font-extrabold text-text-primary mt-2">
+            Dúvidas comuns sobre sites e landing pages
+          </h2>
+        </div>
+
+        <div class="space-y-3">
+          {
+            faqs.map((faq) => (
+              <details class="group bg-surface-panel border border-border-line rounded-xl overflow-hidden">
+                <summary class="flex items-center justify-between p-5 font-bold text-[15px] md:text-[16px] text-text-primary cursor-pointer list-none">
+                  <span>{faq.q}</span>
+                  <span class="material-symbols-outlined text-brand-magenta-light transition-transform group-open:rotate-180">
+                    expand_more
+                  </span>
+                </summary>
+                <div class="px-5 pb-5 text-[14px] md:text-[15px] text-text-secondary leading-relaxed">
+                  {faq.a}
+                </div>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SOLUÇÕES COMPLEMENTARES + CTA -->
+    <section class="w-full py-16 bg-surface-panel/40 border-t border-border-line/40">
+      <div class="max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16 space-y-12">
+        <div>
+          <span class="text-[12px] font-extrabold tracking-widest text-brand-indigo-text uppercase">
+            Soluções Complementares
+          </span>
+          <h2 class="text-[1.5rem] md:text-[2rem] font-extrabold text-text-primary mt-1 mb-6">
+            Conecte sua presença digital à operação comercial
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <a class="p-6 rounded-xl bg-surface-panel border border-border-line hover:border-whatsapp/60 transition-all flex flex-col justify-between gap-4" href="/api-oficial-whatsapp.html">
+              <div>
+                <span class="text-[12px] font-bold uppercase text-whatsapp">Canais Oficiais</span>
+                <h3 class="text-[18px] font-bold text-text-primary mt-2 mb-2">API Oficial do WhatsApp</h3>
+                <p class="text-[14px] text-text-secondary">Conecte seu número empresarial à WhatsApp Business Platform com governança e integração.</p>
+              </div>
+              <span class="text-[13px] font-bold text-whatsapp">Conhecer API Oficial →</span>
+            </a>
+            <a class="p-6 rounded-xl bg-surface-panel border border-border-line hover:border-brand-magenta/60 transition-all flex flex-col justify-between gap-4" href="/qualificacao-de-leads.html">
+              <div>
+                <span class="text-[12px] font-bold uppercase text-brand-magenta-light">Conversão</span>
+                <h3 class="text-[18px] font-bold text-text-primary mt-2 mb-2">Qualificação de Leads com IA</h3>
+                <p class="text-[14px] text-text-secondary">Estruture a triagem dos contatos gerados pelas suas páginas antes de chegar ao time comercial.</p>
+              </div>
+              <span class="text-[13px] font-bold text-brand-magenta-light">Explorar qualificação →</span>
+            </a>
+            <a class="p-6 rounded-xl bg-surface-panel border border-border-line hover:border-brand-violet-text/60 transition-all flex flex-col justify-between gap-4" href="/automacao-processos-empresariais.html">
+              <div>
+                <span class="text-[12px] font-bold uppercase text-brand-violet-text">Eficiência</span>
+                <h3 class="text-[18px] font-bold text-text-primary mt-2 mb-2">Automação de Processos</h3>
+                <p class="text-[14px] text-text-secondary">Integre os dados captados no site às rotinas internas da empresa com supervisão humana.</p>
+              </div>
+              <span class="text-[13px] font-bold text-brand-violet-text">Ver automações →</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="rounded-2xl gradient-surface-contact border border-border-contact p-8 md:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div class="max-w-xl">
+            <span class="text-[12px] font-extrabold tracking-widest text-brand-magenta-light uppercase">
+              Diagnóstico Comercial
+            </span>
+            <h2 class="text-[1.75rem] md:text-[2.25rem] font-extrabold text-text-primary mt-2 mb-3">
+              Pronto para estruturar seu novo site ou landing page?
+            </h2>
+            <p class="text-[15px] text-text-secondary">
+              Converse com um especialista da Opticore AI para mapear o escopo ideal para a presença digital e captação da sua empresa.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-4 shrink-0">
+            <a class="inline-flex items-center gap-2 px-7 py-3.5 rounded-[10px] gradient-action text-white font-extrabold text-[15px]" href="/contato.html">
+              <span>Solicitar diagnóstico</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
+            <a
+              aria-label={SITE_CONFIG.whatsapp.ariaLabel}
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-[10px] bg-whatsapp hover:bg-whatsapp-hover text-[#08091C] font-bold text-[15px] transition-colors"
+              href={SITE_CONFIG.whatsapp.urlSites}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <WhatsAppIcon class="w-4 h-4" />
+              <span>{SITE_CONFIG.whatsapp.ctaLabel}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
