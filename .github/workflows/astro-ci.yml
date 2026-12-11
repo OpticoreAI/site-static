@@ -33,6 +33,8 @@ jobs:
         run: npm run build
       - name: Validar formularios com mock (sem envio real)
         run: node tests/test-marketing.cjs src/components/ContactForm.astro
+      - name: Preparar diretorios de evidencias
+        run: mkdir -p reports evidencias
       - name: Validar sandbox e isolamento do Portal
         run: |
           node tests/test-n8n-sandbox.mjs
