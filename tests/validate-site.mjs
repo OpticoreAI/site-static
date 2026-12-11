@@ -870,8 +870,19 @@ async function run() {
       });
       await fontCheckPage.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
       const fontReady = await fontCheckPage.evaluate(async () => {
+        // FontFaceSet.check nao baixa fontes ainda nao solicitadas na pagina;
+        // carregue explicitamente as duas familias antes de verificar.
+        const [manrope, audiowide] = await Promise.all([
+          document.fonts.load('400 16px Manrope', 'Opticore AI'),
+          document.fonts.load('400 16px Audiowide', 'Opticore AI'),
+        ]);
         await document.fonts.ready;
-        return document.fonts.check('16px Manrope') && document.fonts.check('16px Audiowide');
+        return (
+          manrope.length > 0 &&
+          audiowide.length > 0 &&
+          document.fonts.check('400 16px Manrope', 'Opticore AI') &&
+          document.fonts.check('400 16px Audiowide', 'Opticore AI')
+        );
       });
       await fontCheckPage.close();
 
