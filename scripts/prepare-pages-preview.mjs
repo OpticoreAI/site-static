@@ -37,9 +37,8 @@ function replaceHtml(text) {
   });
   result = replaceUrlFunctions(result);
   if (!result.includes('<head')) throw new Error('HTML without a head tag');
-  if (!/name=["']robots["']/i.test(result)) {
-    result = result.replace(/<\/head>/i, '<meta name="robots" content="noindex, nofollow, noarchive" /><meta name="googlebot" content="noindex, nofollow" /></head>');
-  }
+  // Even 404 pages can already have a noindex meta tag. Add the preview tag consistently.
+  result = result.replace(/<\/head>/i, '<meta name="robots" content="noindex, nofollow, noarchive" /><meta name="googlebot" content="noindex, nofollow" /></head>');
   result = result.replace(/<title>([^<]+)<\/title>/i, '<title>PRÉVIA — $1</title>');
   return result;
 }
