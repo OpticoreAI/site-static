@@ -1,0 +1,62 @@
+name: Validar imagem de homologacao (sem deploy)
+
+on:
+  push:
+    branches:
+      - homologacao/novo-site-astro
+    paths:
+      - Dockerfile.staging
+      - .dockerignore
+      - deploy/staging/**
+      - src/**
+      - public/**
+      - tests/test-prebuild.mjs
+      - package.json
+      - package-lock.json
+      - astro.config.mjs
+      - tailwind.config.cjs
+      - tsconfig.json
+      - .github/workflows/staging-smoke.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  image-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Obter somente a branch de homologacao
+        uses: actions/checkout@v4
+      - name: Construir imagem Docker de homologacao
+        run: docker build -f Dockerfile.staging --pull -t opticore-site:staging .
+      - name: Subir container isolado no runner
+        run: |
+          docker run --rm -d --name opticore-site-staging-ci -p 127.0.0.1:18080:8080 opticore-site:staging
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:18080/healthz >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          docker logs opticore-site-staging-ci
+          exit 1
+      - name: Verificar paginas, headers, formulários isolados e Portal protegido
+        run: |
+          set -euo pipefail
+          curl -fsS -D /tmp/staging-headers.txt http://127.0.0.1:18080/ -o /tmp/staging-home.html
+          grep -Eiq '^X-Robots-Tag: noindex, nofollow, noarchive' /tmp/staging-headers.txt
+          grep -qi 'Opticore AI' /tmp/staging-home.html
+          grep -q 'data-simulated-form="true"' /tmp/staging-home.html
+          for path in solucoes.html sobre.html contato.html api-oficial-whatsapp.html privacy.html terms.html; do
+            curl -fsS "http://127.0.0.1:18080/$path" -o /dev/null
+          done
+          curl -fsS http://127.0.0.1:18080/robots.txt | grep -q 'Allow: /'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:18080/portal/cliente/)" = '404'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:18080/pagina-inexistente)" = '404'
+          echo 'STAGING_IMAGE_SMOKE=PASS'
+      - name: Inspecionar logs se houver falha
+        if: failure()
+        run: docker logs opticore-site-staging-ci || true
+      - name: Descartar container de teste
+        if: always()
+        run: docker stop opticore-site-staging-ci || true
