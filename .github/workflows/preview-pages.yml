@@ -1,4 +1,4 @@
-name: Publicar prévia do site
+name: Publicar previa do novo site Astro (via fluxo ja existente)
 
 on:
   push:
@@ -13,26 +13,42 @@ permissions:
 
 concurrency:
   group: pages-preview
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
     steps:
-      - name: Obter arquivos da prévia
+      - name: Obter Astro homologado sem alterar a previa antiga
         uses: actions/checkout@v4
-
-      - name: Configurar GitHub Pages
+        with:
+          ref: homologacao/novo-site-astro
+      - name: Preparar Node.js 24 para Astro 7
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24.x'
+          cache: npm
+      - name: Instalar dependencias travadas
+        run: npm ci
+      - name: Validar estrutura do site
+        run: npm run test:prebuild
+      - name: Compilar previa sem formulario real
+        run: |
+          PUBLIC_FORM_WEBHOOK_URL= PUBLIC_TURNSTILE_SITEKEY= PUBLIC_SITE_VERSION=1.3.0-preview npm run build
+      - name: Preparar paths do GitHub Pages e impedir indexacao
+        run: node scripts/prepare-pages-preview.mjs
+      - name: Validar paginas, links e formularios simulados
+        run: node scripts/validate-pages-preview.mjs
+      - name: Configurar GitHub Pages existente
         uses: actions/configure-pages@v5
-
-      - name: Enviar site estático
+      - name: Enviar somente arquivos estaticos compilados
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
-
-      - name: Publicar prévia
+          path: dist/
+      - name: Publicar no GitHub Pages sem mexer na Hetzner
         id: deployment
         uses: actions/deploy-pages@v4
