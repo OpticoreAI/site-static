@@ -1,0 +1,43 @@
+name: Conferir previa publicada (sem alterar servidor)
+
+on:
+  push:
+    branches:
+      - homologacao/novo-site-astro
+    paths:
+      - tests/validate-live-preview.cjs
+      - .github/workflows/live-preview-audit.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-public-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Ler codigo de verificacao
+        uses: actions/checkout@v4
+      - name: Preparar Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24.x'
+          cache: npm
+      - name: Instalar dependencias para Chromium
+        run: npm ci
+      - name: Preparar navegador
+        run: npx playwright-core install --with-deps chromium
+      - name: Auditar URL real do GitHub Pages em desktop e mobile
+        env:
+          PREVIEW_URL: https://opticoreai.github.io/site-static/
+        run: |
+          CHROME_PATH="$(node -e "console.log(require('playwright-core').chromium.executablePath())")" node tests/validate-live-preview.cjs
+      - name: Guardar relatorio e capturas do site publicado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: auditoria-previa-publicada
+          path: evidencias-publicas/
+          retention-days: 7
+          if-no-files-found: warn
