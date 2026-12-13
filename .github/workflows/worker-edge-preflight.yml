@@ -1,0 +1,30 @@
+name: Conferir borda do formulario sem enviar leads
+
+on:
+  push:
+    branches: [homologacao/novo-site-astro]
+    paths: [tests/worker-edge-readonly-preflight.mjs, .github/workflows/worker-edge-preflight.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  readonly-preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.x'
+      - name: Ler status HTTP e CORS sem POST
+        run: node tests/worker-edge-readonly-preflight.mjs
+      - name: Guardar evidencia de borda
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: worker-edge-preflight-readonly
+          path: reports/worker-edge-readonly-preflight.json
+          retention-days: 7
+          if-no-files-found: warn
