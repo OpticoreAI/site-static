@@ -14,6 +14,7 @@ const folder = path.resolve('evidencias-publicas');
 fs.mkdirSync(folder, { recursive: true });
 const results = { url, timestamp: new Date().toISOString(), tests: [], failures: [], warnings: [] };
 const fail = (message) => results.failures.push(message);
+(async () => {
 const browser = await chromium.launch({
   headless: true,
   executablePath: process.env.CHROME_PATH || chromium.executablePath(),
@@ -124,3 +125,5 @@ console.log('LIVE_PREVIEW_FAILURES=' + results.failures.length);
 for (const failure of results.failures.slice(0, 35)) console.error('FAIL: ' + failure);
 if (results.failures.length > 0) process.exit(1);
 console.log('LIVE_PREVIEW_SMOKE=PASS');
+
+})().catch(error => { console.error('LIVE_PREVIEW_RUNNER_ERROR',error); process.exit(1); });
