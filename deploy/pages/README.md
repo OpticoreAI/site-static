@@ -1,20 +1,27 @@
-# Previa visual do novo site - GitHub Pages
+# Prévia visual do novo site — GitHub Pages
 
-Esta previa substitui apenas o conteudo publicado anteriormente no GitHub Pages em https://opticoreai.github.io/site-static/. O codigo da previa antiga continua preservado na branch preview/site-review-20260827.
+URL confirmada em 13/12/2026: https://opticoreai.github.io/site-static/
 
-## Seguranca e escopo
-- Nao altera o servico site-static da Hetzner, DNS, main, Portal ou URLs oficiais.
-- O GitHub Pages e publico, sem senha. Nao usar dados reais em formularios: todos sao compilados em modo simulado e nao ha webhook de leads no build.
-- Antes de disponibilizar, o fluxo injeta em todas as paginas uma meta tag robots noindex, nofollow, noarchive, e reescreve links internos para /site-static/ apenas no diretorio dist/.
-- O cabecalho HTTP X-Robots-Tag e Basic Auth nao estao disponiveis nesta previa; portanto ela serve para revisar visual, navegacao e cookies, nao para homologar autenticacao, API real, SSL da Hetzner, DNS, cabecalhos ou integracao n8n.
-- O arquivo robots.txt da previa permite crawl para que os buscadores consigam ler a tag noindex inserida no HTML; isso nao equivale a controle de acesso.
-- Clicar em links absolutos para WhatsApp ou Portal abre os respectivos servicos externos reais. Nao usar esses fluxos como teste de homologacao.
+## Publicação
 
-## Publicacao e retorno
-- Branch exclusiva: homologacao/novo-site-astro.
-- Workflow: .github/workflows/pages-astro-preview.yml.
-- URL esperada apos execucao confirmada com sucesso: https://opticoreai.github.io/site-static/.
-- Envia somente dist/ ao Pages (nao publica fonte, relatorios ou backups).
-- Verificar 15 HTML, navegacao/ativos em /site-static/, celular, consentimento e 404.
-- Um futuro push em preview/site-review-20260827 pode reativar o workflow antigo, substituindo novamente a previa. Nao alterar essa branch durante a revisao do Astro.
-- Para futura publicacao oficial, usar a configuracao de producao existente na Hetzner, somente apos aceite e plano de rollback. O Pages nao substitui a homologacao de integracoes.
+- Fonte do site Astro: branch homologacao/novo-site-astro deste repositório.
+- Publicador **já existente**: .github/workflows/preview-pages.yml, na branch preview/site-review-20260827.
+- O workflow de publicação faz checkout da branch Astro, compila 15 páginas e publica somente o dist/ no GitHub Pages.
+- Execução aprovada: https://github.com/OpticoreAI/site-static/actions/runs/49110718876
+- A branch preview/site-review-20260827 preserva os arquivos HTML e visuais antigos como referência; seu workflow foi adaptado para utilizar Astro.
+- O workflow separado que tentava publicar diretamente da branch Astro foi desativado após bloqueio de política do ambiente GitHub Pages. A homologação do Astro continua com os CI próprios.
+
+## Limites e segurança
+
+- O GitHub Pages é público e sem Basic Auth. Não armazenar segredos ou dados de cliente; não enviar dados reais.
+- Os formulários são compilados sem webhook e funcionam somente em modo simulado.
+- O build de prévia insere meta robots noindex/noarchive em todas as páginas e ajusta URLs locais para /site-static/ exclusivamente no dist/.
+- O servidor GitHub Pages não permite controlar X-Robots-Tag/HTTP headers. Esta prévia valida design, navegação, fontes, imagens e cookies, não integrações reais, DNS/EasyPanel ou homologação de backend.
+- Links de Portal e WhatsApp são externos e apontam para os serviços reais. Não testar fluxos comerciais e cadastro nesta prévia.
+- Nenhuma alteração no serviço site-static do EasyPanel, no domínio institucional, na main ou no Portal.
+
+## Atualizações futuras
+
+- Alterações na branch Astro acionam apenas CI; **não atualizam automaticamente a URL publicada**.
+- Para atualizar a prévia, reexecutar o workflow da branch preview/site-review-20260827 por meio do GitHub Actions ou atualizar conscientemente o workflow nessa branch. Registrar o SHA da fonte na execução.
+- Próximas etapas: conferir visual em desktop e mobile, cookies e links, colher aprovação, validar formulários reais em ambiente seguro e só então planejar publicação de produção com rollback.
