@@ -422,7 +422,10 @@ const siteVersion = import.meta.env.PUBLIC_SITE_VERSION || '1.3.0';
         syncChannel();
         htmlForm.dispatchEvent(new Event('opticore:guided-contact-ready'));
       }
-      if (focus) get<HTMLElement>('[data-guide-heading="' + n + '"]')?.focus();
+      if (focus) {
+        get<HTMLElement>('[data-guide-heading="' + n + '"]')?.focus({ preventScroll: true });
+        progress.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
     };
     priority.addEventListener('change', syncPriority);
     channel.addEventListener('change', syncChannel);
@@ -705,6 +708,8 @@ const siteVersion = import.meta.env.PUBLIC_SITE_VERSION || '1.3.0';
 
 <style is:global>
   form[data-guided-form] [hidden] { display: none !important; }
+  form[data-guided-form], .oc-guide-progress, form[data-guided-form] [data-guide-heading] { scroll-margin-top: 100px; }
+  form[data-guided-form] button, form[data-guided-form] input, form[data-guided-form] select, form[data-guided-form] textarea { scroll-margin-block: 100px 84px; }
   .oc-guide-step { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   .oc-guide-progress { display: flex; flex-direction: column; gap: 7px; color: #d6d2ee; font-size: 12px; font-weight: 700; }
   .oc-guide-progress-track { height: 4px; border-radius: 4px; background: #41415d; overflow: hidden; }

@@ -134,7 +134,9 @@ async function one(browser,base,device,variant) {
     eq(requests.length,0,'selection never sends lead');
     const screenshotDir=path.join(ROOT,'reports','formularios-browser-evidence');
     await fs.mkdir(screenshotDir,{recursive:true});
-    await guide.screenshot({path:path.join(screenshotDir,device+'-'+variant.id+'-01-escolha.png')});
+    // Component-only evidence: don't allow viewport-fixed chrome to obscure the isolated crop.
+    const cropStyle='header, [data-track="whatsapp_float_click"] { visibility: hidden !important; }';
+    await guide.screenshot({path:path.join(screenshotDir,device+'-'+variant.id+'-01-escolha.png'),style:cropStyle});
     await guide.locator('[data-guide-next]').click();
     await page.waitForFunction(()=>Boolean(window.__testTurnstile));
     ok(await guide.locator('[data-guide-step="2"]').isVisible(),'second step visible');
@@ -145,7 +147,16 @@ async function one(browser,base,device,variant) {
     await guide.locator('[data-guide-back]').click();
     eq(await option.getAttribute('aria-pressed'),'true','back preserves selection');
     await guide.locator('[data-guide-next]').click();
-    await guide.screenshot({path:path.join(screenshotDir,device+'-'+variant.id+'-02-contato.png')});
+    // Independently test real viewport (without hiding chrome) before capturing the component.
+    const unoccluded=await guide.locator('[data-guide-heading="2"]').evaluate(el=>{
+      const r=el.getBoundingClientRect();
+      const x=r.left+r.width/2, y=r.top+Math.min(r.height/2,10);
+      const top=document.elementFromPoint(x,y);
+      return y>=0 && y<innerHeight && !!top && (top===el||el.contains(top));
+    });
+    eq(unoccluded,true,'step heading visible and not obscured by fixed header after navigation');
+    await page.screenshot({path:path.join(screenshotDir,device+'-'+variant.id+'-02-viewport.png')});
+    await guide.screenshot({path:path.join(screenshotDir,device+'-'+variant.id+'-02-contato.png'),style:cropStyle});
     await checkNoRequest(/Preencha o nome/);
     await page.locator(formSelector+' [name=nome]').fill('Teste Sintetico Opticore');
     await page.locator(formSelector+' [name=preferredContactChannel]').selectOption('email');
