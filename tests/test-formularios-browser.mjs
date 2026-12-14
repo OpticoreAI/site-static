@@ -160,7 +160,40 @@ async function one(browser,base,device,variant) {
       return y>=0 && y<innerHeight && !!top && (top===el||el.contains(top));
     });
     eq(unoccluded,true,'step heading visible and not obscured by fixed header after navigation');
+    await page.waitForFunction(() => document.querySelector('[data-whatsapp-float]')?.getAttribute('data-form-in-view') === 'true');
+    const float = page.locator('[data-whatsapp-float]');
+    eq(await float.isVisible(),device!=='mobile','floating shortcut hidden only on mobile with form in view');
     await page.screenshot({path:path.join(screenshotDir,device+'-'+variant.id+'-02-viewport.png')});
+    const submit = guide.locator('button[type="submit"]');
+    await submit.evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}));
+    if(device==='mobile') {
+      await page.waitForFunction(() => getComputedStyle(document.querySelector('[data-whatsapp-float]')).display === 'none');
+    }
+    const unobstructed = await submit.evaluate(el => {
+      const r = el.getBoundingClientRect();
+      return [0.1,0.5,0.9].every(f => {
+        const x = r.left + r.width*f, y = r.top+r.height/2;
+        const target = document.elementFromPoint(x,y);
+        return y >= 0 && y < innerHeight && !!target && (target === el || el.contains(target));
+      });
+    });
+    eq(unobstructed,true,'submit hit targets unobstructed, including right side');
+    await page.screenshot({path:path.join(screenshotDir,device+'-'+variant.id+'-02-envio.png')});
+    if(device==='mobile'){
+      const outside = await guide.evaluate(el => {
+        const r = el.getBoundingClientRect(), start = r.top+scrollY, end = r.bottom+scrollY;
+        const max = Math.max(0, document.documentElement.scrollHeight-innerHeight);
+        if(start > innerHeight+1) { scrollTo(0,0); return true; }
+        if(end < max-1) { scrollTo(0,max); return true; }
+        return false;
+      });
+      if(outside) {
+        await page.waitForFunction(() => document.querySelector('[data-whatsapp-float]')?.getAttribute('data-form-in-view')==='false');
+        ok(await float.isVisible(),'floating shortcut restored outside form');
+      }
+      await submit.evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}));
+      await page.waitForFunction(() => getComputedStyle(document.querySelector('[data-whatsapp-float]')).display==='none');
+    }
     await guide.screenshot({path:path.join(screenshotDir,device+'-'+variant.id+'-02-contato.png'),style:cropStyle});
     await checkNoRequest(/Preencha o nome/);
     await page.locator(formSelector+' [name=nome]').fill('Teste Sintetico Opticore');
