@@ -35,6 +35,7 @@ const siteVersion = import.meta.env.PUBLIC_SITE_VERSION || '1.3.0';
 
   <form
     class="flex flex-col gap-4"
+    data-guided-form="true"
     data-lead-source={leadSource}
     data-simulated-form={isHomologMode ? 'false' : 'true'}
     data-turnstile-sitekey={turnstileSiteKey}
@@ -51,87 +52,15 @@ const siteVersion = import.meta.env.PUBLIC_SITE_VERSION || '1.3.0';
     <input name="utm_source" type="hidden" value="" />
     <input name="utm_medium" type="hidden" value="" />
     <input name="utm_campaign" type="hidden" value="" />
-    <div class={`grid grid-cols-1 ${showEmpresa ? 'sm:grid-cols-2' : ''} gap-4`}>
-      <div class="flex flex-col gap-1.5">
-        <label class="text-[12px] font-bold text-text-primary" for={`${formId}-nome`}>
-          Nome completo *
-        </label>
-        <input
-          autocomplete="name"
-          class="w-full px-4 py-3 rounded-[10px] bg-surface-base border border-[rgba(185,178,255,0.55)] text-text-primary text-[14px] focus:border-brand-magenta transition-colors placeholder:text-text-muted"
-          id={`${formId}-nome`}
-          name="nome"
-          placeholder="Seu nome"
-          required
-          type="text"
-        />
-      </div>
 
-      {
-        showEmpresa && (
-          <div class="flex flex-col gap-1.5">
-            <label class="text-[12px] font-bold text-text-primary" for={`${formId}-empresa`}>
-              Empresa
-            </label>
-            <input
-              autocomplete="organization"
-              class="w-full px-4 py-3 rounded-[10px] bg-surface-base border border-[rgba(185,178,255,0.55)] text-text-primary text-[14px] focus:border-brand-magenta transition-colors placeholder:text-text-muted"
-              id={`${formId}-empresa`}
-              name="empresa"
-              placeholder="Nome da empresa"
-              type="text"
-            />
-          </div>
-        )
-      }
+    <div data-guide-progress hidden class="oc-guide-progress" aria-live="polite">
+      <span data-guide-progress-label>Etapa 1 de 2</span>
+      <div class="oc-guide-progress-track" aria-hidden="true"><span data-guide-progress-bar></span></div>
     </div>
-
-    <div class="flex flex-col gap-1.5">
-      <label class="text-[12px] font-bold text-text-primary" for={`${formId}-preferredContactChannel`}>
-        Como prefere receber nosso retorno e, se autorizado, novidades? *
-      </label>
-      <select
-        class="w-full px-4 py-3 rounded-[10px] bg-surface-base border border-[rgba(185,178,255,0.55)] text-text-primary text-[14px] focus:border-brand-magenta transition-colors"
-        id={`${formId}-preferredContactChannel`}
-        name="preferredContactChannel"
-        required
-      >
-        <option value="whatsapp" selected>WhatsApp</option>
-        <option value="email">E-mail</option>
-      </select>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      <div class="flex flex-col gap-1.5">
-        <label class="text-[12px] font-bold text-text-primary" for={`${formId}-email`}>
-          E-mail <span data-contact-required="email">(opcional)</span>
-        </label>
-        <input
-          autocomplete="email"
-          class="w-full px-4 py-3 rounded-[10px] bg-surface-base border border-[rgba(185,178,255,0.55)] text-text-primary text-[14px] focus:border-brand-magenta transition-colors placeholder:text-text-muted"
-          id={`${formId}-email`}
-          name="email"
-          placeholder="voce@suaempresa.com.br"
-          type="email"
-        />
-      </div>
-
-      <div class="flex flex-col gap-1.5">
-        <label class="text-[12px] font-bold text-text-primary" for={`${formId}-telefone`}>
-          Telefone / WhatsApp <span data-contact-required="whatsapp">*</span>
-        </label>
-        <input
-          autocomplete="tel"
-          class="w-full px-4 py-3 rounded-[10px] bg-surface-base border border-[rgba(185,178,255,0.55)] text-text-primary text-[14px] focus:border-brand-magenta transition-colors placeholder:text-text-muted"
-          id={`${formId}-telefone`}
-          name="telefone"
-          placeholder="(11) 90000-0000"
-          required
-          type="tel"
-        />
-      </div>
-    </div>
-
+    <section data-guide-step="1" class="oc-guide-step" aria-label="Escolha do serviço">
+      <h3 data-guide-heading="1" class="oc-guide-title" tabindex="-1">Como podemos ajudar?</h3>
+      <p class="oc-guide-copy">Escolha o assunto que melhor descreve sua necessidade.</p>
+      <div data-guide-priority-native>
     <div class="flex flex-col gap-1.5">
       <label class="text-[12px] font-bold text-text-primary" for={`${formId}-prioridade`}>
         Principal desafio ou área prioritária *
@@ -157,7 +86,103 @@ const siteVersion = import.meta.env.PUBLIC_SITE_VERSION || '1.3.0';
         </span>
       </div>
     </div>
+      </div>
+      <div data-guide-options hidden class="oc-guide-options" role="group" aria-label="Escolha uma solução"></div>
+      <button type="button" data-guide-next hidden class="oc-guide-next gradient-action" disabled>Continuar <span aria-hidden="true">→</span></button>
+      <p data-guide-stage-note hidden class="oc-guide-copy">Você poderá escolher o canal de retorno na próxima etapa.</p>
+    </section>
+    <section data-guide-step="2" class="oc-guide-step" aria-label="Seus dados de contato">
+      <button type="button" data-guide-back hidden class="oc-guide-back">← Voltar e alterar a necessidade</button>
+      <h3 data-guide-heading="2" class="oc-guide-title" tabindex="-1">Como podemos falar com você?</h3>
+      <p data-guide-selection hidden class="oc-guide-selection"></p>
+    <div class="grid grid-cols-1 gap-4">
+      <div class="flex flex-col gap-1.5">
+        <label class="text-[12px] font-bold text-text-primary" for={`${formId}-nome`}>
+          Nome completo *
+        </label>
+        <input
+          autocomplete="name"
+          class="w-full px-4 py-3 rounded-[10px] bg-surface-base border border-[rgba(185,178,255,0.55)] text-text-primary text-[14px] focus:border-brand-magenta transition-colors placeholder:text-text-muted"
+          id={`${formId}-nome`}
+          name="nome"
+          placeholder="Seu nome"
+          required
+          type="text"
+        />
+      </div>
 
+
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <label class="text-[12px] font-bold text-text-primary" for={`${formId}-preferredContactChannel`}>
+        Como prefere receber nosso retorno? *
+      </label>
+      <select
+        class="w-full px-4 py-3 rounded-[10px] bg-surface-base border border-[rgba(185,178,255,0.55)] text-text-primary text-[14px] focus:border-brand-magenta transition-colors"
+        id={`${formId}-preferredContactChannel`}
+        name="preferredContactChannel"
+        required
+      >
+        <option value="whatsapp" selected>WhatsApp</option>
+        <option value="email">E-mail</option>
+      </select>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4">
+      <div class="flex flex-col gap-1.5" data-guide-contact="email">
+        <label class="text-[12px] font-bold text-text-primary" for={`${formId}-email`}>
+          E-mail <span data-contact-required="email">(opcional)</span>
+        </label>
+        <input
+          autocomplete="email"
+          class="w-full px-4 py-3 rounded-[10px] bg-surface-base border border-[rgba(185,178,255,0.55)] text-text-primary text-[14px] focus:border-brand-magenta transition-colors placeholder:text-text-muted"
+          id={`${formId}-email`}
+          name="email"
+          placeholder="voce@suaempresa.com.br"
+          type="email"
+        />
+      </div>
+
+      <div class="flex flex-col gap-1.5" data-guide-contact="whatsapp">
+        <label class="text-[12px] font-bold text-text-primary" for={`${formId}-telefone`}>
+          Telefone / WhatsApp <span data-contact-required="whatsapp">*</span>
+        </label>
+        <input
+          autocomplete="tel"
+          class="w-full px-4 py-3 rounded-[10px] bg-surface-base border border-[rgba(185,178,255,0.55)] text-text-primary text-[14px] focus:border-brand-magenta transition-colors placeholder:text-text-muted"
+          id={`${formId}-telefone`}
+          name="telefone"
+          placeholder="(11) 90000-0000"
+          required
+          type="tel"
+        />
+      </div>
+    </div>
+
+
+
+    {(showEmpresa || showMensagem) && (
+      <details class="oc-guide-details">
+        <summary>Adicionar empresa ou contexto (opcional)</summary>
+        <div class="oc-guide-step">
+      {
+        showEmpresa && (
+          <div class="flex flex-col gap-1.5">
+            <label class="text-[12px] font-bold text-text-primary" for={`${formId}-empresa`}>
+              Empresa
+            </label>
+            <input
+              autocomplete="organization"
+              class="w-full px-4 py-3 rounded-[10px] bg-surface-base border border-[rgba(185,178,255,0.55)] text-text-primary text-[14px] focus:border-brand-magenta transition-colors placeholder:text-text-muted"
+              id={`${formId}-empresa`}
+              name="empresa"
+              placeholder="Nome da empresa"
+              type="text"
+            />
+          </div>
+        )
+      }
     {
       showMensagem && (
         <div class="flex flex-col gap-1.5">
@@ -174,6 +199,9 @@ const siteVersion = import.meta.env.PUBLIC_SITE_VERSION || '1.3.0';
         </div>
       )
     }
+        </div>
+      </details>
+    )}
 
     {
       isHomologMode && (
@@ -217,15 +245,19 @@ const siteVersion = import.meta.env.PUBLIC_SITE_VERSION || '1.3.0';
         <span class="material-symbols-outlined text-[19px]">arrow_forward</span>
       </button>
 
-      <a
+
+    </div>
+    </section>
+
+    <div class="oc-guide-direct">      <a
         aria-label={SITE_CONFIG.whatsapp.ariaLabel}
-        class="inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-[10px] bg-whatsapp hover:bg-whatsapp-hover text-[#08091C] font-bold text-[14px] transition-colors"
+        class="oc-guide-whatsapp"
         href={SITE_CONFIG.whatsapp.urlWithGreeting}
         rel="noopener noreferrer"
         target="_blank"
       >
         <WhatsAppIcon class="w-4 h-4" />
-        <span>WhatsApp</span>
+        <span>Prefiro falar direto pelo WhatsApp</span>
       </a>
     </div>
 
@@ -311,6 +343,120 @@ const siteVersion = import.meta.env.PUBLIC_SITE_VERSION || '1.3.0';
     }
   };
 
+
+  // Presentation only. The original form fields and server contract remain unchanged.
+  const enhanceGuidedForm = (htmlForm: HTMLFormElement): boolean => {
+    if (htmlForm.dataset.guidedForm !== 'true') return false;
+    const get = <T extends HTMLElement>(selector: string) => htmlForm.querySelector<T>(selector);
+    const first = get<HTMLElement>('[data-guide-step="1"]');
+    const second = get<HTMLElement>('[data-guide-step="2"]');
+    const priority = get<HTMLSelectElement>('[name="prioridade"]');
+    const native = get<HTMLElement>('[data-guide-priority-native]');
+    const options = get<HTMLElement>('[data-guide-options]');
+    const next = get<HTMLButtonElement>('[data-guide-next]');
+    const back = get<HTMLButtonElement>('[data-guide-back]');
+    const label = get<HTMLElement>('[data-guide-progress-label]');
+    const bar = get<HTMLElement>('[data-guide-progress-bar]');
+    const progress = get<HTMLElement>('[data-guide-progress]');
+    const selection = get<HTMLElement>('[data-guide-selection]');
+    const note = get<HTMLElement>('[data-guide-stage-note]');
+    const channel = get<HTMLSelectElement>('[name="preferredContactChannel"]');
+    const email = get<HTMLInputElement>('[name="email"]');
+    const phone = get<HTMLInputElement>('[name="telefone"]');
+    const emailWrap = get<HTMLElement>('[data-guide-contact="email"]');
+    const phoneWrap = get<HTMLElement>('[data-guide-contact="whatsapp"]');
+    if (!first || !second || !priority || !native || !options || !next || !back || !label || !bar || !progress || !selection || !note || !channel || !email || !phone || !emailWrap || !phoneWrap) return false;
+    let step = 1;
+    let previous = channel.value;
+    const cached = { email: '', whatsapp: '' };
+    const choices: HTMLButtonElement[] = [];
+    Array.from(priority.options).filter(o => o.value && !o.disabled).forEach(option => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'oc-guide-choice';
+      button.dataset.guideValue = option.value;
+      button.setAttribute('aria-pressed', 'false');
+      const text = document.createElement('span');
+      text.textContent = option.value === 'Diagnóstico Operacional Completo' ? 'Diagnóstico / ainda não sei por onde começar' : (option.textContent || '').trim();
+      const mark = document.createElement('span');
+      mark.textContent = '✓';
+      mark.setAttribute('aria-hidden', 'true');
+      mark.className = 'oc-guide-mark';
+      button.append(text, mark);
+      button.addEventListener('click', () => {
+        priority.value = option.value;
+        priority.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      options.append(button);
+      choices.push(button);
+    });
+    if (!choices.length) return false;
+    const syncPriority = () => {
+      const selected = choices.find(b => b.dataset.guideValue === priority.value);
+      choices.forEach(button => button.setAttribute('aria-pressed', String(button === selected)));
+      next.disabled = !selected;
+      selection.textContent = selected ? 'Interesse: ' + (selected.firstElementChild?.textContent || '') : '';
+      selection.hidden = !selected;
+    };
+    const syncChannel = () => {
+      const useEmail = channel.value === 'email';
+      if (previous !== channel.value) {
+        if (useEmail) { cached.whatsapp = phone.value; phone.value = ''; email.value = cached.email; }
+        else { cached.email = email.value; email.value = ''; phone.value = cached.whatsapp; }
+        previous = channel.value;
+      } else {
+        // A nonselected contact never goes to the backend, even if autofilled.
+        if (useEmail) { if (phone.value) cached.whatsapp = phone.value; phone.value = ''; }
+        else { if (email.value) cached.email = email.value; email.value = ''; }
+      }
+      emailWrap.hidden = !useEmail;
+      phoneWrap.hidden = useEmail;
+    };
+    const showStep = (n: number, focus: boolean) => {
+      step = n;
+      first.hidden = n !== 1;
+      second.hidden = n !== 2;
+      label.textContent = 'Etapa ' + n + ' de 2';
+      bar.style.width = n === 1 ? '50%' : '100%';
+      if (n === 2) {
+        syncChannel();
+        htmlForm.dispatchEvent(new Event('opticore:guided-contact-ready'));
+      }
+      if (focus) get<HTMLElement>('[data-guide-heading="' + n + '"]')?.focus();
+    };
+    priority.addEventListener('change', syncPriority);
+    channel.addEventListener('change', syncChannel);
+    next.addEventListener('click', () => {
+      syncPriority();
+      if (priority.value && !next.disabled) showStep(2, true);
+    });
+    back.addEventListener('click', () => {
+      if (!htmlForm.querySelector<HTMLButtonElement>('button[type="submit"]')?.disabled) {
+        showStep(1, true);
+      }
+    });
+    htmlForm.addEventListener('submit', event => {
+      if (step !== 2) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (priority.value && !next.disabled) showStep(2, true);
+        else choices[0]?.focus();
+      } else {
+        syncChannel();
+      }
+    }, true);
+    native.hidden = true;
+    options.hidden = false;
+    progress.hidden = false;
+    next.hidden = false;
+    back.hidden = false;
+    note.hidden = false;
+    syncPriority();
+    syncChannel();
+    showStep(1, false);
+    return true;
+  };
+
   forms.forEach((form) => {
     const htmlForm = form as HTMLFormElement;
     const webhookUrl = (htmlForm.dataset.webhookUrl || '').trim();
@@ -344,7 +490,8 @@ const siteVersion = import.meta.env.PUBLIC_SITE_VERSION || '1.3.0';
     let lastPayloadSig = '';
     let activeIdempotencyKey = '';
 
-    if (isHomologMode && turnstileSiteKey) {
+    const initializeTurnstile = () => {
+    if (isHomologMode && turnstileSiteKey && !turnstileWidgetId) {
       const container = htmlForm.querySelector('[data-turnstile-container]') as HTMLElement | null;
       if (container) {
         ensureTurnstileScript(() => {
@@ -366,6 +513,12 @@ const siteVersion = import.meta.env.PUBLIC_SITE_VERSION || '1.3.0';
           });
         });
       }
+    }
+    };
+    if (enhanceGuidedForm(htmlForm)) {
+      htmlForm.addEventListener('opticore:guided-contact-ready', initializeTurnstile, { once: true });
+    } else {
+      initializeTurnstile();
     }
 
     const setHidden = (name: string, value: string) => {
@@ -549,3 +702,32 @@ const siteVersion = import.meta.env.PUBLIC_SITE_VERSION || '1.3.0';
     });
   });
 </script>
+
+<style is:global>
+  form[data-guided-form] [hidden] { display: none !important; }
+  .oc-guide-step { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .oc-guide-progress { display: flex; flex-direction: column; gap: 7px; color: #d6d2ee; font-size: 12px; font-weight: 700; }
+  .oc-guide-progress-track { height: 4px; border-radius: 4px; background: #41415d; overflow: hidden; }
+  .oc-guide-progress-track span { display: block; height: 100%; width: 50%; background: #ea65ae; border-radius: 4px; }
+  form[data-guided-form] .oc-guide-title { color: #f8f7ff; font-size: clamp(20px, 4vw, 25px); font-weight: 800; line-height: 1.2; margin: 0; letter-spacing: -.025em; }
+  form[data-guided-form] .oc-guide-copy { font-size: 13px; line-height: 1.5; color: #ccc8df; margin: 0; }
+  .oc-guide-options { display: grid; grid-template-columns: 1fr; gap: 7px; }
+  .oc-guide-choice { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 46px; padding: 10px 12px; text-align: left; line-height: 1.3; font-weight: 650; font-size: 14px; border: 1px solid #77718d; border-radius: 8px; background: #141429; color: #f8f7ff; cursor: pointer; }
+  .oc-guide-choice:hover { border-color: #e591c9; }
+  .oc-guide-choice[aria-pressed="true"] { border-color: #ff8ccd; background: #42264b; }
+  .oc-guide-mark { opacity: 0; color: #ffc7e6; flex: none; }
+  .oc-guide-choice[aria-pressed="true"] .oc-guide-mark { opacity: 1; }
+  .oc-guide-next { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; border: 0; border-radius: 8px; color: #fff; font-weight: 800; cursor: pointer; padding: 12px; }
+  .oc-guide-next:disabled { background: #3f4057; color: #d2cfe3; cursor: not-allowed; }
+  .oc-guide-back { min-height: 44px; align-self: flex-start; text-align: left; text-decoration: underline; text-underline-offset: 3px; color: #e9c9e5; font-size: 12px; font-weight: 700; cursor: pointer; }
+  form[data-guided-form] .oc-guide-selection { padding: 9px 11px; background: #29213d; border-radius: 6px; border-left: 3px solid #ea65ae; color: #f8f7ff; font-size: 13px; line-height: 1.4; margin: 0; }
+  .oc-guide-details { border: 1px solid #5f5a75; border-radius: 8px; padding: 0 12px; min-width: 0; }
+  .oc-guide-details summary { min-height: 44px; display: list-item; padding: 12px 0; font-size: 13px; line-height: 1.5; color: #dedbf2; cursor: pointer; }
+  .oc-guide-details[open] { padding-bottom: 12px; }
+  .oc-guide-direct { display: flex; border-top: 1px solid #45425f; padding-top: 9px; }
+  .oc-guide-whatsapp { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #8ff2b5; font-size: 13px; font-weight: 700; line-height: 1.4; text-decoration: underline; text-underline-offset: 4px; }
+  @media(min-width: 680px) {
+    .oc-guide-options { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .oc-guide-choice:last-child { grid-column: 1 / -1; }
+  }
+</style>

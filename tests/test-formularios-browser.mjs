@@ -116,19 +116,42 @@ async function one(browser,base,device,variant) {
     eq(resp?.status(),200,'HTML status');
     await page.waitForFunction((sel)=> {
       const btn=document.querySelector(sel+' button[type=submit]');
-      return btn && !btn.disabled && Boolean(window.__testTurnstile);
+      return btn && !btn.disabled && document.querySelector(sel+' [data-guide-value]');
     },formSelector,{timeout:15000});
     ok(await page.locator(formSelector+' [name=serviceNoticeAcknowledged]').count()===1,'service notice rendered for integrated mode');
     ok(await page.locator(formSelector+' [name=marketingOptIn]').count()===1,'separate marketing consent');
     eq(await page.locator(formSelector).getAttribute('data-simulated-form'),'false','integrated-mode flag');
     eq(await page.locator(formSelector).getAttribute('data-webhook-url'),ENDPOINT,'dummy gateway');
 
+    const guide = page.locator(formSelector);
+    ok(await guide.locator('[data-guide-step="1"]').isVisible(),'first step visible');
+    eq(await guide.locator('[data-guide-step="2"]').isVisible(),false,'contact fields hidden initially');
+    eq(await guide.locator('[data-guide-next]').isDisabled(),true,'cannot continue without service');
+    eq(await guide.locator('[data-guide-value]').count(),7,'all existing service options retained');
+    const option=guide.locator('[data-guide-value="Diagnóstico Operacional Completo"]');
+    await option.click();
+    eq(await option.getAttribute('aria-pressed'),'true','chosen service indicated');
+    eq(requests.length,0,'selection never sends lead');
+    const screenshotDir=path.join(ROOT,'reports','formularios-browser-evidence');
+    await fs.mkdir(screenshotDir,{recursive:true});
+    await guide.screenshot({path:path.join(screenshotDir,device+'-'+variant.id+'-01-escolha.png')});
+    await guide.locator('[data-guide-next]').click();
+    await page.waitForFunction(()=>Boolean(window.__testTurnstile));
+    ok(await guide.locator('[data-guide-step="2"]').isVisible(),'second step visible');
+    eq(await guide.locator('[data-guide-step="1"]').isVisible(),false,'first step hidden');
+    eq(await guide.locator('[name=telefone]').isVisible(),true,'WhatsApp default field visible');
+    eq(await guide.locator('[name=email]').isVisible(),false,'secondary contact not initially shown');
+    eq(await guide.locator('details.oc-guide-details').getAttribute('open'),null,'optional details collapsed');
+    await guide.locator('[data-guide-back]').click();
+    eq(await option.getAttribute('aria-pressed'),'true','back preserves selection');
+    await guide.locator('[data-guide-next]').click();
+    await guide.screenshot({path:path.join(screenshotDir,device+'-'+variant.id+'-02-contato.png')});
     await checkNoRequest(/Preencha o nome/);
     await page.locator(formSelector+' [name=nome]').fill('Teste Sintetico Opticore');
-    await page.locator(formSelector+' [name=prioridade]').selectOption('Diagnóstico Operacional Completo');
     await page.locator(formSelector+' [name=preferredContactChannel]').selectOption('email');
     await page.locator(formSelector+' [name=email]').fill('teste@example.invalid');
-    await page.locator(formSelector+' [name=telefone]').fill('');
+    eq(await guide.locator('[name=telefone]').isVisible(),false,'phone hidden when email chosen');
+    eq(await guide.locator('[name=telefone]').inputValue(),'','unused contact empty');
     await checkNoRequest(/Confirme a ciência da Política de Privacidade/);
     await page.locator(formSelector+' [name=serviceNoticeAcknowledged]').check();
     await checkNoRequest(/Conclua a verificação antispam/);
@@ -141,6 +164,7 @@ async function one(browser,base,device,variant) {
     eq(first.last.payload.serviceNoticeAcknowledged,true,'service notice flagged');
     eq(first.last.payload.marketingOptIn,false,'marketing is opt-in');
     eq(first.last.payload.lead_source,variant.source,'correct lead source');
+    eq(first.last.payload.prioridade,'Diagnóstico Operacional Completo','unchanged backend priority enum');
     eq(first.last.payload.page_path,variant.path,'correct page path');
     ok(/^[0-9a-f-]{36}$/i.test(first.last.key),'idempotency key');
     ok(!JSON.stringify(await page.evaluate(()=>window.dataLayer||[])).includes('teste@example.invalid'),'no PII exposed in analytics');
@@ -159,7 +183,8 @@ async function one(browser,base,device,variant) {
     await page.locator(formSelector+' [name=marketingOptIn]').check();
     await page.locator(formSelector+' [name=preferredContactChannel]').selectOption('whatsapp');
     eq(await page.locator(formSelector+' [name=marketingOptIn]').isChecked(),false,'marketing consent reset after channel change');
-    await page.locator(formSelector+' [name=email]').fill('');
+    eq(await guide.locator('[name=email]').isVisible(),false,'email hidden on switch to WhatsApp');
+    eq(await guide.locator('[name=email]').inputValue(),'','old contact excluded from submission');
     await page.locator(formSelector+' [name=telefone]').fill('11900000000');
     eq(await page.locator(formSelector+' [name=telefone]').getAttribute('required'),'', 'phone required on WhatsApp channel');
     const wa=await send({status:201,body:{ok:true,conversionConfirmed:true,leadId:randomUUID()}},/Solicitação recebida com sucesso.*Protocolo:/,'token-whatsapp');
@@ -170,6 +195,8 @@ async function one(browser,base,device,variant) {
     ok(wa.last.key!==afterConflict.last.key,'new content leads to new idempotency key');
 
     await send({status:503,body:{ok:false,error:'temporarily_unavailable'}},/Não foi possível confirmar o recebimento/,'token-503');
+    ok(await guide.locator('a[href*="wa.me/"]').isVisible(),'direct WhatsApp alternative retained');
+    eq(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1),true,'no horizontal overflow');
 
     eq(responses.length,0,'all planned responses consumed');
     eq(errors.length,0,'no uncaught browser JS errors');

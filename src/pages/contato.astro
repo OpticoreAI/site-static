@@ -415,6 +415,7 @@ const topics = [
         const topic = btn.getAttribute('data-select-topic');
         if (selectEl && topic) {
           selectEl.value = topicToPriority[topic] || 'Diagnóstico Operacional Completo';
+          selectEl.dispatchEvent(new Event('change', { bubbles: true }));
         }
         if (formSection) {
           formSection.scrollIntoView({ behavior: 'smooth' });
