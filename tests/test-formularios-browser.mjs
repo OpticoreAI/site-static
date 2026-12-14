@@ -141,6 +141,11 @@ async function one(browser,base,device,variant) {
     await page.waitForFunction(()=>Boolean(window.__testTurnstile));
     ok(await guide.locator('[data-guide-step="2"]').isVisible(),'second step visible');
     eq(await guide.locator('[data-guide-step="1"]').isVisible(),false,'first step hidden');
+    eq(await guide.locator('[data-guide-channel]').count(),2,'exactly two contact channels');
+    ok(await guide.locator('[data-guide-channel="email"]').isVisible(),'email choice visible');
+    ok(await guide.locator('[data-guide-channel="whatsapp"]').isVisible(),'WhatsApp choice visible');
+    eq(await guide.locator('[data-guide-channel="whatsapp"]').getAttribute('aria-pressed'),'true','WhatsApp selected');
+    eq(await guide.locator('[name=preferredContactChannel]').isVisible(),false,'native channel selector hidden after enhancement');
     eq(await guide.locator('[name=telefone]').isVisible(),true,'WhatsApp default field visible');
     eq(await guide.locator('[name=email]').isVisible(),false,'secondary contact not initially shown');
     eq(await guide.locator('details.oc-guide-details').getAttribute('open'),null,'optional details collapsed');
@@ -159,7 +164,11 @@ async function one(browser,base,device,variant) {
     await guide.screenshot({path:path.join(screenshotDir,device+'-'+variant.id+'-02-contato.png'),style:cropStyle});
     await checkNoRequest(/Preencha o nome/);
     await page.locator(formSelector+' [name=nome]').fill('Teste Sintetico Opticore');
-    await page.locator(formSelector+' [name=preferredContactChannel]').selectOption('email');
+    await guide.locator('[data-guide-channel="email"]').click();
+    eq(await guide.locator('[data-guide-channel="email"]').getAttribute('aria-pressed'),'true','email choice selected');
+    eq(await guide.locator('[data-guide-channel="whatsapp"]').getAttribute('aria-pressed'),'false','WhatsApp no longer selected');
+    eq(await guide.locator('[name=email]').isVisible(),true,'email field shown');
+    await guide.screenshot({path:path.join(screenshotDir,device+'-'+variant.id+'-02-email.png'),style:cropStyle});
     await page.locator(formSelector+' [name=email]').fill('teste@example.invalid');
     eq(await guide.locator('[name=telefone]').isVisible(),false,'phone hidden when email chosen');
     eq(await guide.locator('[name=telefone]').inputValue(),'','unused contact empty');
@@ -192,7 +201,8 @@ async function one(browser,base,device,variant) {
 
     // Check channel-dependent required fields and marketing revocation.
     await page.locator(formSelector+' [name=marketingOptIn]').check();
-    await page.locator(formSelector+' [name=preferredContactChannel]').selectOption('whatsapp');
+    await guide.locator('[data-guide-channel="whatsapp"]').click();
+    eq(await guide.locator('[data-guide-channel="whatsapp"]').getAttribute('aria-pressed'),'true','switched back to WhatsApp');
     eq(await page.locator(formSelector+' [name=marketingOptIn]').isChecked(),false,'marketing consent reset after channel change');
     eq(await guide.locator('[name=email]').isVisible(),false,'email hidden on switch to WhatsApp');
     eq(await guide.locator('[name=email]').inputValue(),'','old contact excluded from submission');

@@ -114,7 +114,7 @@ const siteVersion = import.meta.env.PUBLIC_SITE_VERSION || '1.3.0';
 
     </div>
 
-    <div class="flex flex-col gap-1.5">
+    <div class="flex flex-col gap-1.5" data-guide-channel-native>
       <label class="text-[12px] font-bold text-text-primary" for={`${formId}-preferredContactChannel`}>
         Como prefere receber nosso retorno? *
       </label>
@@ -127,6 +127,13 @@ const siteVersion = import.meta.env.PUBLIC_SITE_VERSION || '1.3.0';
         <option value="whatsapp" selected>WhatsApp</option>
         <option value="email">E-mail</option>
       </select>
+    </div>
+    <div data-guide-channel-options hidden class="oc-guide-channel-group">
+      <p id={`${formId}-channel-label`} class="text-[12px] font-bold text-text-primary">Como prefere receber nosso retorno? *</p>
+      <div role="group" aria-labelledby={`${formId}-channel-label`} class="oc-guide-channel-options">
+        <button type="button" class="oc-guide-choice" data-guide-channel="email" aria-pressed="false"><span>E-mail</span><span class="oc-guide-mark" aria-hidden="true">✓</span></button>
+        <button type="button" class="oc-guide-choice" data-guide-channel="whatsapp" aria-pressed="true"><span>WhatsApp</span><span class="oc-guide-mark" aria-hidden="true">✓</span></button>
+      </div>
     </div>
 
     <div class="grid grid-cols-1 gap-4">
@@ -366,6 +373,10 @@ const siteVersion = import.meta.env.PUBLIC_SITE_VERSION || '1.3.0';
     const emailWrap = get<HTMLElement>('[data-guide-contact="email"]');
     const phoneWrap = get<HTMLElement>('[data-guide-contact="whatsapp"]');
     if (!first || !second || !priority || !native || !options || !next || !back || !label || !bar || !progress || !selection || !note || !channel || !email || !phone || !emailWrap || !phoneWrap) return false;
+    const channelNative = get<HTMLElement>('[data-guide-channel-native]');
+    const channelOptions = get<HTMLElement>('[data-guide-channel-options]');
+    const channelButtons = Array.from(htmlForm.querySelectorAll<HTMLButtonElement>('[data-guide-channel]'));
+    if (!channelNative || !channelOptions || channelButtons.length !== 2) return false;
     let step = 1;
     let previous = channel.value;
     const cached = { email: '', whatsapp: '' };
@@ -411,6 +422,7 @@ const siteVersion = import.meta.env.PUBLIC_SITE_VERSION || '1.3.0';
       }
       emailWrap.hidden = !useEmail;
       phoneWrap.hidden = useEmail;
+      channelButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.guideChannel === channel.value)));
     };
     const showStep = (n: number, focus: boolean) => {
       step = n;
@@ -429,6 +441,13 @@ const siteVersion = import.meta.env.PUBLIC_SITE_VERSION || '1.3.0';
     };
     priority.addEventListener('change', syncPriority);
     channel.addEventListener('change', syncChannel);
+    channelButtons.forEach(button => button.addEventListener('click', () => {
+      if (button.dataset.guideChannel === channel.value) return;
+      channel.value = button.dataset.guideChannel || 'whatsapp';
+      channel.dispatchEvent(new Event('change', { bubbles: true }));
+    }));
+    channelNative.hidden = true;
+    channelOptions.hidden = false;
     next.addEventListener('click', () => {
       syncPriority();
       if (priority.value && !next.disabled) showStep(2, true);
@@ -720,6 +739,9 @@ const siteVersion = import.meta.env.PUBLIC_SITE_VERSION || '1.3.0';
   .oc-guide-choice { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 46px; padding: 10px 12px; text-align: left; line-height: 1.3; font-weight: 650; font-size: 14px; border: 1px solid #77718d; border-radius: 8px; background: #141429; color: #f8f7ff; cursor: pointer; }
   .oc-guide-choice:hover { border-color: #e591c9; }
   .oc-guide-choice[aria-pressed="true"] { border-color: #ff8ccd; background: #42264b; }
+  .oc-guide-channel-group { display: flex; flex-direction: column; gap: 6px; }
+  .oc-guide-channel-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .oc-guide-channel-options .oc-guide-choice { min-width: 0; gap: 4px; padding: 10px; }
   .oc-guide-mark { opacity: 0; color: #ffc7e6; flex: none; }
   .oc-guide-choice[aria-pressed="true"] .oc-guide-mark { opacity: 1; }
   .oc-guide-next { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; border: 0; border-radius: 8px; color: #fff; font-weight: 800; cursor: pointer; padding: 12px; }
