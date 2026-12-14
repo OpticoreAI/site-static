@@ -122,6 +122,7 @@ async function one(browser,base,device,variant) {
     ok(await page.locator(formSelector+' [name=marketingOptIn]').count()===1,'separate marketing consent');
     eq(await page.locator(formSelector).getAttribute('data-simulated-form'),'false','integrated-mode flag');
     eq(await page.locator(formSelector).getAttribute('data-webhook-url'),ENDPOINT,'dummy gateway');
+    eq(await page.locator(formSelector).getAttribute('data-privacy-version'),'2026-12-11','privacy version matches candidate policy and confirmed homologation server');
 
     const guide = page.locator(formSelector);
     ok(await guide.locator('[data-guide-step="1"]').isVisible(),'first step visible');
@@ -212,6 +213,7 @@ async function one(browser,base,device,variant) {
     const first=await send({status:201,body:{ok:true,conversionConfirmed:true,leadId}},/Solicitação recebida com sucesso.*Protocolo:/,'token-201');
     eq(requests.length,1,'one request');
     eq(first.last.payload.preferredContactChannel,'email','email channel');
+    eq(first.last.payload.privacyVersion,'2026-12-11','email payload uses aligned privacy version');
     eq(first.last.payload.email,'teste@example.invalid','email address');
     eq(first.last.payload.telefone,'','phone optional');
     eq(first.last.payload.serviceNoticeAcknowledged,true,'service notice flagged');
@@ -243,6 +245,7 @@ async function one(browser,base,device,variant) {
     eq(await page.locator(formSelector+' [name=telefone]').getAttribute('required'),'', 'phone required on WhatsApp channel');
     const wa=await send({status:201,body:{ok:true,conversionConfirmed:true,leadId:randomUUID()}},/Solicitação recebida com sucesso.*Protocolo:/,'token-whatsapp');
     eq(wa.last.payload.preferredContactChannel,'whatsapp','WhatsApp channel');
+    eq(wa.last.payload.privacyVersion,'2026-12-11','WhatsApp payload uses aligned privacy version');
     eq(wa.last.payload.email,'','email optional on WhatsApp');
     eq(wa.last.payload.telefone,'11900000000','phone sent');
     eq(wa.last.payload.marketingOptIn,false,'marketing reset sent false');
