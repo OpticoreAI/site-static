@@ -428,19 +428,35 @@ async function run() {
         await fPage.click('#cookie-modal-necessary-only');
       }
       await fPage.reload({waitUntil:'domcontentloaded'});
-      // Submit empty -> error validation
+      const advanceToStep2 = async () => {
+        const firstChoice = fPage.locator(`#${target.formId} [data-guide-options] .oc-guide-choice`).first();
+        if (await firstChoice.isVisible()) {
+          await firstChoice.click();
+          await fPage.click(`#${target.formId} [data-guide-next]`);
+        }
+      };
+      const fillValidGuidedForm = async () => {
+        await advanceToStep2();
+        await fPage.fill(`#${target.formId} [name="nome"]`, 'Teste Validacao Local');
+        await fPage.fill(`#${target.formId} [name="telefone"]`, '(11) 99999-0000');
+        const detailsSummary = fPage.locator(`#${target.formId} .oc-guide-details > summary`);
+        if (await detailsSummary.count()) {
+          const isOpen = await fPage.locator(`#${target.formId} .oc-guide-details`).evaluate((el) => el.hasAttribute('open'));
+          if (!isOpen) await detailsSummary.click();
+        }
+        const hasEmpresa = await fPage.locator(`#${target.formId} [name="empresa"]`).count();
+        if (hasEmpresa) await fPage.fill(`#${target.formId} [name="empresa"]`, 'Empresa Exemplo Ltda');
+        const hasMsg = await fPage.locator(`#${target.formId} [name="mensagem"]`).count();
+        if (hasMsg) await fPage.fill(`#${target.formId} [name="mensagem"]`, 'Teste controlado em simulacao local.');
+      };
+
+      // Submit empty on step 2 -> error validation
+      await advanceToStep2();
       await fPage.click(`#${target.formId} button[type="submit"]`);
       const errorMsg = (await fPage.textContent(`#${target.formId} [data-form-feedback]`))?.trim() || '';
 
       // Fill valid fields
-      await fPage.fill(`#${target.formId} [name="nome"]`, 'Teste Validacao Local');
-      const hasEmpresa = await fPage.locator(`#${target.formId} [name="empresa"]`).count();
-      if (hasEmpresa) await fPage.fill(`#${target.formId} [name="empresa"]`, 'Empresa Exemplo Ltda');
-      await fPage.fill(`#${target.formId} [name="email"]`, 'teste@opticoreai.com.br');
-      await fPage.fill(`#${target.formId} [name="telefone"]`, '(11) 99999-0000');
-      await fPage.selectOption(`#${target.formId} [name="prioridade"]`, { index: 1 });
-      const hasMsg = await fPage.locator(`#${target.formId} [name="mensagem"]`).count();
-      if (hasMsg) await fPage.fill(`#${target.formId} [name="mensagem"]`, 'Teste controlado em simulacao local.');
+      await fillValidGuidedForm();
       await fPage.click(`#${target.formId} button[type="submit"]`);
 
       const refusedSuccessMsg = (await fPage.textContent(`#${target.formId} [data-form-feedback]`))?.trim() || '';
@@ -448,14 +464,16 @@ async function run() {
       await fPage.locator('[data-open-cookie-preferences]').click();
       await fPage.click('#cookie-modal-accept-all');
       await fPage.reload({waitUntil:'domcontentloaded'});
-      await fPage.fill(`#${target.formId} [name="nome"]`, 'Teste Validacao Local');
-      if (hasEmpresa) await fPage.fill(`#${target.formId} [name="empresa"]`, 'Empresa Exemplo Ltda');
-      await fPage.fill(`#${target.formId} [name="email"]`, 'teste@opticoreai.com.br');
-      await fPage.fill(`#${target.formId} [name="telefone"]`, '(11) 99999-0000');
-      await fPage.selectOption(`#${target.formId} [name="prioridade"]`, {index:1});
-      if (hasMsg) await fPage.fill(`#${target.formId} [name="mensagem"]`, 'Teste controlado em simulacao local.');
+      await fillValidGuidedForm();
       await fPage.click(`#${target.formId} button[type="submit"]`);
       const successMsg = (await fPage.textContent(`#${target.formId} [data-form-feedback]`))?.trim() || '';
+
+      // Also validate email channel with synthetic address to ensure no email PII leaks to analytics
+      await fPage.click(`#${target.formId} [data-guide-channel="email"]`);
+      await fPage.fill(`#${target.formId} [name="email"]`, 'teste@opticoreai.com.br');
+      await fPage.click(`#${target.formId} button[type="submit"]`);
+      const emailSuccessMsg = (await fPage.textContent(`#${target.formId} [data-form-feedback]`))?.trim() || '';
+
       const eventAudit = await fPage.evaluate(() => {
         const events = window.__opticoreEvents || [];
         const serialized = JSON.stringify(events);
@@ -464,20 +482,23 @@ async function run() {
           page_path: document.querySelector('input[name="page_path"]')?.getAttribute('value') || '',
           utm_source: document.querySelector('input[name="utm_source"]')?.getAttribute('value') || '',
         };
+        const submitEvents = events.filter(
+          (e) =>
+            e.event === 'lead_form_submit' &&
+            e.simulated === true &&
+            e.is_production_conversion === false &&
+            e.utm_source === 'qa_local'
+        );
         return {
           eventNames: events.map((e) => e.event),
           hasStart: events.some((e) => e.event === 'lead_form_start' && e.is_production_conversion === false),
-          hasSubmit: events.some(
-            (e) =>
-              e.event === 'lead_form_submit' &&
-              e.simulated === true &&
-              e.is_production_conversion === false &&
-              e.utm_source === 'qa_local'
-          ),
+          hasSubmit: submitEvents.length >= 2,
+          submitCount: submitEvents.length,
           leaksPii:
             serialized.includes('Teste Validacao Local') ||
             serialized.includes('teste@opticoreai.com.br') ||
-            serialized.includes('99999-0000'),
+            serialized.includes('99999-0000') ||
+            serialized.includes('Empresa Exemplo Ltda'),
           hiddenValues,
         };
       });
@@ -500,6 +521,7 @@ async function run() {
         refusedSuccessMsg.includes('Validação concluída em ambiente local simulado') &&
         refusedEvents === 0 &&
         successMsg.includes('Validação concluída em ambiente local simulado') &&
+        emailSuccessMsg.includes('Validação concluída em ambiente local simulado') &&
         eventAudit.hasStart &&
         eventAudit.hasSubmit &&
         !eventAudit.leaksPii &&

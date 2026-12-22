@@ -2,7 +2,6 @@
 import { SITE_CONFIG } from '../config/site';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import '../styles/global.css';
 
@@ -90,7 +89,6 @@ const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${SITE_CONFIG.siteUrl
     </main>
 
     <Footer />
-    <WhatsAppFloat />
     <CookieConsent />
     <script>
       const recordLocalEvent = (payload: Record<string, unknown>) => {

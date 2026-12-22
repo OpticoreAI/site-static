@@ -12,6 +12,39 @@ Este conjunto de arquivos prepara **somente a homologação** do site institucio
 - Porta interna do container: `8080`; protocolo HTTP
 - Destino: **novo serviço App exclusivo de homologação** em um projeto existente do EasyPanel ou em projeto exclusivo, se houver capacidade. Não reutilizar o serviço do Portal nem o serviço da produção.
 
+## M3 — Correções isoladas preparadas em 21/12/2026
+
+Reutilizar os dois blocos abaixo do [Nginx candidato](nginx.conf). O SHA-256 da configuração coincide com o manifesto A1 de 16/12. O [ensaio anterior](../../reports/relatorio-bancada-recuperacao-m3-a1-2026-12-16.md#m3--nginx-http-e-proteção-da-origem) cobre a configuração da prévia. Para uma janela futura, preparar dois diffs independentes contra o snapshot do vhost institucional efetivo. A configuração completa deste diretório é de homologação.
+
+### 1. Cabeçalhos de segurança
+
+No nível `server` do Nginx institucional, incorporar as três diretivas dos controles já validados. Verificar `add_header` nos níveis subordinados e a resposta pública para evitar perdas por herança ou duplicidade com Traefik e Cloudflare. Na prévia, conservar `X-Robots-Tag` e `Cache-Control` existentes. CSP, Permissions-Policy e HSTS têm aprovações próprias.
+
+```nginx
+add_header X-Content-Type-Options "nosniff" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+add_header X-Frame-Options "SAMEORIGIN" always;
+```
+
+**Aceite para a futura janela** — Os três valores aparecem uma vez em respostas institucionais representativas `200`, `3xx` do Site e `404`. O Portal continua sob seus roteadores prioritários e com sua própria política. Se houver sobreposição ou conflito no vhost efetivo, resolver a propriedade das rotas antes de aplicar. **Rollback** — Restaurar somente as linhas de cabeçalhos anteriores e verificar o escopo afetado.
+
+### 2. Alias da Home
+
+Integrar a regra exata do candidato ao vhost institucional com o mesmo `root` efetivo. Se já existirem blocos exatos, reconciliar suas diretivas no diff. Servir a Home diretamente evita que a resolução interna de `index.html` entre no redirecionamento do alias.
+
+```nginx
+location = / {
+    try_files /index.html =404;
+}
+
+location = /index.html {
+    absolute_redirect off;
+    return 301 /$is_args$args;
+}
+```
+
+**Aceite para a futura janela** — Nos dois hostnames e esquemas de entrada, confirmar que a regra existente de host canônico e HTTPS, combinada com o `Location` relativo, termina em `https://www.opticoreai.com.br/` com query preservada e sem loop. Se o destino efetivo não satisfizer esse contrato, preparar uma variante com endereço canônico explícito e ensaiar essa diferença antes da aprovação. Conferir `GET` e `HEAD` na Home e no alias, `404` real em URL inexistente e o caminho ACME separado. **Rollback** — Restaurar os blocos exatos anteriores e a resolução original da Home. A expiração de um `301` já armazenado pelo cliente pode depender do cache.
+
 ## Criar o serviço no EasyPanel
 
 1. Abrir o projeto apropriado na VPS Hetzner e escolher **New Service → App**, nome sugerido `site-astro-hml`.

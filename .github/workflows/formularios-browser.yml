@@ -4,15 +4,6 @@ on:
   push:
     branches:
       - experimento/formulario-guiado-20261214
-    paths:
-      - tests/test-formularios-browser.mjs
-      - .github/workflows/formularios-browser.yml
-      - src/components/ContactForm.astro
-      - src/components/WhatsAppFloat.astro
-      - src/pages/contato.astro
-      - .github/workflows/formularios-browser.yml
-      - package.json
-      - package-lock.json
   workflow_dispatch:
 
 permissions:

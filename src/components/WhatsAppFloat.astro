@@ -3,17 +3,23 @@ import { SITE_CONFIG } from '../config/site';
 import WhatsAppIcon from './WhatsAppIcon.astro';
 ---
 
-<div data-whatsapp-float class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 [padding-bottom:env(safe-area-inset-bottom)] [padding-right:env(safe-area-inset-right)]">
+<div
+  data-whatsapp-float
+  class="relative px-[18px] py-4 bg-surface-base border-t border-border-line/40 xl:fixed xl:bottom-6 xl:right-6 xl:z-40 xl:p-0 xl:bg-transparent xl:border-0 xl:[padding-bottom:env(safe-area-inset-bottom)] xl:[padding-right:env(safe-area-inset-right)]"
+>
   <a
     aria-label={SITE_CONFIG.whatsapp.ariaLabel}
-    class="w-14 h-14 rounded-full bg-whatsapp hover:bg-whatsapp-hover flex items-center justify-center text-[#082e1a] shadow-[0_10px_24px_rgba(0,0,0,0.32)] hover:shadow-[0_15px_30px_rgba(37,211,102,0.4)] hover:-translate-y-1 transition-all duration-200"
+    class="w-full min-h-[48px] px-5 py-3 rounded-[10px] gap-2.5 xl:w-14 xl:h-14 xl:min-h-0 xl:p-0 xl:rounded-full xl:gap-0 bg-whatsapp hover:bg-whatsapp-hover flex items-center justify-center text-[#082e1a] shadow-[0_10px_24px_rgba(0,0,0,0.32)] hover:shadow-[0_15px_30px_rgba(37,211,102,0.4)] hover:-translate-y-0.5 xl:hover:-translate-y-1 transition-all duration-200"
     data-track="whatsapp_float_click"
     href={SITE_CONFIG.whatsapp.urlWithGreeting}
     rel="noopener noreferrer"
     target="_blank"
     title={`WhatsApp oficial: ${SITE_CONFIG.whatsapp.display}`}
   >
-    <WhatsAppIcon class="w-7 h-7" />
+    <WhatsAppIcon class="w-5 h-5 xl:w-7 xl:h-7 shrink-0" />
+    <span class="xl:hidden text-[14px] font-extrabold leading-tight">
+      {SITE_CONFIG.whatsapp.ctaLabel}
+    </span>
   </a>
 </div>
 
@@ -34,12 +40,51 @@ import WhatsAppIcon from './WhatsAppIcon.astro';
     });
     forms.forEach(form => observer.observe(form));
   }
+  if (shortcut) {
+    const primaryLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[href*="wa.me/"]'))
+      .filter(link => !shortcut.contains(link));
+
+    const overlaps = (a: DOMRect, b: DOMRect) =>
+      a.width > 0 && a.height > 0 && b.width > 0 && b.height > 0 &&
+      a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+
+    const syncPrimaryOverlap = () => {
+      if (window.innerWidth >= 1280) {
+        shortcut.dataset.primaryOverlap = 'false';
+        shortcut.removeAttribute('aria-hidden');
+        return;
+      }
+      const floatRect = shortcut.getBoundingClientRect();
+      const hasConflict = primaryLinks.some(link => {
+        const rect = link.getBoundingClientRect();
+        const inViewport = rect.bottom > 0 && rect.top < window.innerHeight && rect.width > 0 && rect.height > 0;
+        return inViewport && overlaps(floatRect, rect);
+      });
+      shortcut.dataset.primaryOverlap = String(hasConflict);
+      if (hasConflict) shortcut.setAttribute('aria-hidden', 'true');
+      else shortcut.removeAttribute('aria-hidden');
+    };
+
+    const scheduleSync = () => window.requestAnimationFrame(syncPrimaryOverlap);
+    scheduleSync();
+    window.addEventListener('scroll', scheduleSync, { passive: true });
+    window.addEventListener('resize', scheduleSync, { passive: true });
+    new MutationObserver(scheduleSync).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-cookie-banner-open', 'style'],
+    });
+  }
 </script>
 
 <style>
-  @media (max-width: 767px) {
+  @media (max-width: 1279px) {
     [data-whatsapp-float][data-form-in-view="true"]:not(:focus-within) {
       display: none;
+    }
+    [data-whatsapp-float][data-primary-overlap="true"]:not(:focus-within) {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
     }
   }
 </style>

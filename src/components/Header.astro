@@ -16,7 +16,7 @@ function isActive(href: string, current: string): boolean {
 ---
 
 <header class="fixed top-0 left-0 right-0 z-50 bg-surface-base/90 backdrop-blur-xl border-b border-border-line/60 shadow-[0_1px_12px_rgba(0,0,0,0.28)]">
-  <div class="h-[76px] md:h-20 max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-16 flex items-center justify-between gap-4">
+  <div class="h-[76px] md:h-20 max-w-[1312px] mx-auto px-[18px] md:px-7 lg:px-8 xl:px-16 flex items-center justify-between gap-4">
     <a
       aria-label="Opticore AI — Página inicial"
       class="flex items-center gap-3 shrink-0 rounded-lg py-1"
@@ -34,7 +34,7 @@ function isActive(href: string, current: string): boolean {
       </span>
     </a>
 
-    <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-8">
+    <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-5 xl:gap-8">
       {
         MAIN_NAV.map((item) => {
           const active = isActive(item.href, currentPath);

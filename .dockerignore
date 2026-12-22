@@ -6,10 +6,12 @@ node_modules
 dist
 reports
 evidencias
+homologacao
 *.log
 *.zip
 *.tar
 *.tar.gz
+!deploy/production/releases/opticoreai-site-1.3.0-definitivo-20261221-r5.tar.gz
 *.7z
 .DS_Store
 docs

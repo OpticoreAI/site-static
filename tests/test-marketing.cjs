@@ -9,14 +9,16 @@ const leadId = '00000000-0000-4000-8000-000000000001';
 async function checkForm(id) {
   const elem = (value='') => ({ value, checked:false, required:false, disabled:true, textContent:'', addEventListener(n,fn){this["on"+n]=fn;}, removeAttribute(){this.disabled=false;} });
   const fields = Object.fromEntries(['nome','empresa','email','telefone','prioridade','mensagem','website_hp','serviceNoticeAcknowledged','marketingOptIn','preferredContactChannel','lead_source','page_path','utm_source','utm_medium','utm_campaign'].map(k => [k,elem()]));
-  fields.nome.value='Teste sintetico'; fields.email.value='teste@example.invalid'; fields.prioridade.value='Diagnostico'; fields.preferredContactChannel.value='email';
+  fields.nome.value='Teste sintetico'; fields.email.value='teste@example.invalid'; fields.prioridade.value='Diagnóstico Operacional Completo'; fields.preferredContactChannel.value='email';
+  fields.prioridade.options = [{ value: fields.prioridade.value, disabled: false }];
   const submit=elem(), feedback=elem(), widget=elem(), emailLabel=elem(), phoneLabel=elem();
   const callbacks={};
   let consent=false, opts, nextResponse={status:503,body:{ok:false}}, requests=[];
   const form={id,dataset:{webhookUrl:'https://example.invalid/mock',turnstileSitekey:'mock',privacyVersion:'2026-08-27',leadSource:'test'},querySelector(s){ if(s==='[data-form-feedback]')return feedback;if(s==='[data-turnstile-container]')return widget;if(s.startsWith('button'))return submit;if(s==='[data-contact-required="email"]')return emailLabel;if(s==='[data-contact-required="whatsapp"]')return phoneLabel;const n=s.match(/name="([^"]+)"/);return n?fields[n[1]]||null:null;},addEventListener(n,f){callbacks[n]=f;}};
   const win={location:{search:'?utm_source=mock_campaign',pathname:'/test'},__opticoreConsent:{hasConsent:()=>consent},turnstile:{render(el,o){opts=o;return 'mock-widget';},reset(){}}};
   const sandbox={window:win,document:{querySelectorAll:()=>[form]},URLSearchParams,crypto:{randomUUID},fetch:async(url,req)=>{assert.equal(url,'https://example.invalid/mock');requests.push({key:req.headers['Idempotency-Key'],payload:JSON.parse(req.body)});return {status:nextResponse.status,ok:nextResponse.status>=200&&nextResponse.status<300,json:async()=>nextResponse.body};}};
-  script.runInNewContext(sandbox);
+  Object.assign(win, { setTimeout, clearTimeout });
+  script.runInNewContext({ ...sandbox, AbortController });
   const send=async()=>callbacks.submit({preventDefault(){},currentTarget:form});
   callbacks.focusin(); assert.equal(win.dataLayer,undefined);
   opts.callback('test-token'); await send(); assert.equal(requests.length,0,'unchecked notice');

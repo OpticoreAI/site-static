@@ -44,7 +44,7 @@ const structuredData = [
           <h1 id="oc-hero-title">Automa&ccedil;&atilde;o para <em>trabalhar melhor.</em></h1>
           <p class="oc-lead">Criamos solu&ccedil;&otilde;es com IA para organizar atendimentos, conectar ferramentas e simplificar as tarefas da sua empresa.</p>
           <div class="oc-actions">
-            <a class="oc-btn oc-whatsapp" href={SITE_CONFIG.whatsapp.urlAutomacao} target="_blank" rel="noopener noreferrer"><WhatsAppIcon class="w-5 h-5" />Conversar pelo WhatsApp</a>
+            <a class="oc-btn oc-whatsapp" href={SITE_CONFIG.whatsapp.urlAutomacao} target="_blank" rel="noopener noreferrer"><WhatsAppIcon class="w-5 h-5" />{SITE_CONFIG.whatsapp.ctaLabel}</a>
             <a class="oc-text-link" href="#solucoes">Ver as solu&ccedil;&otilde;es <span aria-hidden="true">&rarr;</span></a>
           </div>
           <p class="oc-note">A primeira conversa serve para entender sua rotina e definir por onde come&ccedil;ar.</p>
@@ -64,7 +64,7 @@ const structuredData = [
         <div class="oc-heading"><div><p class="oc-eyebrow">O que entregamos</p><h2 id="oc-offers-title">O que voc&ecirc; quer<br />colocar para funcionar?</h2></div><p>Cada necessidade tem um caminho. Conhe&ccedil;a nossas solu&ccedil;&otilde;es e escolha por onde come&ccedil;ar.</p></div>
         <article class="oc-main-offer">
           <div><p class="oc-eyebrow">Servi&ccedil;o principal</p><h3>Automa&ccedil;&atilde;o personalizada</h3></div>
-          <div><p>Atendimento, pedidos e tarefas conectados &agrave; rotina da sua empresa. Definimos o que precisa ser automatizado e desenvolvemos a solu&ccedil;&atilde;o conforme o projeto.</p><a class="oc-inline-whatsapp" href={SITE_CONFIG.whatsapp.urlAutomacao} rel="noopener noreferrer" target="_blank"><WhatsAppIcon class="w-5 h-5" />Conversar sobre minha automa&ccedil;&atilde;o</a></div>
+          <div><p>Atendimento, pedidos e tarefas conectados &agrave; rotina da sua empresa. Definimos o que precisa ser automatizado e desenvolvemos a solu&ccedil;&atilde;o conforme o projeto.</p><a class="oc-inline-whatsapp" href={SITE_CONFIG.whatsapp.urlAutomacao} rel="noopener noreferrer" target="_blank"><WhatsAppIcon class="w-5 h-5" />Conversar sobre minha automa&ccedil;&atilde;o</a><a class="oc-sub-link" href="/automacao-processos-empresariais.html">Entender a automa&ccedil;&atilde;o de processos</a></div>
         </article>
         <div class="oc-offer-duo">
           <article><p class="oc-kicker">API oficial do WhatsApp</p><h3>Portal Opticore</h3><p>Conecte seu n&uacute;mero empresarial &agrave; API oficial do WhatsApp. Conhe&ccedil;a as op&ccedil;&otilde;es e siga as etapas de conex&atilde;o dispon&iacute;veis no Portal.</p><a class="oc-brand-link" href={SITE_CONFIG.portal.whatsappApiProductUrl} target="_blank" rel="noopener noreferrer" data-track="portal_product_click" data-product="api_oficial_whatsapp">Conhecer o Portal <span aria-hidden="true">&rarr;</span></a><a class="oc-sub-link" href="/api-oficial-whatsapp.html">Entender a API oficial</a></article>
@@ -91,7 +91,7 @@ const structuredData = [
 
     <section class="oc-contact" id="diagnostico" aria-labelledby="oc-contact-title">
       <div class="oc-wrap oc-contact-grid">
-        <div class="oc-contact-intro"><p class="oc-eyebrow">Vamos conversar</p><h2 id="oc-contact-title">Conte o que sua empresa precisa.</h2><p>Quer automatizar um processo, criar seu site ou tirar uma d&uacute;vida sobre o Portal? Envie seu pedido e escolha como prefere receber o retorno.</p><a class="oc-btn oc-whatsapp" href={SITE_CONFIG.whatsapp.urlWithGreeting} target="_blank" rel="noopener noreferrer"><WhatsAppIcon class="w-5 h-5" />Prefiro conversar pelo WhatsApp</a><p class="oc-phone">{SITE_CONFIG.whatsapp.display}</p></div>
+        <div class="oc-contact-intro"><p class="oc-eyebrow">Vamos conversar</p><h2 id="oc-contact-title">Conte o que sua empresa precisa.</h2><p>Quer automatizar um processo, criar seu site ou tirar uma d&uacute;vida sobre o Portal? Envie seu pedido e escolha como prefere receber o retorno.</p><a class="oc-btn oc-whatsapp" href={SITE_CONFIG.whatsapp.urlWithGreeting} target="_blank" rel="noopener noreferrer"><WhatsAppIcon class="w-5 h-5" />{SITE_CONFIG.whatsapp.ctaLabel}</a><p class="oc-phone">{SITE_CONFIG.whatsapp.display}</p></div>
         <div class="oc-contact-form"><ContactForm formId="form-home-diagnostico" submitLabel="Enviar meu pedido" leadSource="home_form" /></div>
       </div>
     </section>

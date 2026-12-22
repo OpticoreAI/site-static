@@ -35,7 +35,7 @@ export const SITE_CONFIG = {
     urlSites: 'https://wa.me/551151927579?text=' + encodeURIComponent('Olá! Quero conversar sobre a criação do meu site.'),
     urlPortal: 'https://wa.me/551151927579?text=' + encodeURIComponent('Olá! Quero conhecer o Portal Opticore e a conexão à API oficial do WhatsApp.'),
     ariaLabel: 'Falar com a Opticore AI pelo WhatsApp (11) 5192-7579',
-    ctaLabel: 'Fale pelo WhatsApp',
+    ctaLabel: 'Falar pelo WhatsApp',
   },
   portal: {
     clientAreaUrl: 'https://opticoreai.com.br/portal/cliente/',
@@ -133,5 +133,5 @@ export const COMMERCIAL_SOLUTIONS: SolutionCardItem[] = [
 
 export const LEGAL_LINKS: NavItem[] = [
   { label: 'Política de Privacidade', href: '/privacy.html' },
-  { label: 'Termos de Uso', href: '/terms.html' },
+  { label: 'Termos de Serviço', href: '/terms.html' },
 ];

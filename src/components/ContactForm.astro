@@ -42,6 +42,7 @@ const siteVersion = import.meta.env.PUBLIC_SITE_VERSION || '1.3.0';
     data-privacy-version={privacyVersion}
     data-site-version={siteVersion}
     data-webhook-url={webhookUrl}
+    data-whatsapp-display={SITE_CONFIG.whatsapp.display}
     id={formId}
     method="dialog"
     novalidate
@@ -234,7 +235,7 @@ const siteVersion = import.meta.env.PUBLIC_SITE_VERSION || '1.3.0';
     name="marketingOptIn"
     type="checkbox"
   />
-  <span>Desejo receber novidades, ofertas e informações sobre as soluções.</span>
+  <span>Desejo receber novidades, ofertas e informações sobre as soluções da Opticore AI pelo canal de contato escolhido.</span>
 </label>
           {turnstileSiteKey && <div class="pt-1" data-turnstile-container />}
         </div>
@@ -269,7 +270,7 @@ const siteVersion = import.meta.env.PUBLIC_SITE_VERSION || '1.3.0';
     </div>
 
     <noscript>
-      <div class="p-3.5 rounded-lg text-[13px] border border-brand-magenta/50 bg-surface-panel text-text-primary">
+      <div class="p-3.5 rounded-[10px] text-[13px] border border-brand-magenta/50 bg-surface-panel text-text-primary">
         Este formulário exige JavaScript para validação e proteção antispam. Para evitar o envio acidental ou falar agora com nossa equipe, utilize o WhatsApp oficial {SITE_CONFIG.whatsapp.display}.
       </div>
     </noscript>
@@ -324,30 +325,33 @@ const siteVersion = import.meta.env.PUBLIC_SITE_VERSION || '1.3.0';
       .slice(0, 64);
 
   const forms = document.querySelectorAll('form[data-lead-source]');
-  let turnstileLoaded = false;
+  interface Turnstile {
+    render: (element: HTMLElement, options: Record<string, unknown>) => string | undefined;
+    reset: (widgetId: string) => void;
+  }
+  const turnstileWindow = window as Window & { turnstile?: Turnstile };
+  let turnstileLoad: Promise<Turnstile> | undefined;
 
-  const ensureTurnstileScript = (onReady: () => void) => {
-    const win = window as unknown as { turnstile?: { render: (el: HTMLElement, opts: Record<string, unknown>) => string; reset: (id?: string) => void } };
-    if (win.turnstile) {
-      onReady();
-      return;
-    }
-    if (!turnstileLoaded) {
-      turnstileLoaded = true;
-      const s = document.createElement('script');
-      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-      s.async = true;
-      s.defer = true;
-      s.onload = () => onReady();
-      document.head.appendChild(s);
-    } else {
-      const iv = window.setInterval(() => {
-        if (win.turnstile) {
-          window.clearInterval(iv);
-          onReady();
-        }
-      }, 150);
-    }
+  const loadTurnstile = () => {
+    if (turnstileWindow.turnstile) return Promise.resolve(turnstileWindow.turnstile);
+    turnstileLoad ??= new Promise<Turnstile>((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.async = true;
+      const fail = () => {
+        script.remove();
+        reject(new Error('Turnstile unavailable'));
+      };
+      script.onerror = fail;
+      script.onload = () => {
+        if (turnstileWindow.turnstile) resolve(turnstileWindow.turnstile);
+        else fail();
+      };
+      document.head.appendChild(script);
+    }).finally(() => {
+      turnstileLoad = undefined;
+    });
+    return turnstileLoad;
   };
 
 
@@ -489,6 +493,10 @@ const siteVersion = import.meta.env.PUBLIC_SITE_VERSION || '1.3.0';
     const channelEl = htmlForm.querySelector('[name="preferredContactChannel"]') as HTMLSelectElement | null;
     const emailEl = htmlForm.querySelector('[name="email"]') as HTMLInputElement | null;
     const phoneEl = htmlForm.querySelector('[name="telefone"]') as HTMLInputElement | null;
+    const priorityEl = htmlForm.querySelector<HTMLSelectElement>('[name="prioridade"]');
+    const allowedPriorities = new Set(
+      Array.from(priorityEl?.options ?? []).filter(option => !option.disabled && option.value).map(option => option.value)
+    );
     const updateContactRequirements = () => {
       const emailRequired = channelEl?.value === 'email';
       if (emailEl) emailEl.required = emailRequired;
@@ -505,40 +513,86 @@ const siteVersion = import.meta.env.PUBLIC_SITE_VERSION || '1.3.0';
 });
     updateContactRequirements();
     const privacyVersion = htmlForm.dataset.privacyVersion || '';
+    const feedback = htmlForm.querySelector<HTMLElement>('[data-form-feedback]');
     let sending = false;
 
     let turnstileToken = '';
-    let turnstileWidgetId: string | null = null;
+    let turnstileWidgetId: string | undefined;
+    let turnstileNeedsReset = false;
+    let turnstileMessage = '';
     let lastPayloadSig = '';
     let activeIdempotencyKey = '';
+    const confirmedLeadIds = new Set<string>();
 
-    const initializeTurnstile = () => {
-    if (isHomologMode && turnstileSiteKey && !turnstileWidgetId) {
-      const container = htmlForm.querySelector('[data-turnstile-container]') as HTMLElement | null;
-      if (container) {
-        ensureTurnstileScript(() => {
-          const win = window as unknown as { turnstile?: { render: (el: HTMLElement, opts: Record<string, unknown>) => string } };
-          if (!win.turnstile || turnstileWidgetId) return;
-          turnstileWidgetId = win.turnstile.render(container, {
-            sitekey: turnstileSiteKey,
-            action: 'site_lead_submit',
-            theme: 'dark',
-            callback: (tok: string) => {
-              turnstileToken = tok;
-            },
-            'expired-callback': () => {
-              turnstileToken = '';
-            },
-            'error-callback': () => {
-              turnstileToken = '';
-            },
-          });
-        });
+    const showTurnstileMessage = (message: string) => {
+      turnstileMessage = message;
+      if (!feedback || sending) return;
+      feedback.className = 'p-3.5 rounded-lg text-[13px] border border-error/50 bg-error-container/30 text-error';
+      feedback.textContent = message;
+    };
+
+    const clearTurnstileMessage = () => {
+      if (feedback && turnstileMessage && feedback.textContent === turnstileMessage) {
+        feedback.textContent = '';
+        feedback.classList.add('hidden');
       }
-    }
+      turnstileMessage = '';
+    };
+
+    const turnstileUnavailable = 'Não foi possível carregar a verificação antispam. Tente novamente ou fale com a Opticore pelo WhatsApp.';
+    const resetTurnstile = () => {
+      turnstileToken = '';
+      if (turnstileWidgetId === undefined) return;
+      try {
+        if (!turnstileWindow.turnstile) {
+          turnstileNeedsReset = true;
+          return;
+        }
+        turnstileNeedsReset = false;
+        turnstileWindow.turnstile.reset(turnstileWidgetId);
+      } catch {
+        turnstileNeedsReset = true;
+      }
+    };
+
+    const initializeTurnstile = async () => {
+      if (!isHomologMode || !turnstileSiteKey || turnstileWidgetId !== undefined) return;
+      const container = htmlForm.querySelector<HTMLElement>('[data-turnstile-container]');
+      if (!container) return;
+      try {
+        const turnstile = turnstileWindow.turnstile ?? await loadTurnstile();
+        if (turnstileWidgetId !== undefined) return;
+        turnstileWidgetId = turnstile.render(container, {
+          sitekey: turnstileSiteKey,
+          action: 'site_lead_submit',
+          theme: 'dark',
+          retry: 'never',
+          'refresh-expired': 'manual',
+          callback: (token: string) => {
+            turnstileToken = token;
+            turnstileNeedsReset = false;
+            clearTurnstileMessage();
+          },
+          'expired-callback': () => {
+            turnstileToken = '';
+            turnstileNeedsReset = true;
+            showTurnstileMessage('A verificação antispam expirou. Tente enviar novamente para renovar a verificação.');
+          },
+          'error-callback': () => {
+            turnstileToken = '';
+            turnstileNeedsReset = true;
+            showTurnstileMessage('A verificação antispam falhou. Tente enviar novamente para refazer a verificação ou use o WhatsApp.');
+            return true;
+          },
+        });
+        if (turnstileWidgetId === undefined) showTurnstileMessage(turnstileUnavailable);
+        else if (turnstileMessage === turnstileUnavailable) clearTurnstileMessage();
+      } catch {
+        showTurnstileMessage(turnstileUnavailable);
+      }
     };
     if (enhanceGuidedForm(htmlForm)) {
-      htmlForm.addEventListener('opticore:guided-contact-ready', initializeTurnstile, { once: true });
+      htmlForm.addEventListener('opticore:guided-contact-ready', initializeTurnstile);
     } else {
       initializeTurnstile();
     }
@@ -584,27 +638,39 @@ const siteVersion = import.meta.env.PUBLIC_SITE_VERSION || '1.3.0';
     htmlForm.addEventListener('submit', async (event) => {
       event.preventDefault();
       const targetForm = event.currentTarget as HTMLFormElement;
-      const feedback = targetForm.querySelector('[data-form-feedback]') as HTMLElement | null;
       if (!feedback || sending) return;
 
       const nome = (targetForm.querySelector('[name="nome"]') as HTMLInputElement | null)?.value.trim() || '';
       const empresa = (targetForm.querySelector('[name="empresa"]') as HTMLInputElement | null)?.value.trim() || '';
       const email = (targetForm.querySelector('[name="email"]') as HTMLInputElement | null)?.value.trim() || '';
       const telefone = (targetForm.querySelector('[name="telefone"]') as HTMLInputElement | null)?.value.trim() || '';
-      const prioridade = (targetForm.querySelector('[name="prioridade"]') as HTMLSelectElement | null)?.value.trim() || '';
+      const prioridade = priorityEl?.value.trim() || '';
       const mensagem = (targetForm.querySelector('[name="mensagem"]') as HTMLTextAreaElement | null)?.value.trim() || '';
       const websiteHp = (targetForm.querySelector('[name="website_hp"]') as HTMLInputElement | null)?.value || '';
       const serviceNoticeEl = targetForm.querySelector('[name="serviceNoticeAcknowledged"]') as HTMLInputElement | null;
       const preferredContactChannel = channelEl?.value || '';
+      const lengthError = [
+        { value: nome, max: 120, label: 'Nome' },
+        { value: empresa, max: 120, label: 'Empresa' },
+        { value: email, max: 160, label: 'E-mail' },
+        { value: telefone, max: 32, label: 'Telefone' },
+        { value: mensagem, max: 1200, label: 'Mensagem' },
+      ].find(({ value, max }) => value.length > max);
+      if (lengthError) {
+        feedback.className = 'p-3.5 rounded-[10px] text-[13px] border border-error/50 bg-error-container/30 text-error';
+        feedback.textContent = `${lengthError.label} deve ter até ${lengthError.max} caracteres. Ajuste o campo para continuar.`;
+        return;
+      }
+
       const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
       const phoneValid = telefone.replace(/\D/g, '').length >= 8;
       const primaryContactOk =
         (preferredContactChannel === 'email' && emailValid) ||
         (preferredContactChannel === 'whatsapp' && phoneValid);
 
-      if (nome.length < 2 || !primaryContactOk || (email && !emailValid) || (telefone && !phoneValid) || !prioridade) {
-        feedback.className = 'p-3.5 rounded-lg text-[13px] border border-error/50 bg-error-container/30 text-error';
-        feedback.textContent = 'Preencha o nome, a área prioritária e um contato válido para o canal escolhido. Confira também o contato opcional, se informado.';
+      if (nome.length < 2 || !primaryContactOk || (email && !emailValid) || (telefone && !phoneValid) || !allowedPriorities.has(prioridade)) {
+        feedback.className = 'p-3.5 rounded-[10px] text-[13px] border border-error/50 bg-error-container/30 text-error';
+        feedback.textContent = 'Preencha o nome com pelo menos 2 caracteres, escolha um serviço da lista e informe um e-mail válido ou um telefone com pelo menos 8 dígitos, conforme o canal escolhido.';
         return;
       }
 
@@ -621,21 +687,28 @@ const siteVersion = import.meta.env.PUBLIC_SITE_VERSION || '1.3.0';
           simulated: true,
           is_production_conversion: false,
         });
-        feedback.className = 'p-3.5 rounded-lg text-[13px] border border-brand-magenta/50 bg-surface-panel text-secondary';
+        feedback.className = 'p-3.5 rounded-[10px] text-[13px] border border-brand-magenta/50 bg-surface-panel text-secondary';
+        const waContact = htmlForm.dataset.whatsappDisplay ? `WhatsApp ${htmlForm.dataset.whatsappDisplay}` : 'WhatsApp oficial';
         feedback.textContent =
-          'Validação concluída em ambiente local simulado. Nenhum dado foi transmitido a servidores externos; para atendimento real, utilize o WhatsApp (11) 5192-7579.';
+          `Validação concluída em ambiente local simulado. Nenhum dado foi transmitido a servidores externos; para atendimento real, utilize o ${waContact}.`;
         return;
       }
 
       if (!serviceNoticeEl || !serviceNoticeEl.checked) {
-        feedback.className = 'p-3.5 rounded-lg text-[13px] border border-error/50 bg-error-container/30 text-error';
+        feedback.className = 'p-3.5 rounded-[10px] text-[13px] border border-error/50 bg-error-container/30 text-error';
         feedback.textContent = 'Confirme a ciência da Política de Privacidade para prosseguir.';
         return;
       }
 
       if (!turnstileSiteKey || !turnstileToken) {
-        feedback.className = 'p-3.5 rounded-lg text-[13px] border border-error/50 bg-error-container/30 text-error';
-        feedback.textContent = 'Conclua a verificação antispam antes de enviar.';
+        if (!turnstileSiteKey) {
+          showTurnstileMessage(turnstileUnavailable);
+        } else {
+          const message = turnstileNeedsReset || turnstileWidgetId === undefined ? turnstileMessage : '';
+          showTurnstileMessage(message || 'Conclua a verificação antispam antes de enviar.');
+          if (turnstileWidgetId === undefined) void initializeTurnstile();
+          else if (turnstileNeedsReset) resetTurnstile();
+        }
         return;
       }
 
@@ -670,9 +743,13 @@ const siteVersion = import.meta.env.PUBLIC_SITE_VERSION || '1.3.0';
       feedback.className = 'p-3.5 rounded-lg text-[13px] border border-border-line bg-surface-panel text-secondary';
       feedback.textContent = 'Enviando solicitação com segurança...';
 
+      // O timeout encerra a espera no navegador. O servidor pode concluir usando a mesma chave.
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 30_000);
       try {
         const res = await fetch(webhookUrl, {
           method: 'POST',
+          signal: controller.signal,
           headers: {
             'Content-Type': 'application/json; charset=utf-8',
             'Idempotency-Key': activeIdempotencyKey,
@@ -681,45 +758,48 @@ const siteVersion = import.meta.env.PUBLIC_SITE_VERSION || '1.3.0';
           body: JSON.stringify(payload),
         });
         const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+        controller.signal.throwIfAborted();
 
         const leadId = typeof data.leadId === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(data.leadId) ? data.leadId : '';
         if (res.status === 201 && data.ok === true && data.conversionConfirmed === true && leadId) {
-          pushLocalEvent({
-            event: 'lead_form_submit_confirmed',
-            form_id: targetForm.id,
-            lead_source: resolvedSource,
-            page_path: window.location.pathname || '/',
-            area_prioridade: prioridade,
-            simulated: false,
-            is_production_conversion: true,
-          });
-          feedback.className = 'p-3.5 rounded-lg text-[13px] border border-brand-magenta/50 bg-surface-panel text-secondary';
+          const confirmationId = leadId.toLowerCase();
+          if (!confirmedLeadIds.has(confirmationId)) {
+            confirmedLeadIds.add(confirmationId);
+            pushLocalEvent({
+              event: 'lead_form_submit_confirmed',
+              form_id: targetForm.id,
+              lead_source: resolvedSource,
+              page_path: window.location.pathname || '/',
+              area_prioridade: prioridade,
+              simulated: false,
+              is_production_conversion: true,
+            });
+          }
+          feedback.className = 'p-3.5 rounded-[10px] text-[13px] border border-brand-magenta/50 bg-surface-panel text-secondary';
           feedback.textContent = 'Solicitação recebida com sucesso. Nossa equipe retornará em breve. Protocolo: ' + leadId;
         } else if (res.status === 200 && data.ok === true && data.deduplicated === true && data.conversionConfirmed === false && leadId) {
-          feedback.className = 'p-3.5 rounded-lg text-[13px] border border-brand-magenta/50 bg-surface-panel text-secondary';
+          confirmedLeadIds.add(leadId.toLowerCase());
+          feedback.className = 'p-3.5 rounded-[10px] text-[13px] border border-brand-magenta/50 bg-surface-panel text-secondary';
           feedback.textContent = 'Solicitação já recebida anteriormente. Nossa equipe retornará em breve. Protocolo: ' + leadId;
         } else {
           if (res.status === 409) {
             activeIdempotencyKey = '';
             lastPayloadSig = '';
           }
-          feedback.className = 'p-3.5 rounded-lg text-[13px] border border-error/50 bg-error-container/30 text-error';
+          feedback.className = 'p-3.5 rounded-[10px] text-[13px] border border-error/50 bg-error-container/30 text-error';
           feedback.textContent = res.status >= 500 || res.status === 429 || res.ok
             ? 'Não foi possível confirmar o recebimento. Tente novamente ou fale com a Opticore pelo WhatsApp.'
-            : String(data.message || 'Não foi possível registrar sua solicitação. Tente novamente ou fale pelo WhatsApp (11) 5192-7579.');
+            : String(data.message || `Não foi possível registrar sua solicitação. Tente novamente ou fale pelo ${htmlForm.dataset.whatsappDisplay ? `WhatsApp ${htmlForm.dataset.whatsappDisplay}` : 'WhatsApp oficial'}.`);
         }
       } catch {
-        feedback.className = 'p-3.5 rounded-lg text-[13px] border border-error/50 bg-error-container/30 text-error';
+        feedback.className = 'p-3.5 rounded-[10px] text-[13px] border border-error/50 bg-error-container/30 text-error';
         feedback.textContent =
           'Não foi possível confirmar o recebimento. Tente novamente ou fale com a Opticore pelo WhatsApp.';
       } finally {
+        window.clearTimeout(timeout);
+        resetTurnstile();
         sending = false;
         if (submitBtn) submitBtn.disabled = false;
-        const win = window as unknown as { turnstile?: { reset: (id?: string) => void } };
-        if (turnstileWidgetId && win.turnstile) {
-          win.turnstile.reset(turnstileWidgetId);
-          turnstileToken = '';
-        }
       }
     });
   });
@@ -740,8 +820,8 @@ const siteVersion = import.meta.env.PUBLIC_SITE_VERSION || '1.3.0';
   .oc-guide-choice:hover { border-color: #e591c9; }
   .oc-guide-choice[aria-pressed="true"] { border-color: #ff8ccd; background: #42264b; }
   .oc-guide-channel-group { display: flex; flex-direction: column; gap: 6px; }
-  .oc-guide-channel-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
-  .oc-guide-channel-options .oc-guide-choice { min-width: 0; gap: 4px; padding: 10px; }
+  .oc-guide-channel-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; gap: 8px; }
+  .oc-guide-channel-options .oc-guide-choice { min-width: 0; width: 100%; height: 100%; gap: 4px; padding: 10px; }
   .oc-guide-mark { opacity: 0; color: #ffc7e6; flex: none; }
   .oc-guide-choice[aria-pressed="true"] .oc-guide-mark { opacity: 1; }
   .oc-guide-next { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; border: 0; border-radius: 8px; color: #fff; font-weight: 800; cursor: pointer; padding: 12px; }
@@ -753,8 +833,11 @@ const siteVersion = import.meta.env.PUBLIC_SITE_VERSION || '1.3.0';
   .oc-guide-details[open] { padding-bottom: 12px; }
   .oc-guide-direct { display: flex; border-top: 1px solid #45425f; padding-top: 9px; }
   .oc-guide-whatsapp { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #8ff2b5; font-size: 13px; font-weight: 700; line-height: 1.4; text-decoration: underline; text-underline-offset: 4px; }
+  @media(max-width: 280px) {
+    .oc-guide-channel-options { grid-template-columns: 1fr; }
+  }
   @media(min-width: 680px) {
     .oc-guide-options { grid-template-columns: repeat(2,minmax(0,1fr)); }
-    .oc-guide-choice:last-child { grid-column: 1 / -1; }
+    .oc-guide-options > .oc-guide-choice:last-child { grid-column: 1 / -1; }
   }
 </style>

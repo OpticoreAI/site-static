@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - homologacao/novo-site-astro
+      - experimento/formulario-guiado-20261214
   workflow_dispatch:
 
 permissions:

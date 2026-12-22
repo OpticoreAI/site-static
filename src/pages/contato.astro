@@ -89,7 +89,7 @@ const topics = [
 <BaseLayout
   canonicalPath="/contato.html"
   currentPath="/contato.html"
-  description="Fale com um especialista da Opticore AI pelo formulário de contato ou diretamente pelo WhatsApp oficial (11) 5192-7579."
+  description={`Fale com um especialista da Opticore AI pelo formulário de contato ou diretamente pelo WhatsApp oficial ${SITE_CONFIG.whatsapp.display}.`}
   ogImage="/images/dupla-profissionais-editorial.webp"
   structuredData={structuredData}
   title="Contato | Opticore AI"
@@ -133,7 +133,7 @@ const topics = [
               target="_blank"
             >
               <WhatsAppIcon class="w-4 h-4" />
-              <span>WhatsApp {SITE_CONFIG.whatsapp.display}</span>
+              <span>{SITE_CONFIG.whatsapp.ctaLabel}</span>
             </a>
           </div>
         </div>
@@ -317,10 +317,10 @@ const topics = [
           </a>
         </div>
 
-        <div class="p-7 rounded-2xl bg-surface-panel border border-border-line flex flex-col justify-between gap-6">
+        <div class="min-w-0 p-6 lg:p-7 rounded-2xl bg-surface-panel border border-border-line flex flex-col justify-between gap-6">
           <div>
-            <div class="flex items-center justify-between mb-4">
-              <div class="w-12 h-12 rounded-xl bg-brand-violet-fill/20 flex items-center justify-center text-brand-violet-text">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-brand-violet-fill/20 flex items-center justify-center text-brand-violet-text shrink-0">
                 <span class="material-symbols-outlined text-2xl">mail</span>
               </div>
               <span class="px-2.5 py-1 rounded-full bg-surface-container text-[12px] text-text-secondary">
@@ -333,11 +333,11 @@ const topics = [
             </p>
           </div>
           <a
-            class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-[10px] bg-surface-container hover:bg-surface-container-high border border-border-line text-text-primary font-bold text-[14px] transition-colors"
+            class="w-full min-w-0 max-w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-[10px] bg-surface-container hover:bg-surface-container-high border border-border-line text-text-primary font-bold text-[14px] leading-snug transition-colors"
             href={`mailto:${SITE_CONFIG.email}`}
           >
-            <span class="material-symbols-outlined text-[18px]">mail</span>
-            <span>{SITE_CONFIG.email}</span>
+            <span class="material-symbols-outlined text-[18px] shrink-0">mail</span>
+            <span class="min-w-0 [overflow-wrap:anywhere] text-center">{SITE_CONFIG.email}</span>
           </a>
         </div>
 
