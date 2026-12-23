@@ -592,8 +592,8 @@ async function run() {
           const bg = getComputedStyle(el).backgroundColor;
           return {
             visible: true,
+            centerOffset: Math.abs(r.left + r.width / 2 - window.innerWidth / 2),
             width: Math.round(r.width),
-            left: Math.round(r.left),
             bottomGap: Math.round(window.innerHeight - r.bottom),
             overlapsWa,
             privacyHref,
@@ -601,7 +601,7 @@ async function run() {
             hasAcceptAll: Boolean(document.getElementById('cookie-accept-all')),
             hasConfig: Boolean(document.getElementById('cookie-open-config')),
             hasNecessaryDirect: Boolean(document.getElementById('cookie-necessary-only')),
-            hasCloseX: Boolean(document.getElementById('cookie-banner-close')),
+            closeVisible: Boolean(document.getElementById('cookie-banner-close')?.getClientRects().length),
           };
         });
 
@@ -609,18 +609,6 @@ async function run() {
           path: path.join(ROOT, 'evidencias', 'desktop', '16-cookies-inicial.png'),
           fullPage: false,
         });
-
-        // Test X close does NOT grant consent
-        await cDesk.click('#cookie-banner-close');
-        const afterX = await cDesk.evaluate(() => ({
-          hidden: document.getElementById('cookie-consent-banner')?.classList.contains('hidden') || false,
-          storedConsent: window.localStorage.getItem('opticore_cookie_consent_v1'),
-        }));
-
-        // Clear session dismissal and reload -> banner returns cleanly
-        await cDesk.evaluate(() => window.sessionStorage.clear());
-        await cDesk.reload({ waitUntil: 'domcontentloaded' });
-        await cDesk.waitForTimeout(250);
 
         // Open Configurar modal & verify defaults (analytics=false, marketing=false, necessary=disabled+checked)
         await cDesk.click('#cookie-open-config');
@@ -645,7 +633,7 @@ async function run() {
         // Keyboard focus trap (Shift+Tab wraps to last, Tab wraps to first), then Escape restores focus
         await cDesk.keyboard.press('Shift+Tab');
         const focusedLastOnShiftTab = await cDesk.evaluate(
-          () => document.activeElement?.id === 'cookie-modal-necessary-only'
+          () => document.activeElement?.id === 'cookie-save-prefs'
         );
         await cDesk.keyboard.press('Tab');
         const focusedFirstOnTab = await cDesk.evaluate(() => document.activeElement?.id === 'cookie-modal-close');
@@ -733,6 +721,15 @@ async function run() {
           fullPage: false,
         });
 
+        // The dismiss button is mobile-only and does not record consent.
+        await cMob.click('#cookie-banner-close');
+        const afterX = await cMob.evaluate(() => ({
+          hidden: document.getElementById('cookie-consent-banner')?.classList.contains('hidden') || false,
+          storedConsent: window.localStorage.getItem('opticore_cookie_consent_v1'),
+        }));
+        await cMob.evaluate(() => window.sessionStorage.clear());
+        await cMob.reload({ waitUntil: 'domcontentloaded' });
+
         await cMob.click('#cookie-open-config');
         await cMob.waitForTimeout(200);
         await cMob.screenshot({
@@ -743,15 +740,16 @@ async function run() {
 
         const cookieOk =
           bannerDesk.visible &&
-          bannerDesk.width >= 300 &&
-          bannerDesk.width <= 340 &&
+          bannerDesk.width >= 800 &&
+          bannerDesk.width <= 860 &&
+          bannerDesk.centerOffset <= 1 &&
+          bannerDesk.bottomGap === 16 &&
           !bannerDesk.overlapsWa &&
           bannerDesk.privacyHref === '/privacy.html' &&
-          bannerDesk.bg === 'rgb(255, 255, 255)' &&
           bannerDesk.hasAcceptAll &&
           bannerDesk.hasConfig &&
           bannerDesk.hasNecessaryDirect &&
-          bannerDesk.hasCloseX &&
+          !bannerDesk.closeVisible &&
           afterX.hidden &&
           afterX.storedConsent === null &&
           modalDefaults.modalVisible &&
