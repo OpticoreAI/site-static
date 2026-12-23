@@ -18,3 +18,5 @@ docs
 README.md
 tests/*
 !tests/test-prebuild.mjs
+
+!deploy/staging/releases/opticoreai-site-1.3.0-pos-publicacao-670168ae.tar.gz
