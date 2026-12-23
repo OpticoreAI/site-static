@@ -12,6 +12,7 @@ homologacao
 *.tar
 *.tar.gz
 !deploy/production/releases/opticoreai-site-1.3.0-definitivo-20261221-r5.tar.gz
+!deploy/production/releases/opticoreai-site-1.3.0-pos-publicacao-670168ae.tar.gz
 *.7z
 .DS_Store
 docs
